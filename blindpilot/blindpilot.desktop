@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=BlindPilot
+Comment=Screen-reader-first desktop front end for AI coding agents
+Exec=blindpilot
+Icon=blindpilot
+Terminal=false
+Categories=Development;Accessibility;
+Keywords=accessibility;screen reader;claude;codex;agent;

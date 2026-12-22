@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<!-- Access OS Arcade seed for ES-DE 3.5.0 (es_settings.xml).
+
+     Format grounded in ES-DE 3.5.0 es-core/src/Settings.cpp: settings are
+     <bool>/<int>/<float>/<string> elements with name and value attributes.
+     The loader accepts them either flat or inside a <settings> root element;
+     this file uses the <settings> root so it is well-formed XML.
+
+     Every value below is the upstream default from Settings::setDefaults(),
+     except ROMDirectory: upstream's default is the empty string, which
+     FileData::getROMDirectory() maps to $HOME/ROMs/. It is set explicitly
+     here (the supported string key is "ROMDirectory", and "~" is expanded
+     by ES-DE) so the Access OS ROM directory convention, ~/ROMs, is visible
+     and pinned in the seeded configuration. -->
+<settings>
+	<string name="ROMDirectory" value="~/ROMs" />
+	<string name="Theme" value="linear-es-de" />
+	<string name="ApplicationLanguage" value="automatic" />
+	<string name="StartupView" value="system" />
+	<string name="SystemsSorting" value="default" />
+	<string name="DefaultSortOrder" value="name, ascending" />
+	<string name="UIMode" value="full" />
+	<bool name="ShowHelpPrompts" value="true" />
+	<bool name="FoldersOnTop" value="true" />
+	<bool name="FavoritesFirst" value="true" />
+</settings>

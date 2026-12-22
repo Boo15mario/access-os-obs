@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=EmulationStation-DE
+GenericName=Gaming Frontend
+Comment=Frontend for browsing and launching games
+Exec=es-de
+Icon=org.es_de.frontend
+Terminal=false
+Type=Application
+StartupNotify=true
+Categories=Game;Emulator;
+Keywords=emulator;emulation;front-end;frontend;
+X-GNOME-Autostart-enabled=true

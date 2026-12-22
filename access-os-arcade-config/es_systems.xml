@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<!-- Access OS Arcade custom systems for ES-DE 3.5.0 (es_systems.xml).
+
+     This file is seeded into ~/ES-DE/custom_systems/ by the
+     anaconda Access OS profile task (from the template shipped in
+     /usr/share/access-os/arcade/), in the custom_systems format documented
+     in ES-DE's USERGUIDE.md / INSTALL.md: only the systems to customize are
+     listed, and each entry complements/replaces the matching entry in the
+     bundled resources/systems/linux/es_systems.xml.
+
+     System names, full names, platforms and themes are taken from the
+     bundled ES-DE 3.5.0 linux es_systems.xml. Paths use %ROMPATH%/<folder>
+     with the folder names used by Alek's game sets. Extensions are .zip
+     plus the common raw extension(s) per system.
+
+     Only systems whose emulator ships in the Access OS image are defined:
+     standalone MAME and RetroArch. No GameCube/Wii/3DS systems are listed
+     because no emulator for them ships in the image.
+
+     RetroArch launch commands follow the form
+     retroarch -L <core>_libretro.so %ROM%
+     with the standard libretro core names. Where two standard cores are
+     listed for a system, the first is the default and the second is an
+     alternative emulator entry. -->
+<systemList>
+	<system>
+		<name>mame</name>
+		<fullname>Multiple Arcade Machine Emulator</fullname>
+		<path>%ROMPATH%/mame</path>
+		<extension>.zip .ZIP</extension>
+		<command label="MAME (Standalone)">mame -rompath %ROMPATH%/mame %BASENAME%</command>
+		<platform>arcade</platform>
+		<theme>mame</theme>
+	</system>
+	<system>
+		<name>gb</name>
+		<fullname>Nintendo Game Boy</fullname>
+		<path>%ROMPATH%/gb</path>
+		<extension>.gb .GB .zip .ZIP</extension>
+		<command label="SameBoy">retroarch -L sameboy_libretro.so %ROM%</command>
+		<command label="Gambatte">retroarch -L gambatte_libretro.so %ROM%</command>
+		<platform>gb</platform>
+		<theme>gb</theme>
+	</system>
+	<system>
+		<name>gbc</name>
+		<fullname>Nintendo Game Boy Color</fullname>
+		<path>%ROMPATH%/gbc</path>
+		<extension>.gbc .GBC .gb .GB .zip .ZIP</extension>
+		<command label="SameBoy">retroarch -L sameboy_libretro.so %ROM%</command>
+		<command label="Gambatte">retroarch -L gambatte_libretro.so %ROM%</command>
+		<platform>gbc</platform>
+		<theme>gbc</theme>
+	</system>
+	<system>
+		<name>gba</name>
+		<fullname>Nintendo Game Boy Advance</fullname>
+		<path>%ROMPATH%/gba</path>
+		<extension>.gba .GBA .zip .ZIP</extension>
+		<command label="mGBA">retroarch -L mgba_libretro.so %ROM%</command>
+		<platform>gba</platform>
+		<theme>gba</theme>
+	</system>
+	<system>
+		<name>nes</name>
+		<fullname>Nintendo Entertainment System</fullname>
+		<path>%ROMPATH%/nes</path>
+		<extension>.nes .NES .zip .ZIP</extension>
+		<command label="Mesen">retroarch -L mesen_libretro.so %ROM%</command>
+		<platform>nes</platform>
+		<theme>nes</theme>
+	</system>
+	<system>
+		<name>snes</name>
+		<fullname>Nintendo SNES (Super Nintendo)</fullname>
+		<path>%ROMPATH%/snes</path>
+		<extension>.sfc .SFC .smc .SMC .zip .ZIP</extension>
+		<command label="Snes9x - Current">retroarch -L snes9x_libretro.so %ROM%</command>
+		<platform>snes</platform>
+		<theme>snes</theme>
+	</system>
+	<system>
+		<name>n64</name>
+		<fullname>Nintendo 64</fullname>
+		<path>%ROMPATH%/n64</path>
+		<extension>.n64 .N64 .z64 .Z64 .v64 .V64 .zip .ZIP</extension>
+		<command label="Mupen64Plus-Next">retroarch -L mupen64plus_next_libretro.so %ROM%</command>
+		<platform>n64</platform>
+		<theme>n64</theme>
+	</system>
+	<system>
+		<name>nds</name>
+		<fullname>Nintendo DS</fullname>
+		<path>%ROMPATH%/nds</path>
+		<extension>.nds .NDS .zip .ZIP</extension>
+		<command label="melonDS">retroarch -L melonds_libretro.so %ROM%</command>
+		<command label="DeSmuME">retroarch -L desmume_libretro.so %ROM%</command>
+		<platform>nds</platform>
+		<theme>nds</theme>
+	</system>
+</systemList>
