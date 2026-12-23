@@ -1,6 +1,6 @@
 Name:           system76-acpi-dkms
 Version:        1.0.2
-Release:        1
+Release:        2
 Summary:        System76 ACPI kernel module (DKMS)
 License:        GPL-2.0-or-later
 URL:            https://github.com/pop-os/system76-acpi-dkms
@@ -60,9 +60,15 @@ dkms remove -m %{modname} -v %{version} --all --rpm_safe_upgrade >/dev/null 2>&1
 %files
 %license LICENSE
 %{_prefix}/src/%{modname}-%{version}/
+%dir %{_prefix}/lib/udev/hwdb.d
 %{_prefix}/lib/udev/hwdb.d/99-system76-acpi-dkms.hwdb
 
 %changelog
+* Tue Dec 22 2026 Boo15mario - 1.0.2-2
+- Own /usr/lib/udev/hwdb.d (%dir); the OBS filelist check failed
+  the first build with "directories not owned by a package" for
+  exactly that directory (the RPM itself built fine).
+
 * Tue Dec 22 2026 Boo15mario - 1.0.2-1
 - Initial OBS packaging for Access OS (System76 set), following
   upstream's DKMS packaging.

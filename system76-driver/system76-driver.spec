@@ -1,6 +1,6 @@
 Name:           system76-driver
 Version:        24.04.23
-Release:        1
+Release:        2
 Summary:        Universal driver for System76 computers
 License:        GPL-2.0-or-later
 URL:            https://github.com/pop-os/system76-driver
@@ -78,8 +78,20 @@ install -d %{buildroot}%{_localstatedir}/lib/system76-driver
 %license LICENSE
 %{_bindir}/system76-driver
 %{_bindir}/system76-driver-cli
-%{_libdir}/python3*/site-packages/system76driver/
-%{_libdir}/python3*/site-packages/system76driver-*.dist-info/
+# The wheel is pure Python (py3-none-any), so pip installs it into
+# python3_sitelib (/usr/lib/python3.14/site-packages), not into
+# %{_libdir} (/usr/lib64) — the first OBS build failed in %files
+# with "Directory not found" for the lib64 paths.
+%{python3_sitelib}/system76driver/
+%{python3_sitelib}/system76driver-*.dist-info/
+# Preemptive directory ownership (same OBS filelist check that
+# failed waydroid and system76-acpi-dkms in this round): the
+# parents of the icon, autostart and system-sleep files below.
+%dir %{_datadir}/icons/hicolor
+%dir %{_datadir}/icons/hicolor/scalable
+%dir %{_datadir}/icons/hicolor/scalable/apps
+%dir %{_sysconfdir}/xdg/autostart
+%dir %{_prefix}/lib/systemd/system-sleep
 %{_prefix}/lib/system76-driver/
 %{_prefix}/lib/systemd/system-sleep/system76-nm-restart
 %{_prefix}/lib/systemd/system-sleep/system76-thunderbolt-reload
@@ -92,6 +104,14 @@ install -d %{buildroot}%{_localstatedir}/lib/system76-driver
 %dir %{_localstatedir}/lib/system76-driver
 
 %changelog
+* Tue Dec 22 2026 Boo15mario - 24.04.23-2
+- Fix %files: the pure-Python wheel installs into
+  %{python3_sitelib} (/usr/lib), not %{_libdir} (/usr/lib64); the
+  first OBS build failed with "Directory not found" for the two
+  site-packages entries. Also own the hicolor icon, XDG autostart
+  and systemd system-sleep parent directories preemptively (OBS
+  filelist check).
+
 * Tue Dec 22 2026 Boo15mario - 24.04.23-1
 - Initial OBS packaging for Access OS (System76 set), payload and
   dependencies adapted from upstream's debian packaging.

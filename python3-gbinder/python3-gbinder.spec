@@ -1,6 +1,6 @@
 Name:           python3-gbinder
 Version:        1.1.1
-Release:        1
+Release:        2
 Summary:        Python bindings for libgbinder
 License:        GPL-3.0-or-later
 URL:            https://github.com/waydroid/gbinder-python
@@ -10,6 +10,15 @@ URL:            https://github.com/waydroid/gbinder-python
 # sha256:
 #   133399faae9245da33a2136a12ff5fa2820e56412a735b7506f15981f00ab56b
 Source0:        gbinder-python-%{version}.tar.gz
+# libgbinder >= 1.1.57 declares its callback typedefs noexcept
+# (Cython 3 style), but gbinder.pyx 1.1.1 defines the matching
+# callbacks without noexcept, so Cython 3 refuses to cythonise
+# ("Cannot assign type ... except * ... to ... noexcept"). Declare
+# the nine module-level callbacks noexcept, as Cython itself
+# suggests; verified locally with Cython 3.3.1 (Tumbleweed's
+# version): unpatched source fails with the same 14 errors the OBS
+# build showed, patched source cythonises cleanly.
+Patch0:         cython3-noexcept.patch
 
 # Top of the Waydroid dependency chain packaged for Access OS:
 # libglibutil -> libgbinder -> python3-gbinder -> waydroid.
@@ -47,6 +56,7 @@ to the Android container's binder devices.
 
 %prep
 %setup -q -n gbinder-python-upstream-%{version}
+%patch -P 0 -p1
 
 %build
 python3.14 setup.py --cython bdist_wheel
@@ -61,5 +71,11 @@ python3.14 -m pip install --root %{buildroot} --prefix %{_prefix} \
 %{_libdir}/python3*/site-packages/gbinder_python-*.dist-info/
 
 %changelog
+* Tue Dec 22 2026 Boo15mario - 1.1.1-2
+- Add cython3-noexcept.patch: declare gbinder.pyx's nine C
+  callbacks noexcept so Cython 3 accepts them for libgbinder
+  1.1.57's noexcept callback typedefs (first OBS build failed in
+  %build with 14 "Cannot assign type" Cython errors).
+
 * Tue Dec 22 2026 Boo15mario - 1.1.1-1
 - Initial OBS packaging for Access OS (Waydroid dependency chain).

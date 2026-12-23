@@ -1,6 +1,6 @@
 Name:           waydroid
 Version:        1.6.3
-Release:        1
+Release:        2
 Summary:        Android application support in an LXC container
 License:        GPL-3.0-or-later
 URL:            https://github.com/waydroid/waydroid
@@ -72,6 +72,21 @@ chmod 755 %{buildroot}%{_prefix}/lib/waydroid/waydroid.py
 
 %files
 %license LICENSE
+# Directory ownership for the parents of the files below: OBS's
+# post-build filelist check rejects packages whose directories are
+# owned by no package, and the packages that normally own these
+# (apparmor, dbus-1, hicolor-icon-theme, ...) are not in this
+# package's install set when the check runs.
+%dir %{_sysconfdir}/apparmor.d
+%dir %{_sysconfdir}/xdg/menus
+%dir %{_sysconfdir}/xdg/menus/applications-merged
+%dir %{_datadir}/dbus-1
+%dir %{_datadir}/dbus-1/system-services
+%dir %{_datadir}/dbus-1/system.d
+%dir %{_datadir}/desktop-directories
+%dir %{_datadir}/icons/hicolor
+%dir %{_datadir}/icons/hicolor/512x512
+%dir %{_datadir}/icons/hicolor/512x512/apps
 %{_bindir}/waydroid
 %{_prefix}/lib/waydroid/
 %{_datadir}/applications/*.desktop
@@ -94,6 +109,12 @@ chmod 755 %{buildroot}%{_prefix}/lib/waydroid/waydroid.py
 %dir %{_localstatedir}/lib/waydroid
 
 %changelog
+* Tue Dec 22 2026 Boo15mario - 1.6.3-2
+- Own the parent directories of the shipped files (%dir entries for
+  the AppArmor, XDG menu, D-Bus, desktop-directories and hicolor
+  icon directories); the OBS filelist check failed the first build
+  with "directories not owned by a package" for exactly these.
+
 * Tue Dec 22 2026 Boo15mario - 1.6.3-1
 - Initial OBS packaging for Access OS, from upstream's Makefile
   and debian/control dependency list.
