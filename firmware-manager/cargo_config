@@ -1,0 +1,14 @@
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/pop-os/system76-firmware"]
+git = "https://github.com/pop-os/system76-firmware"
+replace-with = "vendored-sources"
+
+[source."git+https://github.com/system76/ecflash.git?branch=stable"]
+git = "https://github.com/system76/ecflash.git"
+branch = "stable"
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor"

@@ -1,5 +1,12 @@
 # Access OS Tumbleweed — OBS setup plan (staged 2026-12-20)
 
+Repo of record (2026-12-21): the OBS packaging sources from this
+directory — this plan, project-meta.xml, project-config, and the
+access-os-branding package — now live in GitHub
+Boo15mario/access-os-obs, laid out like Boo15mario/access-copr
+(one directory per package). This local tree remains the working
+staging area; the GitHub repo is the published record.
+
 Status: account activated (Alek confirmed 2026-12-21) and all
 preparation that does not need his credentials is done: osc 1.28.0
 is installed in the venv, project-meta.xml is validated, and the
@@ -16,6 +23,15 @@ unconfirmed, and an expired link is replaced by signing in, which
 offers to send a fresh one. This is BUILD-NOTES.md open
 item 1: the OBS project is the single biggest gap for the Tumbleweed
 edition (8 of the 15 OBS items in the package mapping).
+
+Completion note (2026-12-22): the signed-in browser upload route
+worked — all seven own packages (access-os-branding,
+access-os-plymouth-theme, piper-voice-en-us, blindpilot, muse-cli,
+codex-cli, piper-tts 1.4.2-4) now build and PUBLISH on OBS
+home:Boo15mario:AccessOS, and all Desktop ones are enabled in the
+image (Boo15mario/access-os @ ab2c692; access-os-arcade-config's
+entry awaits the Arcade profile). BUILD-NOTES.md open item 1 is
+closed out accordingly.
 
 ## Tooling status (installed 2026-12-21, this VM)
 
@@ -175,14 +191,24 @@ approach the Fedora specs already use carries over unchanged.
 - **waydroid** — not in Tumbleweed at all. A full Android-image
   stack, not a spec adaptation; BUILD-NOTES open item 3 leaves it
   "OBS build or drop the feature". Not part of the first project
-  population.
+  population. **Staged 2026-12-22:** waydroid 1.6.3 plus its
+  binder chain (libglibutil, libgbinder, python3-gbinder — none
+  of the four is in Tumbleweed) are packaged in this tree and in
+  access-os-obs, upload-ready but not yet submitted. The Android
+  images stay a `waydroid init` first-run step, and the stock
+  Tumbleweed kernel has no binder driver — both recorded in
+  BUILD-NOTES open item 3.
 - **System76 set** (6: system76-driver, system76-power,
   system76-firmware, firmware-manager, system76-acpi-dkms,
   system76-io-dkms) — Fedora source is the szydell/system76 COPR.
   BUILD-NOTES open item 4: the two dkms modules would more likely
   be KMPs on openSUSE — a build-time decision. Same OBS project can
   host them later; the config.sh detector is already staged and
-  inert until they land.
+  inert until they land. **Staged 2026-12-22:** all six are
+  packaged in this tree and in access-os-obs, upload-ready but
+  not yet submitted; the dkms-vs-KMP decision went to DKMS
+  (upstream's and Fedora's form — reasoning in the
+  system76-acpi-dkms README).
 - The WM-edition packages (waygreet, wayclip, and friends, specs in
   ~/workspace/wm-packaging/) are Fedora-edition scope, not part of
   the 15 Tumbleweed gaps; if a Tumbleweed WM edition ever happens,

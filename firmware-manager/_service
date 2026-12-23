@@ -1,0 +1,7 @@
+<services>
+  <service name="cargo_vendor">
+    <param name="srcdir">firmware-manager-0.1.5</param>
+    <param name="compression">none</param>
+    <param name="update">true</param>
+  </service>
+</services>
