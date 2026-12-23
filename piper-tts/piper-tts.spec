@@ -1,6 +1,6 @@
 Name:           piper-tts
 Version:        1.4.2
-Release:        3
+Release:        4
 Summary:        Fast and local neural text-to-speech engine (Piper)
 
 # piper1-gpl is GPL-3.0-or-later (upstream COPYING / setup.py).
@@ -53,12 +53,14 @@ Requires:       python314-pathvalidate >= 3
 # espeakbridge module), so pip installs it into platlib, not
 # purelib. On Tumbleweed platlib is
 # /usr/lib64/python3.14/site-packages (CPython is configured
-# --with-platlibdir=lib64); the Fedora port's hard-coded
-# /usr/lib path is the purelib location and the first OBS
-# builds failed %files with "Directory not found" because the
-# package had landed under lib64. Ask the interpreter for the
-# real platlib instead of hard-coding either layout.
-%define python314_platlib %(python3.14 -c "import sysconfig; print(sysconfig.get_path('platlib'))")
+# --with-platlibdir=lib64). Do NOT ask the interpreter for the
+# path: in the OBS build environment sysconfig's platlib
+# resolves under /usr/local, so the 1.4.2-3 build went looking
+# in /usr/local/lib64/python3.14/... and failed %files, while
+# pip --prefix %{_prefix} installs into the distro platlib
+# under /usr. Use rpm's own %{_libdir} (= /usr/lib64 on
+# Tumbleweed x86_64) with a Python-version glob in %files, so
+# a 3.14 -> 3.15 flavour bump does not break the file list.
 
 %description
 Piper is a fast and local neural text-to-speech engine (the
@@ -109,10 +111,21 @@ python3.14 -m pip install --no-index --no-deps \
 %files
 %license COPYING
 %{_bindir}/piper
-%{python314_platlib}/piper/
-%{python314_platlib}/piper_tts-1.4.2.dist-info/
+%{_libdir}/python3*/site-packages/piper/
+%{_libdir}/python3*/site-packages/piper_tts-*.dist-info/
 
 %changelog
+* Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.4.2-4
+- Drop the interpreter-queried platlib from %files: in the OBS
+  build environment sysconfig.get_path('platlib') returns a
+  /usr/local-prefixed path (/usr/local/lib64/python3.14/...),
+  so the 1.4.2-3 build still failed %files even though pip
+  had installed into the distro platlib
+  /usr/lib64/python3.14/site-packages all along. %files now
+  uses rpm's %{_libdir} with a python3* version glob, which
+  matches where pip --prefix /usr actually installs on
+  Tumbleweed regardless of the interpreter's sysconfig.
+
 * Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.4.2-3
 - Fix the %files paths: the wheel is a platform wheel, so pip
   installs it into platlib -- /usr/lib64/python3.14/site-packages
