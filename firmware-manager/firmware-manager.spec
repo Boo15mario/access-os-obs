@@ -1,6 +1,6 @@
 Name:           firmware-manager
 Version:        0.1.5
-Release:        3
+Release:        4
 Summary:        Firmware Manager application
 License:        GPL-3.0-or-later
 URL:            https://github.com/pop-os/firmware-manager
@@ -75,10 +75,26 @@ cp %{SOURCE2} .cargo/config
 # tree ("no targets specified in the manifest"). Run the
 # extraction serially first; `all` then finds it already done.
 make vendor-extract VENDOR=1 prefix=%{_prefix}
-make all VENDOR=1 prefix=%{_prefix} %{?_smp_mflags}
+# Upstream's Makefile defaults libdir to $(prefix)/lib, but
+# Tumbleweed puts libraries in %{_libdir} (/usr/lib64). The
+# Makefile's libdir is a plain assignment, so the command-line
+# value wins; it must be passed here, not just in %install,
+# because the .pc file is generated from $(libdir) at build
+# time (and CARGO_C_LIBDIR is exported from it).
+make all VENDOR=1 prefix=%{_prefix} libdir=%{_libdir} %{?_smp_mflags}
 
 %install
-%make_install VENDOR=1 prefix=%{_prefix}
+%make_install VENDOR=1 prefix=%{_prefix} libdir=%{_libdir}
+# Side effect of the libdir override: install-notify puts the
+# systemd user units under $(libdir)/systemd/user, but the
+# user-unit dir is /usr/lib/systemd/user regardless of libdir.
+# Move them back where the notify subpackage (and systemd)
+# expects them.
+mkdir -p %{buildroot}%{_prefix}/lib/systemd/user
+mv %{buildroot}%{_libdir}/systemd/user/com.system76.FirmwareManager.Notify.service \
+   %{buildroot}%{_libdir}/systemd/user/com.system76.FirmwareManager.Notify.timer \
+   %{buildroot}%{_prefix}/lib/systemd/user/
+rmdir %{buildroot}%{_libdir}/systemd/user %{buildroot}%{_libdir}/systemd
 
 %post -n libfirmware-manager -p /sbin/ldconfig
 %postun -n libfirmware-manager -p /sbin/ldconfig
@@ -105,6 +121,14 @@ make all VENDOR=1 prefix=%{_prefix} %{?_smp_mflags}
 %{_libdir}/pkgconfig/firmware_manager.pc
 
 %changelog
+* Tue Dec 22 2026 Boo15mario - 0.1.5-4
+- Pass libdir=%{_libdir} to the build and install: upstream's
+  Makefile defaults libdir to $(prefix)/lib, so the FFI library
+  and its pkg-config file landed in /usr/lib while %files
+  expected /usr/lib64. The generated .pc now records the right
+  libdir too. Move the notify user units back to
+  /usr/lib/systemd/user, where install-notify's $(libdir)-based
+  path would otherwise misplace them.
 * Tue Dec 22 2026 Boo15mario - 0.1.5-3
 - Fix a parallel-make race in upstream's Makefile: run
   vendor-extract serially before the parallel `make all`, whose
