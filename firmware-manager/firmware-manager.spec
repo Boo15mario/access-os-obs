@@ -1,6 +1,6 @@
 Name:           firmware-manager
 Version:        0.1.5
-Release:        2
+Release:        3
 Summary:        Firmware Manager application
 License:        GPL-3.0-or-later
 URL:            https://github.com/pop-os/firmware-manager
@@ -68,7 +68,13 @@ cp %{SOURCE2} .cargo/config
 %build
 # Upstream's Makefile extracts vendor.tar itself when VENDOR=1
 # and builds the gtk app, the notify binary, the FFI library and
-# the pkg-config file (its `all` target).
+# the pkg-config file (its `all` target). BUT: the pkg-config
+# target does not depend on the vendor-extract step, so under
+# parallel make its cargo run can start while the 686 MB
+# vendor.tar is still extracting and fail on a half-extracted
+# tree ("no targets specified in the manifest"). Run the
+# extraction serially first; `all` then finds it already done.
+make vendor-extract VENDOR=1 prefix=%{_prefix}
 make all VENDOR=1 prefix=%{_prefix} %{?_smp_mflags}
 
 %install
@@ -99,6 +105,12 @@ make all VENDOR=1 prefix=%{_prefix} %{?_smp_mflags}
 %{_libdir}/pkgconfig/firmware_manager.pc
 
 %changelog
+* Tue Dec 22 2026 Boo15mario - 0.1.5-3
+- Fix a parallel-make race in upstream's Makefile: run
+  vendor-extract serially before the parallel `make all`, whose
+  pkg-config target otherwise races the vendor.tar extraction.
+  Vendor tarball regenerated and checksum-verified complete
+  (410 crates, 20996 files, zero mismatches).
 * Tue Dec 22 2026 Boo15mario - 0.1.5-2
 - Upload the locally generated vendor tarball directly as
   Source1 (xz-compressed; %prep restores vendor.tar): the
