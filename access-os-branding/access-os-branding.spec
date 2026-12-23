@@ -1,5 +1,5 @@
 Name:           access-os-branding
-Version:        1.1
+Version:        1.2
 Release:        1
 Summary:        Branding for Access OS, based on openSUSE
 
@@ -49,6 +49,16 @@ Provides:       suse-release-oss = %{version}-%{release}
 # The %post scriptlet links the baseproduct file with ln(1);
 # Aeon-release requires coreutils for the same reason.
 Requires:       coreutils
+# The 1.2 payload below is inert without flatpak itself: the
+# remotes.d declaration, the first-boot unit and its script all
+# drive the flatpak CLI. Requiring it here (rather than only
+# naming flatpak in the image description) keeps the package
+# self-consistent wherever it is installed.
+Requires:       flatpak
+# The %posttrans scriptlet recompiles the dconf system databases
+# (gdm's own spec declares the same requirement for the same
+# scriptlet shape).
+Requires(posttrans): dconf
 # Wallpaper-branding replacement (BUILD-NOTES.md open item 7,
 # staged 2026-12-21): desktop-data-openSUSE requires
 # wallpaper-branding = 84.87.20240405 exactly (verified against
@@ -75,7 +85,11 @@ Access OS product definition (AccessOS.prod), Access OS's own zypp
 vendor-stickiness configuration, the console/network login banners
 and login message (issue.d, issue.net, motd.d), the legal notice,
 the Access OS logo artwork, and the default wallpaper — this
-package is the image's wallpaper-branding provider.
+package is the image's wallpaper-branding provider. It also
+carries the Access OS GDM (login screen) theme as a dconf keyfile
+(the Braille Dots background and an Access OS login banner), the
+system-wide Flathub flatpak remote declaration, and the
+first-boot unit that installs Extension Manager from Flathub.
 
 Access OS is an independent project. It is not provided, endorsed, or
 supported by SUSE or the openSUSE project. Official openSUSE software
@@ -238,6 +252,55 @@ install -Dm0644 wallpapers/default.png.desktop %{buildroot}%{_datadir}/wallpaper
 install -Dm0644 NOTICE %{buildroot}%{_datadir}/%{name}/NOTICE
 install -Dm0644 logos/access-os-logo.svg %{buildroot}%{_datadir}/%{name}/logos/access-os-logo.svg
 install -Dm0644 logos/access-os-icon.svg %{buildroot}%{_datadir}/%{name}/logos/access-os-icon.svg
+# GDM (login screen) theme (added 1.2, directed by Alek
+# 2026-12-23). The mechanism is GNOME's supported one for
+# administrators: the gdm package ships a dconf profile named
+# "gdm" (/usr/share/dconf/profile/gdm) whose system-db is
+# compiled from keyfiles in /etc/dconf/db/gdm.d/, so this package
+# ships exactly one keyfile there — the greeter background (the
+# dark Braille Dots wallpaper from this package's own payload:
+# its dot field spells "Access OS" in real Braille, and the dark
+# ground keeps the greeter's white text high-contrast) and the
+# login banner. Deliberately NOT a replaced
+# gnome-shell-theme.gresource: that file belongs to the
+# gnome-shell package and a payload copy would silently revert
+# on the next gnome-shell update, while a keyfile is untouched
+# by it. Nothing in the keyfile touches the greeter's
+# accessibility menu or any a11y key — Orca at the login screen
+# keeps working exactly as stock GDM provides it. The
+# %posttrans scriptlet below recompiles the databases so the
+# theme is live without waiting for another package's trigger
+# (gdm's own %posttrans does the same).
+install -Dm0644 gdm/00-access-os %{buildroot}%{_sysconfdir}/dconf/db/gdm.d/00-access-os
+# Flathub remote + Extension Manager (added 1.2, directed by
+# Alek 2026-12-23; this also answers the 2026-12-18 open Flathub
+# question in the image tree). Three pieces:
+# - flathub.flatpakrepo is Flathub's own repo definition file
+#   (downloaded verbatim from
+#   https://dl.flathub.org/repo/flathub.flatpakrepo, GPG key
+#   included); flatpak reads /usr/share/flatpak/remotes.d/
+#   automatically, so installing it declares the Flathub remote
+#   system-wide by default — no scriptlet, no first-run user
+#   action.
+# - access-os-extension-manager.service is a first-boot oneshot,
+#   statically enabled by the multi-user.target.wants symlink
+#   below (no preset processing needed at image build time).
+#   First boot rather than install time: the CLI installer
+#   installs in a chroot with no running D-Bus and no network
+#   guarantee for flatpak, while first boot has both; the unit
+#   waits for network-online, and its ConditionPathExists
+#   done-file makes it retry on later boots until the install
+#   succeeds, then never run again.
+# - access-os-extension-manager is the script the unit runs: it
+#   installs com.mattjakeman.ExtensionManager (Extension
+#   Manager, by Matt Jakeman — app ID and author verified
+#   against the Flathub API on 2026-12-23) as a system flatpak
+#   and writes the done-file.
+install -Dm0644 flatpak/flathub.flatpakrepo %{buildroot}%{_datadir}/flatpak/remotes.d/flathub.flatpakrepo
+install -Dm0644 flatpak/access-os-extension-manager.service %{buildroot}%{_prefix}/lib/systemd/system/access-os-extension-manager.service
+install -Dm0755 flatpak/access-os-extension-manager %{buildroot}%{_prefix}/lib/access-os/access-os-extension-manager
+install -d %{buildroot}%{_prefix}/lib/systemd/system/multi-user.target.wants
+ln -s ../access-os-extension-manager.service %{buildroot}%{_prefix}/lib/systemd/system/multi-user.target.wants/access-os-extension-manager.service
 
 %post
 # Access OS is a base product, link it properly. Aeon-release's
@@ -247,6 +310,15 @@ install -Dm0644 logos/access-os-icon.svg %{buildroot}%{_datadir}/%{name}/logos/a
 # with any other release package present during the transition.
 if [ ! -e /etc/products.d/baseproduct ]; then
     ln -sf AccessOS.prod /etc/products.d/baseproduct
+fi
+
+%posttrans
+# Recompile the dconf system databases so the GDM keyfile above
+# takes effect at the end of the transaction that installed it
+# (mirrors the gdm package's own %posttrans). Guarded: a system
+# without dconf has no greeter database to compile.
+if [ -x /usr/bin/dconf ]; then
+    dconf update || :
 fi
 
 %files
@@ -287,9 +359,58 @@ fi
 %{_datadir}/wallpapers/default.png
 %{_datadir}/wallpapers/default.png.desktop
 %{_datadir}/%{name}/
+# GDM theme keyfile (1.2). The %dir entries co-own the dconf
+# directories: legal RPM practice, and it keeps the OBS
+# post-build filelist check satisfied regardless of which other
+# packages are in its install set.
+%dir %{_sysconfdir}/dconf
+%dir %{_sysconfdir}/dconf/db
+%dir %{_sysconfdir}/dconf/db/gdm.d
+%{_sysconfdir}/dconf/db/gdm.d/00-access-os
+# Flathub + Extension Manager (1.2); same co-ownership reasoning
+# for the flatpak and systemd directories.
+%dir %{_datadir}/flatpak
+%dir %{_datadir}/flatpak/remotes.d
+%{_datadir}/flatpak/remotes.d/flathub.flatpakrepo
+%dir %{_prefix}/lib/systemd
+%dir %{_prefix}/lib/systemd/system
+%dir %{_prefix}/lib/systemd/system/multi-user.target.wants
+%{_prefix}/lib/systemd/system/access-os-extension-manager.service
+%{_prefix}/lib/systemd/system/multi-user.target.wants/access-os-extension-manager.service
+%dir %{_prefix}/lib/access-os
+%{_prefix}/lib/access-os/access-os-extension-manager
 
 %changelog
 # Generate real entries with `osc vc` once the package exists in OBS.
+* Wed Dec 23 2026 Boo15mario - 1.2-1
+- Add the Access OS GDM (login screen) theme (directed by Alek
+  2026-12-23): a dconf keyfile at /etc/dconf/db/gdm.d/00-access-os
+  setting the greeter background to this package's dark Braille
+  Dots wallpaper (light and dark slots) plus the lock-screen
+  picture, and enabling the login banner "Welcome to Access OS —
+  Based on openSUSE". The keyfile rides the gdm package's own
+  dconf profile (system-db:gdm) — GNOME's supported greeter
+  theming mechanism, chosen over a replaced
+  gnome-shell-theme.gresource because it survives gnome-shell
+  updates and replaces no other package's files. No
+  accessibility key is touched: the greeter accessibility menu
+  and Orca at the login screen are stock GDM behaviour. A
+  guarded %posttrans recompiles the dconf databases (the gdm
+  package's own pattern; Requires(posttrans): dconf added).
+- Enable Flathub system-wide by default and install Extension
+  Manager from it (directed by Alek 2026-12-23): ship Flathub's
+  own repo definition at
+  /usr/share/flatpak/remotes.d/flathub.flatpakrepo (flatpak
+  declares remotes from that directory automatically), plus a
+  statically enabled first-boot oneshot,
+  access-os-extension-manager.service, whose script installs
+  com.mattjakeman.ExtensionManager (by Matt Jakeman; app ID and
+  author verified against the Flathub API 2026-12-23) as a
+  system flatpak once the network is up, retrying on later
+  boots until it succeeds. First boot rather than install time
+  because the CLI installer's chroot has no running D-Bus or
+  network guarantee for flatpak. Requires: flatpak added so
+  the payload is never inert.
 * Mon Dec 21 2026 Boo15mario - 1.1-1
 - Own the five payload parent directories the OBS post-build
   filelist check flagged as "directories not owned by a

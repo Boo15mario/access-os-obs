@@ -5,10 +5,13 @@ Packaging record for the `access-os-branding` RPM in the OBS project
 built for `openSUSE_Tumbleweed` (x86_64 project; the package itself
 is noarch).
 
-- Package: **access-os-branding 1.1-1** (noarch), MIT licensed
-- OBS build: **succeeded** (2026-12-21); published as
+- Package: **access-os-branding 1.2-1** (noarch), MIT licensed
+- OBS status: 1.2 sources pushed to this repo 2026-12-23; the OBS
+  upload itself (web UI) is the remaining step — once the two source
+  files below replace the 1.1 files in the OBS package, OBS builds
+  and publishes automatically, as 1.1 did (published 2026-12-21 as
   access-os-branding-1.1-4.1.noarch.rpm at
-  https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/
+  https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/).
 - What it is: Access OS's identity package and its
   distribution-release replacement. It owns /usr/lib/os-release,
   provides and conflicts `distribution-release` (the Aeon/Kalpa
@@ -18,6 +21,27 @@ is noarch).
   console banners and motd welcome, and the wallpaper payload —
   including `Provides: wallpaper-branding = 84.87.20240405`, the
   exact version desktop-data-openSUSE requires.
+- What 1.2 adds (directed by Alek 2026-12-23):
+  - The Access OS GDM (login screen) theme as a dconf keyfile at
+    /etc/dconf/db/gdm.d/00-access-os: the greeter background (light
+    and dark slots) and lock-screen picture are this package's dark
+    Braille Dots wallpaper, and the login banner reads "Welcome to
+    Access OS — Based on openSUSE". The keyfile rides the gdm
+    package's own dconf profile (system-db:gdm) — GNOME's supported
+    greeter theming mechanism, chosen over a replaced
+    gnome-shell-theme.gresource because it survives gnome-shell
+    updates and replaces no other package's files. No accessibility
+    key is touched; a guarded %posttrans recompiles the dconf
+    databases (Requires(posttrans): dconf).
+  - Flathub enabled system-wide by default: Flathub's own repo
+    definition ships at /usr/share/flatpak/remotes.d/flathub.flatpakrepo,
+    which flatpak picks up automatically. A statically enabled
+    first-boot oneshot, access-os-extension-manager.service,
+    installs com.mattjakeman.ExtensionManager (by Matthew Jakeman;
+    app ID and author verified against the Flathub API on
+    2026-12-23) as a system flatpak once the network is up,
+    retrying on later boots until it succeeds. The spec therefore
+    carries `Requires: flatpak`.
 - Artwork: the dark wallpaper comes from
   https://github.com/Boo15mario/access-os-artwork (MIT); the light
   twin, Sound Rings, Braille Dots (its dots spell "Access OS" in
@@ -27,14 +51,14 @@ is noarch).
 ## Sources
 
 The spec (`access-os-branding.spec`) and its Source0 tarball
-(`access-os-branding-1.1.tar.gz`) live in this folder, alongside the
+(`access-os-branding-1.2.tar.gz`) live in this folder, alongside the
 `artwork-source/` PNG masters the tarball's wallpapers were built
 from.
 
 | Source | sha256 |
 |---|---|
-| access-os-branding.spec | 5ff17987e55d09c8f137aea6b0f70c4eec77321fe9189b4e5c4dbcf5e59ba953 |
-| access-os-branding-1.1.tar.gz | 272e06b5031288fad45f622f1cf77b7c411b1c85fdbef0fd955e0d53f1f32604 |
+| access-os-branding.spec | 2a7d0dc2765671aa44d57e3617c963eabfdc6e2eaf3c5d3d6822e5bd352247a6 |
+| access-os-branding-1.2.tar.gz | 06edb04524ced5b02c3870e7cc2fb5159992452f2ce748fea88b0cf68aabf5d2 |
 
 ## How the OBS build is produced
 
@@ -45,5 +69,6 @@ failed the SUSE post-build filelist check on five directories the
 package installs into but did not own (/etc/zypp,
 /etc/zypp/vendors.d, /usr/share/backgrounds,
 /usr/share/gnome-background-properties, /usr/share/wallpapers); the
-spec committed here carries the %dir ownership fix, and the rebuild
-with it succeeded and published.
+spec carries %dir ownership for those, and 1.2 extends the same
+practice to the dconf, flatpak and systemd directories it installs
+into.
