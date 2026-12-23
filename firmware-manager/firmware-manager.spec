@@ -1,6 +1,6 @@
 Name:           firmware-manager
 Version:        0.1.5
-Release:        5
+Release:        6
 Summary:        Firmware Manager application
 License:        GPL-3.0-or-later
 URL:            https://github.com/pop-os/firmware-manager
@@ -30,7 +30,7 @@ BuildRequires:  pkgconfig(openssl)
 BuildRequires:  pkgconfig(libudev)
 
 Requires:       %{name}-notify = %{version}
-Requires:       libfirmware-manager = %{version}
+Requires:       libfirmware-manager0 = %{version}
 Requires:       system76-firmware-daemon
 
 %description
@@ -47,12 +47,20 @@ The firmware-manager-notify user service and timer: checks for
 firmware updates and shows a notification when one is available.
 Ships the autostart entry and the user units.
 
-%package -n libfirmware-manager
+%package -n libfirmware-manager0
 Summary:        Firmware Manager FFI library
 
-%description -n libfirmware-manager
+%description -n libfirmware-manager0
 The libfirmware_manager C-ABI library the Firmware Manager GTK
-frontend links against, with its header and pkg-config file.
+frontend links against.
+
+%package -n libfirmware-manager-devel
+Summary:        Development files for the Firmware Manager FFI library
+Requires:       libfirmware-manager0 = %{version}
+
+%description -n libfirmware-manager-devel
+The header and pkg-config file for the libfirmware_manager
+C-ABI library, for building software that links against it.
 
 %prep
 %setup -q
@@ -95,9 +103,12 @@ mv %{buildroot}%{_libdir}/systemd/user/com.system76.FirmwareManager.Notify.servi
    %{buildroot}%{_libdir}/systemd/user/com.system76.FirmwareManager.Notify.timer \
    %{buildroot}%{_prefix}/lib/systemd/user/
 rmdir %{buildroot}%{_libdir}/systemd/user %{buildroot}%{_libdir}/systemd
+# Upstream installs the shared library with mode 0644; openSUSE
+# policy requires the executable bit on shared libraries.
+chmod 0755 %{buildroot}%{_libdir}/libfirmware_manager.so
 
-%post -n libfirmware-manager -p /sbin/ldconfig
-%postun -n libfirmware-manager -p /sbin/ldconfig
+%post -n libfirmware-manager0 -p /sbin/ldconfig
+%postun -n libfirmware-manager0 -p /sbin/ldconfig
 
 %files
 %license LICENSE
@@ -128,13 +139,22 @@ rmdir %{buildroot}%{_libdir}/systemd/user %{buildroot}%{_libdir}/systemd
 %{_prefix}/lib/systemd/user/com.system76.FirmwareManager.Notify.service
 %{_prefix}/lib/systemd/user/com.system76.FirmwareManager.Notify.timer
 
-%files -n libfirmware-manager
+%files -n libfirmware-manager0
 %license LICENSE
 %{_libdir}/libfirmware_manager.so
+
+%files -n libfirmware-manager-devel
+%license LICENSE
 %{_includedir}/firmware_manager.h
 %{_libdir}/pkgconfig/firmware_manager.pc
 
 %changelog
+* Tue Dec 22 2026 Boo15mario - 0.1.5-6
+- Fix rpmlint shared-library policy errors: rename the FFI
+  library subpackage to libfirmware-manager0 after its SONAME
+  (libfirmware_manager.so.0), move the header and pkg-config
+  file into a new libfirmware-manager-devel subpackage, and
+  set the executable bit on the installed shared library.
 * Tue Dec 22 2026 Boo15mario - 0.1.5-5
 - Own the hicolor @2x icon directories the package installs
   into (50-check-filelist).
