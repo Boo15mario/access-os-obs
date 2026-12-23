@@ -71,3 +71,42 @@ in plain language. No kernel pinning is applied to the Desktop
 image — pinning the kernel for an optional component would hold
 back security updates for every user, including those who never
 enable Waydroid.
+
+## Secure Boot certificate finding (route (d) VM proof, 2026-12-23)
+
+The proof VM (kernel-default 7.3.10) installed the published
+Emulators:Waydroid build `minder-kmp-default-261214.c1fcb08_k7.3.10_1-6.8`
+and the module loaded and worked with Secure Boot off. Facts for
+the Secure Boot story:
+
+- `modinfo -F signer` on the shipped minder.ko says
+  **"Emulators OBS Project"** — the module is signed with that
+  project's OBS certificate (after the branch, rebuilds here will
+  carry the home:Boo15mario:AccessOS project certificate instead).
+- The KMP ships **no certificate file**: neither the base nor the
+  flavor package contains anything under /etc/uefi/certs, and
+  installing it did not add the project cert there (the directory
+  held only openSUSE's own Secure Boot CA and signkey certs).
+  So a Secure Boot user cannot enroll the key from the package
+  alone today; the certificate has to come from the OBS project
+  (build.opensuse.org project signing certificate) until this
+  package grows one. Closing that gap — ship the project cert in
+  the branched package or in the Access OS repo with the exact
+  file name the user doc points at — is a named follow-up for
+  the branch/upload pass. The user doc (access-os repo,
+  opensuse/WAYDROID.md) states this plainly rather than
+  pretending the file is in /etc/uefi/certs.
+
+## Proof result (2026-12-23)
+
+Full stack proven end to end on a KVM Tumbleweed install
+(kernel-default 7.3.10-1.1): minder autoloaded at boot via the
+package's modules-load.d entry, /dev/binder symlink and
+/dev/minder present, `waydroid init` completed (Lineage 20
+VANILLA images), waydroid-container active, a user session
+reached Session RUNNING / Container RUNNING with
+`sys.boot_completed=1`, and the Android home screen rendered in
+a GNOME window (screendump evidence in ~/waydroid-proof on
+hermes-boo). One packaging defect was found and fixed along the
+way — in Alek's own waydroid package, not the KMP: see
+waydroid/waydroid.spec 1.6.3-4 in this repo (python3.14 shebang).

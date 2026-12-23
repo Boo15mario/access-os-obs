@@ -1,6 +1,6 @@
 Name:           waydroid
 Version:        1.6.3
-Release:        2
+Release:        4
 Summary:        Android application support in an LXC container
 License:        GPL-3.0-or-later
 URL:            https://github.com/waydroid/waydroid
@@ -59,6 +59,18 @@ install -d %{buildroot}%{_localstatedir}/lib/waydroid
 # The Makefile's /usr/bin/waydroid symlink is created with a
 # buildroot-relative realpath; rewrite it as the final path.
 ln -sf ../lib/waydroid/waydroid.py %{buildroot}%{_bindir}/waydroid
+# Pin the interpreter this package's stack is built for. Every
+# Python requirement above is 3.14 (python(abi) = 3.14,
+# python3-gbinder, python314-gobject, python314-dbus-python), but
+# upstream's waydroid.py shebang is "#!/usr/bin/env python3", and
+# /usr/bin/python3 on current Tumbleweed is 3.13 - so the launcher
+# ran under 3.13, "import gbinder" failed, and
+# waydroid-container.service died at startup. Proven in the
+# route (d) VM proof, 2026-12-23; with this shebang (and the
+# /usr/bin/waydroid symlink above, which puts
+# /usr/lib/waydroid on sys.path) the service starts, waydroid
+# init completes, and the container reaches sys.boot_completed.
+sed -i '1s|.*|#!/usr/bin/python3.14|' %{buildroot}%{_prefix}/lib/waydroid/waydroid.py
 chmod 755 %{buildroot}%{_prefix}/lib/waydroid/waydroid.py
 
 %post
@@ -109,6 +121,15 @@ chmod 755 %{buildroot}%{_prefix}/lib/waydroid/waydroid.py
 %dir %{_localstatedir}/lib/waydroid
 
 %changelog
+* Wed Dec 23 2026 Boo15mario - 1.6.3-4
+- Pin waydroid.py's shebang to python3.14: the package's Python
+  stack is 3.14-only, but the upstream "#!/usr/bin/env python3"
+  shebang resolves to Python 3.13 on current Tumbleweed, so
+  gbinder failed to import and waydroid-container.service died
+  at startup (route (d) VM proof, 2026-12-23). Release 3 exists
+  only on OBS (Dec 22 upload pass); this release brings git
+  ahead of it.
+
 * Tue Dec 22 2026 Boo15mario - 1.6.3-2
 - Own the parent directories of the shipped files (%dir entries for
   the AppArmor, XDG menu, D-Bus, desktop-directories and hicolor
