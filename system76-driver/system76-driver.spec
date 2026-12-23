@@ -1,6 +1,6 @@
 Name:           system76-driver
 Version:        24.04.23
-Release:        2
+Release:        3
 Summary:        Universal driver for System76 computers
 License:        GPL-2.0-or-later
 URL:            https://github.com/pop-os/system76-driver
@@ -78,12 +78,16 @@ install -d %{buildroot}%{_localstatedir}/lib/system76-driver
 %license LICENSE
 %{_bindir}/system76-driver
 %{_bindir}/system76-driver-cli
-# The wheel is pure Python (py3-none-any), so pip installs it into
-# python3_sitelib (/usr/lib/python3.14/site-packages), not into
-# %{_libdir} (/usr/lib64) — the first OBS build failed in %files
-# with "Directory not found" for the lib64 paths.
-%{python3_sitelib}/system76driver/
-%{python3_sitelib}/system76driver-*.dist-info/
+# The wheel is pure Python (py3-none-any) and is installed by
+# python3.14's pip, so it lands in python3.14's purelib,
+# /usr/lib/python3.14/site-packages. Name that path explicitly:
+# the generic python3 sitelib macro follows the build
+# environment's default python3 flavour (3.13 on current
+# Tumbleweed), not the 3.14 flavour this package builds with —
+# round 2's build failed in the file list with "Directory not
+# found" for the python3.13 paths.
+%{_prefix}/lib/python3.14/site-packages/system76driver/
+%{_prefix}/lib/python3.14/site-packages/system76driver-*.dist-info/
 # Preemptive directory ownership (same OBS filelist check that
 # failed waydroid and system76-acpi-dkms in this round): the
 # parents of the icon, autostart and system-sleep files below.
@@ -104,6 +108,14 @@ install -d %{buildroot}%{_localstatedir}/lib/system76-driver
 %dir %{_localstatedir}/lib/system76-driver
 
 %changelog
+* Tue Dec 22 2026 Boo15mario - 24.04.23-3
+- Fix %files again: name /usr/lib/python3.14/site-packages
+  explicitly. Round 2 used the generic python3 sitelib macro,
+  which follows the build environment's default python3
+  flavour (3.13), while this package builds and installs with
+  python3.14 — pip had put the package in the python3.14
+  directory and the file list looked in python3.13.
+
 * Tue Dec 22 2026 Boo15mario - 24.04.23-2
 - Fix %files: the pure-Python wheel installs into
   %{python3_sitelib} (/usr/lib), not %{_libdir} (/usr/lib64); the
