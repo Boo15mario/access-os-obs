@@ -1,5 +1,5 @@
 <services>
-  <service name="cargo_vendor">
+  <service name="cargo_vendor" mode="manual">
     <param name="srcdir">system76-power-1.2.8</param>
     <param name="compression">xz</param>
     <param name="update">true</param>

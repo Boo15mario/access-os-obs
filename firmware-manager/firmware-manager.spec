@@ -1,6 +1,6 @@
 Name:           firmware-manager
 Version:        0.1.5
-Release:        1
+Release:        2
 Summary:        Firmware Manager application
 License:        GPL-3.0-or-later
 URL:            https://github.com/pop-os/firmware-manager
@@ -10,14 +10,14 @@ URL:            https://github.com/pop-os/firmware-manager
 Source0:        %{name}-%{version}.tar.gz
 # Vendored crates for the offline OBS build, produced by
 # upstream's own `make vendor` (note: upstream packs this one as
-# an uncompressed vendor.tar). Preferred route: the OBS
-# cargo_vendor source service (see the _service file in this
-# package's directory) generates the vendor tarball and
-# cargo_config on the OBS server; the service output must be
-# named vendor.tar here, matching upstream's Makefile. Fallback:
-# the locally generated vendor.tar recorded in the package
-# README (sha256 there) can be uploaded as Source1 instead.
-Source1:        vendor.tar
+# an uncompressed vendor.tar). The cargo_vendor source service
+# is not installed on the build.opensuse.org service host, so
+# the locally generated vendor tarball is uploaded directly as
+# Source1, xz-compressed for transport; %prep decompresses it
+# back to the literal vendor.tar upstream's Makefile expects.
+# The _service file is kept in manual mode for if the service
+# becomes available server-side again.
+Source1:        vendor.tar.xz
 Source2:        cargo_config
 
 BuildRequires:  cargo
@@ -58,9 +58,10 @@ frontend links against, with its header and pkg-config file.
 %setup -q
 # Do NOT extract the vendor tarball here: upstream's Makefile
 # extracts vendor.tar itself (its vendor-extract step) when
-# VENDOR=1, and fails if the archive is already gone. Just
-# place it in the build dir.
-cp %{SOURCE1} .
+# VENDOR=1, and fails if the archive is already gone. Source1
+# is the xz-compressed transport form; decompress it to the
+# literal vendor.tar the Makefile expects, in the build dir.
+xz -dkc %{SOURCE1} > vendor.tar
 mkdir -p .cargo
 cp %{SOURCE2} .cargo/config
 
@@ -98,6 +99,11 @@ make all VENDOR=1 prefix=%{_prefix} %{?_smp_mflags}
 %{_libdir}/pkgconfig/firmware_manager.pc
 
 %changelog
+* Tue Dec 22 2026 Boo15mario - 0.1.5-2
+- Upload the locally generated vendor tarball directly as
+  Source1 (xz-compressed; %prep restores vendor.tar): the
+  cargo_vendor source service is not installed on the
+  build.opensuse.org service host. _service set to manual mode.
 * Tue Dec 22 2026 Boo15mario - 0.1.5-1
 - Initial OBS packaging for Access OS (System76 set), following
   upstream's Makefile and debian subpackage split.
