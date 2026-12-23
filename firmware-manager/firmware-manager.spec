@@ -1,6 +1,6 @@
 Name:           firmware-manager
 Version:        0.1.5
-Release:        4
+Release:        5
 Summary:        Firmware Manager application
 License:        GPL-3.0-or-later
 URL:            https://github.com/pop-os/firmware-manager
@@ -104,6 +104,20 @@ rmdir %{buildroot}%{_libdir}/systemd/user %{buildroot}%{_libdir}/systemd
 %{_bindir}/com.system76.FirmwareManager
 %{_datadir}/applications/com.system76.FirmwareManager.desktop
 %{_datadir}/metainfo/com.system76.FirmwareManager.appdata.xml
+%dir %{_datadir}/icons/hicolor/16x16@2x
+%dir %{_datadir}/icons/hicolor/16x16@2x/apps
+%dir %{_datadir}/icons/hicolor/24x24@2x
+%dir %{_datadir}/icons/hicolor/24x24@2x/apps
+%dir %{_datadir}/icons/hicolor/32x32@2x
+%dir %{_datadir}/icons/hicolor/32x32@2x/apps
+%dir %{_datadir}/icons/hicolor/48x48@2x
+%dir %{_datadir}/icons/hicolor/48x48@2x/apps
+%dir %{_datadir}/icons/hicolor/64x64@2x
+%dir %{_datadir}/icons/hicolor/64x64@2x/apps
+%dir %{_datadir}/icons/hicolor/128x128@2x
+%dir %{_datadir}/icons/hicolor/128x128@2x/apps
+%dir %{_datadir}/icons/hicolor/256x256@2x
+%dir %{_datadir}/icons/hicolor/256x256@2x/apps
 %{_datadir}/icons/hicolor/*/apps/firmware-manager.png
 %{_datadir}/icons/hicolor/scalable/apps/firmware-manager-symbolic.svg
 
@@ -121,6 +135,9 @@ rmdir %{buildroot}%{_libdir}/systemd/user %{buildroot}%{_libdir}/systemd
 %{_libdir}/pkgconfig/firmware_manager.pc
 
 %changelog
+* Tue Dec 22 2026 Boo15mario - 0.1.5-5
+- Own the hicolor @2x icon directories the package installs
+  into (50-check-filelist).
 * Tue Dec 22 2026 Boo15mario - 0.1.5-4
 - Pass libdir=%{_libdir} to the build and install: upstream's
   Makefile defaults libdir to $(prefix)/lib, so the FFI library
