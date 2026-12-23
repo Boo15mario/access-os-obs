@@ -1,6 +1,6 @@
 Name:           codex-cli
 Version:        0.179.0
-Release:        1
+Release:        2
 Summary:        OpenAI Codex CLI — a local coding agent from OpenAI
 
 # Codex CLI is Apache-2.0 (upstream LICENSE in the npm tarballs).
@@ -18,6 +18,12 @@ URL:            https://github.com/openai/codex
 Source0:        codex-0.179.0.tgz
 Source1:        codex-0.179.0-linux-x64.tgz
 Source2:        codex.sh
+# OBS auto-detects <name>.rpmlintrc among the package sources
+# and applies it to the post-build rpmlint run. It carries
+# path-scoped filters for the error classes the unmodified
+# upstream bundle triggers (missing-hash-section and friends);
+# see the file itself for the per-class justification.
+Source3:        codex-cli.rpmlintrc
 
 ExclusiveArch:  x86_64
 Requires:       nodejs
@@ -75,6 +81,22 @@ install -p -m 0755 %{SOURCE2} %{buildroot}%{_bindir}/codex
 %{_prefix}/lib/codex-cli/
 
 %changelog
+* Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 0.179.0-2
+- Add codex-cli.rpmlintrc (Source3): the 0.179.0-1 OBS build
+  produced the RPM and then aborted in the post-build rpmlint
+  run -- badness 190052 against a threshold of 999, from 63
+  errors that all concern the unmodified upstream bundle in
+  the private /usr/lib/codex-cli tree: 19x missing-hash-section
+  (badness 10000 each) on the voice host's bundled libraries,
+  19x library-without-ldconfig-postin and 19x -postun for the
+  same private libraries, 4x statically-linked-binary for
+  upstream's musl binaries, 1x script-without-shebang for a
+  JSON data file with an executable bit, and 1x
+  env-script-interpreter for codex.js (never executed through
+  its shebang; /usr/bin/codex invokes it via /usr/bin/node).
+  The rpmlintrc filters exactly those classes, each scoped to
+  the /usr/lib/codex-cli path; nothing else is filtered.
+
 * Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 0.179.0-1
 - Adapt the Fedora/COPR spec for openSUSE Tumbleweed (OBS): drop
   %{?dist} from Release; "Fedora Remix" wording replaced with

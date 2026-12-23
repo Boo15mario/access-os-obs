@@ -1,6 +1,6 @@
 Name:           piper-tts
 Version:        1.4.2
-Release:        2
+Release:        3
 Summary:        Fast and local neural text-to-speech engine (Piper)
 
 # piper1-gpl is GPL-3.0-or-later (upstream COPYING / setup.py).
@@ -49,7 +49,16 @@ Requires:       python(abi) = 3.14
 Requires:       python314-onnxruntime >= 1
 Requires:       python314-pathvalidate >= 3
 
-%define python314_sitelib %{_prefix}/lib/python3.14/site-packages
+# The wheel is a platform wheel (it contains the compiled
+# espeakbridge module), so pip installs it into platlib, not
+# purelib. On Tumbleweed platlib is
+# /usr/lib64/python3.14/site-packages (CPython is configured
+# --with-platlibdir=lib64); the Fedora port's hard-coded
+# /usr/lib path is the purelib location and the first OBS
+# builds failed %files with "Directory not found" because the
+# package had landed under lib64. Ask the interpreter for the
+# real platlib instead of hard-coding either layout.
+%define python314_platlib %(python3.14 -c "import sysconfig; print(sysconfig.get_path('platlib'))")
 
 %description
 Piper is a fast and local neural text-to-speech engine (the
@@ -69,6 +78,24 @@ provided or supported by the openSUSE project.
 %patch -P 0 -p1
 
 %build
+# setup.py freezes its package_data file list when it is parsed
+# (it rglobs src/piper/espeak-ng-data), but that directory only
+# comes into existence when CMake's copy_espeak_ng_data target
+# runs during the build -- too late for the list, so a wheel
+# built from the bare upstream tree silently contains no
+# espeak-ng data (and piper needs its bundled copy at runtime:
+# piper/phonemize_espeak.py points espeak-ng at it). Stage the
+# system data into the source tree first, with the same lookup
+# the CMake patch uses (plain directory, else the versioned
+# one Tumbleweed ships); the CMake copy then just re-copies
+# identical content.
+if [ ! -d src/piper/espeak-ng-data ]; then
+    data_dir=/usr/share/espeak-ng-data
+    if [ ! -d "$data_dir" ]; then
+        data_dir=$(ls -d /usr/share/espeak-ng-data-* 2>/dev/null | head -n 1)
+    fi
+    cp -r "$data_dir" src/piper/espeak-ng-data
+fi
 # scikit-build drives CMake, which compiles the espeakbridge
 # module (limited API, cp39-abi3) against the system espeak-ng.
 python3.14 -m pip wheel --no-build-isolation --no-deps \
@@ -82,10 +109,28 @@ python3.14 -m pip install --no-index --no-deps \
 %files
 %license COPYING
 %{_bindir}/piper
-%{python314_sitelib}/piper/
-%{python314_sitelib}/piper_tts-1.4.2.dist-info/
+%{python314_platlib}/piper/
+%{python314_platlib}/piper_tts-1.4.2.dist-info/
 
 %changelog
+* Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.4.2-3
+- Fix the %files paths: the wheel is a platform wheel, so pip
+  installs it into platlib -- /usr/lib64/python3.14/site-packages
+  on Tumbleweed (platlibdir=lib64) -- not the purelib
+  /usr/lib/... path this spec inherited from the Fedora port.
+  The 1.4.2-2 OBS build installed successfully and then failed
+  %files with "Directory not found" for piper/ and the
+  dist-info under /usr/lib; the files were in BUILDROOT under
+  lib64 all along. %files now uses the platlib path queried
+  from the interpreter at build time.
+- Stage the system espeak-ng data into src/piper before
+  building the wheel: setup.py freezes its package_data list
+  at parse time from a directory the CMake copy target only
+  creates mid-build, so the 1.4.2-2 wheel contained no
+  espeak-ng-data at all (verified by rebuilding locally and
+  inspecting the wheel: 0 data files; with the staging step
+  the wheel carries the full data set piper loads at runtime).
+
 * Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.4.2-2
 - Fix the espeak-ng data copy that failed the first OBS build
   (%build died in the CMake target copy_espeak_ng_data, exit

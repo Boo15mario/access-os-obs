@@ -1,0 +1,43 @@
+# rpmlint filters for codex-cli on OBS.
+#
+# This package installs upstream's prebuilt npm distribution,
+# unmodified, into the private directory /usr/lib/codex-cli: the
+# @openai/codex Node launcher plus the @openai/codex-linux-x64
+# package with its musl binaries and the voice host's bundled
+# gstreamer/glib libraries. Those files are loaded privately by
+# the bundled binaries (never linked or dlopened by other
+# packages, and deliberately excluded from the package's
+# Provides/Requires in the spec), so the checks below -- all of
+# which assume system libraries and distribution-built binaries
+# in shared locations -- do not apply to them. Every filter is
+# scoped to the private tree; rpmlint still runs at full
+# strength on everything else in the package (in particular
+# /usr/bin/codex).
+#
+# Error classes seen in the 0.179.0-1 OBS build log
+# (badness 190052, threshold 999, aborting the build):
+
+# The bundled voice-host libraries were built by upstream
+# without a .gnu.hash section; they are not distribution
+# libraries and cannot be rebuilt here.
+addFilter("missing-hash-section.*/usr/lib/codex-cli/")
+
+# The bundled voice-host libraries sit in a private "lib"
+# directory that is not part of the linker cache; running
+# ldconfig for them via %post/%postun would be wrong.
+addFilter("library-without-ldconfig-postin.*/usr/lib/codex-cli/")
+addFilter("library-without-ldconfig-postun.*/usr/lib/codex-cli/")
+
+# Upstream ships its native binaries (codex, codex-code-mode-host,
+# rg, bwrap) statically linked against musl; that is the upstream
+# distribution format for this package.
+addFilter("statically-linked-binary.*/usr/lib/codex-cli/")
+
+# codex-resources/voice/runtime.json is a JSON data file that
+# merely carries an executable bit from the upstream tarball.
+addFilter("script-without-shebang.*/usr/lib/codex-cli/")
+
+# bin/codex.js has a "#!/usr/bin/env node" shebang, but it is
+# never executed through it: /usr/bin/codex runs it explicitly
+# as "/usr/bin/node .../codex.js".
+addFilter("env-script-interpreter.*/usr/lib/codex-cli/node_modules/@openai/codex/bin/codex\\.js")
