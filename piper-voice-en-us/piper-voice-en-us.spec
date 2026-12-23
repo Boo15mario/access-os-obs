@@ -1,6 +1,6 @@
 Name:           piper-voice-en-us
 Version:        1.0
-Release:        1
+Release:        2
 Summary:        en_US Ryan (high) voice model for the Piper TTS engine
 
 # Licensing, stated exactly as upstream states it:
@@ -61,11 +61,23 @@ install -d %{buildroot}%{_docdir}/%{name}
 install -p -m 0644 %{SOURCE2} %{buildroot}%{_docdir}/%{name}/MODEL_CARD
 
 %files
+%dir %{_datadir}/piper
+%dir %{_datadir}/piper/voices
 %{_datadir}/piper/voices/en_US-ryan-high.onnx
 %{_datadir}/piper/voices/en_US-ryan-high.onnx.json
+%dir %{_docdir}/%{name}
 %doc %{_docdir}/%{name}/MODEL_CARD
 
 %changelog
+* Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.0-2
+- Own /usr/share/piper, /usr/share/piper/voices and the
+  package doc directory (%dir entries in %files). Pre-emptive
+  fix from the OBS audit of the sibling packages: the OBS
+  post-build filelist check fails builds with "directories
+  not owned by a package" for exactly this shape (it failed
+  access-os-arcade-config and access-os-plymouth-theme on
+  their first OBS builds). Payload unchanged.
+
 * Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.0-1
 - Adapt the Fedora/COPR spec for openSUSE Tumbleweed (OBS): drop
   %%{?dist} from Release; Requires repointed from Fedora's

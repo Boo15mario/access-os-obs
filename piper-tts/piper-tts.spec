@@ -1,6 +1,6 @@
 Name:           piper-tts
 Version:        1.4.2
-Release:        1
+Release:        2
 Summary:        Fast and local neural text-to-speech engine (Piper)
 
 # piper1-gpl is GPL-3.0-or-later (upstream COPYING / setup.py).
@@ -29,6 +29,12 @@ BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  pkgconfig
 BuildRequires:  espeak-ng-devel
+# libespeak-ng1 owns the espeak-ng data directory the build
+# copies into the wheel (on Tumbleweed the versioned
+# /usr/share/espeak-ng-data-<version>). espeak-ng-devel already
+# requires it; the explicit BuildRequires documents that the
+# data files, not just the headers/library, are a build input.
+BuildRequires:  libespeak-ng1
 BuildRequires:  python314-devel
 BuildRequires:  python314-pip
 BuildRequires:  python314-setuptools
@@ -80,6 +86,26 @@ python3.14 -m pip install --no-index --no-deps \
 %{python314_sitelib}/piper_tts-1.4.2.dist-info/
 
 %changelog
+* Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.4.2-2
+- Fix the espeak-ng data copy that failed the first OBS build
+  (%build died in the CMake target copy_espeak_ng_data, exit
+  code 1, no compiler error): the patch hard-coded the data
+  source as /usr/share/espeak-ng-data, but Tumbleweed ships
+  the data in a versioned directory,
+  /usr/share/espeak-ng-data-<version>, owned by libespeak-ng1
+  (verified against the Tumbleweed 1.52.0-2.7 RPMs), so the
+  copy source did not exist in the build root. The patch now
+  locates the data directory at configure time (plain name
+  first, then the versioned glob) and fails with a clear
+  FATAL_ERROR if neither exists. Verified locally: the
+  patched CMake configures against the real Tumbleweed data
+  layout and the copy target copies all 513 data files; the
+  old path reproduces the exit-code-1 copy failure. Add an
+  explicit BuildRequires on libespeak-ng1 (already pulled in
+  by espeak-ng-devel) since its data files are a build input.
+  The full wheel build remains unverified outside OBS (no
+  local Python 3.14 + scikit-build-core environment).
+
 * Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.4.2-1
 - Initial openSUSE Tumbleweed (OBS) packaging of Piper 1.4.2 for
   Access OS, ported from Fedora's python-piper-tts (same upstream

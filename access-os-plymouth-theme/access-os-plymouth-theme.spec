@@ -1,6 +1,6 @@
 Name:           access-os-plymouth-theme
 Version:        1.0
-Release:        4
+Release:        5
 Summary:        Access OS Plymouth boot theme (black background, Access OS ring and logo)
 
 License:        GPL-3.0-or-later
@@ -55,9 +55,18 @@ fi
 %files
 %license LICENSE
 %doc README.md
+%dir %{_datadir}/plymouth
+%dir %{_datadir}/plymouth/themes
 %{_datadir}/plymouth/themes/access-os-boot/
 
 %changelog
+* Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.0-5
+- Own /usr/share/plymouth and /usr/share/plymouth/themes
+  (%dir entries in %files): the OBS post-build filelist check
+  failed the 1.0-4 build with "directories not owned by a
+  package" for both. Same fix class as access-os-branding 1.1.
+  Payload unchanged.
+
 * Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.0-4
 - Adapt the Fedora/COPR spec for openSUSE Tumbleweed (OBS): drop
   %%{?dist} from Release; BuildRequires librsvg2-tools becomes

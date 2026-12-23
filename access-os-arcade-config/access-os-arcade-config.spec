@@ -1,6 +1,6 @@
 Name:           access-os-arcade-config
 Version:        1.0
-Release:        2
+Release:        3
 Summary:        Inert ES-DE arcade templates for Access OS, based on openSUSE
 
 License:        CC0-1.0
@@ -49,11 +49,20 @@ install -Dm0644 %{SOURCE1} %{buildroot}%{_datadir}/access-os/arcade/es_settings.
 install -Dm0644 %{SOURCE2} %{buildroot}%{_datadir}/access-os/arcade/es_systems.xml
 
 %files
+%dir %{_datadir}/access-os
+%dir %{_datadir}/access-os/arcade
 %{_datadir}/access-os/arcade/es-de-autostart.desktop
 %{_datadir}/access-os/arcade/es_settings.xml
 %{_datadir}/access-os/arcade/es_systems.xml
 
 %changelog
+* Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.0-3
+- Own /usr/share/access-os and /usr/share/access-os/arcade
+  (%dir entries in %files): the OBS post-build filelist check
+  failed the 1.0-2 build with "directories not owned by a
+  package" for both. Same fix class as access-os-branding 1.1.
+  Payload unchanged.
+
 * Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.0-2
 - Adapt the Fedora/COPR spec for openSUSE Tumbleweed (OBS): drop
   %{?dist} from Release; "Fedora Remix" wording replaced with

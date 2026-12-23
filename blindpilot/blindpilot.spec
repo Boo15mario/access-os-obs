@@ -1,6 +1,6 @@
 Name:           blindpilot
 Version:        0.71.0
-Release:        2
+Release:        3
 Summary:        Screen-reader-first desktop front end for AI coding agents
 
 # BlindPilot itself is MIT (upstream LICENSE, shipped as %%license).
@@ -103,6 +103,7 @@ install -d %{buildroot}%{_licensedir}/%{name}
 install -p -m 0644 %{SOURCE4} %{buildroot}%{_licensedir}/%{name}/LICENSE
 
 %files
+%dir %{_licensedir}/%{name}
 %license %{_licensedir}/%{name}/LICENSE
 %{_bindir}/blindpilot
 %{_prefix}/lib/blindpilot/
@@ -110,6 +111,18 @@ install -p -m 0644 %{SOURCE4} %{buildroot}%{_licensedir}/%{name}/LICENSE
 %{_datadir}/pixmaps/blindpilot.png
 
 %changelog
+* Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 0.71.0-3
+- Own /usr/share/licenses/blindpilot (%dir entry in %files).
+  Pre-emptive fix from the OBS audit of the sibling packages:
+  the OBS post-build filelist check fails builds with
+  "directories not owned by a package" for exactly this shape
+  (it failed access-os-arcade-config and
+  access-os-plymouth-theme on their first OBS builds). The
+  bundle tree under /usr/lib/blindpilot was already owned via
+  its trailing-slash %files entry, and /usr/share/applications
+  and /usr/share/pixmaps are owned by the filesystem package.
+  Payload unchanged.
+
 * Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 0.71.0-2
 - Adapt the Fedora/COPR spec for openSUSE Tumbleweed (OBS): drop
   %{?dist} from Release; "Fedora Remix" wording replaced with
