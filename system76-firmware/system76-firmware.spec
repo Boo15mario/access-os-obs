@@ -1,6 +1,6 @@
 Name:           system76-firmware
 Version:        1.0.79
-Release:        1
+Release:        2
 Summary:        System76 Firmware update tool and daemon
 License:        GPL-3.0-or-later
 URL:            https://github.com/pop-os/system76-firmware
@@ -77,11 +77,16 @@ mv %{buildroot}%{_sysconfdir}/systemd/system/system76-firmware-daemon.service \
 
 %files daemon
 %license LICENSE
+%dir %{_prefix}/lib/system76-firmware
 %{_prefix}/lib/system76-firmware/system76-firmware-daemon
 %config %{_sysconfdir}/dbus-1/system.d/system76-firmware-daemon.conf
 %{_unitdir}/system76-firmware-daemon.service
 
 %changelog
+* Tue Dec 22 2026 Boo15mario - 1.0.79-2
+- Own %{_prefix}/lib/system76-firmware in the daemon subpackage so
+  the OBS filelist check passes (no other package owns the dir).
+
 * Tue Dec 22 2026 Boo15mario - 1.0.79-1
 - Initial OBS packaging for Access OS (System76 set), following
   upstream's Makefile and debian subpackage split.
