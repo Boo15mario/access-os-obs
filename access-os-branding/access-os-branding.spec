@@ -1,5 +1,5 @@
 Name:           access-os-branding
-Version:        1.2
+Version:        1.3
 Release:        1
 Summary:        Branding for Access OS, based on openSUSE
 
@@ -87,7 +87,9 @@ and login message (issue.d, issue.net, motd.d), the legal notice,
 the Access OS logo artwork, and the default wallpaper — this
 package is the image's wallpaper-branding provider. It also
 carries the Access OS GDM (login screen) theme as a dconf keyfile
-(the Braille Dots background and an Access OS login banner), the
+(the Braille Dots background and an Access OS login banner) plus
+the corrected gdm dconf profile that makes the keyfile effective
+on Tumbleweed, the
 system-wide Flathub flatpak remote declaration, and the
 first-boot unit that installs Extension Manager from Flathub.
 
@@ -253,25 +255,45 @@ install -Dm0644 NOTICE %{buildroot}%{_datadir}/%{name}/NOTICE
 install -Dm0644 logos/access-os-logo.svg %{buildroot}%{_datadir}/%{name}/logos/access-os-logo.svg
 install -Dm0644 logos/access-os-icon.svg %{buildroot}%{_datadir}/%{name}/logos/access-os-icon.svg
 # GDM (login screen) theme (added 1.2, directed by Alek
-# 2026-12-23). The mechanism is GNOME's supported one for
-# administrators: the gdm package ships a dconf profile named
-# "gdm" (/usr/share/dconf/profile/gdm) whose system-db is
-# compiled from keyfiles in /etc/dconf/db/gdm.d/, so this package
-# ships exactly one keyfile there — the greeter background (the
-# dark Braille Dots wallpaper from this package's own payload:
-# its dot field spells "Access OS" in real Braille, and the dark
-# ground keeps the greeter's white text high-contrast) and the
-# login banner. Deliberately NOT a replaced
-# gnome-shell-theme.gresource: that file belongs to the
-# gnome-shell package and a payload copy would silently revert
-# on the next gnome-shell update, while a keyfile is untouched
-# by it. Nothing in the keyfile touches the greeter's
+# 2026-12-23; profile added 1.3). The mechanism is GNOME's
+# supported one for administrators: keyfiles in
+# /etc/dconf/db/gdm.d/ are compiled into the system-db:gdm
+# database, and this package ships exactly one keyfile there —
+# the greeter background (the dark Braille Dots wallpaper from
+# this package's own payload: its dot field spells "Access OS"
+# in real Braille, and the dark ground keeps the greeter's
+# white text high-contrast) and the login banner. Deliberately
+# NOT a replaced gnome-shell-theme.gresource: that file belongs
+# to the gnome-shell package and a payload copy would silently
+# revert on the next gnome-shell update, while a keyfile is
+# untouched by it. Nothing in the keyfile touches the greeter's
 # accessibility menu or any a11y key — Orca at the login screen
 # keeps working exactly as stock GDM provides it. The
 # %posttrans scriptlet below recompiles the databases so the
 # theme is live without waiting for another package's trigger
 # (gdm's own %posttrans does the same).
 install -Dm0644 gdm/00-access-os %{buildroot}%{_sysconfdir}/dconf/db/gdm.d/00-access-os
+# The 1.2 VM proof (2026-12-23) found the keyfile alone is not
+# enough on Tumbleweed: the shipped vendor profile
+# (/usr/share/dconf/profile/gdm, gdm 51.2) contains only
+# user-db:user and the file-db of gdm's compiled defaults — no
+# system-db:gdm line — so the greeter never reads the compiled
+# database. Since 1.3 this package ships the corrected profile
+# at /etc/dconf/profile/gdm (the path dconf reads in preference
+# to the vendor profile): the vendor lines plus system-db:gdm,
+# order preserved. With it, the login banner demonstrably
+# renders (login dialog, password screen; screendump-verified
+# in the 1.3 VM proof). The background is a different story on
+# this shell: gnome-shell 51.2's greeter draws no
+# settings-driven background image at all — its layout manager
+# skips background creation in greeter mode and neither the
+# login dialog nor the screen shield creates one; the backdrop
+# is the shell's fixed system background colour. The keyfile's
+# background values stay: they are the correct settings, they
+# take effect on shells whose greeter consumes them (Fedora's
+# does), and they will take effect here unchanged if a future
+# Tumbleweed shell restores greeter backgrounds.
+install -Dm0644 dconf-profile/gdm %{buildroot}%{_sysconfdir}/dconf/profile/gdm
 # Flathub remote + Extension Manager (added 1.2, directed by
 # Alek 2026-12-23; this also answers the 2026-12-18 open Flathub
 # question in the image tree). Three pieces:
@@ -367,6 +389,8 @@ fi
 %dir %{_sysconfdir}/dconf/db
 %dir %{_sysconfdir}/dconf/db/gdm.d
 %{_sysconfdir}/dconf/db/gdm.d/00-access-os
+%dir %{_sysconfdir}/dconf/profile
+%{_sysconfdir}/dconf/profile/gdm
 # Flathub + Extension Manager (1.2); same co-ownership reasoning
 # for the flatpak and systemd directories.
 %dir %{_datadir}/flatpak
@@ -382,6 +406,22 @@ fi
 
 %changelog
 # Generate real entries with `osc vc` once the package exists in OBS.
+* Wed Dec 23 2026 Boo15mario - 1.3-1
+- Make the GDM theme take effect on Tumbleweed: ship the
+  corrected dconf profile at /etc/dconf/profile/gdm (the vendor
+  lines plus the system-db:gdm line Tumbleweed's shipped
+  profile omits), so the greeter actually reads the compiled
+  keyfile database. The login banner ("Welcome to Access OS —
+  Based on openSUSE") is screendump-verified rendering on the
+  login dialog's password screen with this profile. Honest
+  limit, established from the gnome-shell 51.2 sources and VM
+  screendumps: that shell's greeter draws no settings-driven
+  background image in greeter mode at all, so the Braille Dots
+  background values — unchanged, and effective on shells whose
+  greeter consumes them — do not render on Tumbleweed's
+  current shell; the greeter backdrop there remains the
+  shell's fixed system background colour. No accessibility key
+  or database is touched.
 * Wed Dec 23 2026 Boo15mario - 1.2-1
 - Add the Access OS GDM (login screen) theme (directed by Alek
   2026-12-23): a dconf keyfile at /etc/dconf/db/gdm.d/00-access-os
