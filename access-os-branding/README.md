@@ -6,12 +6,21 @@ built for `openSUSE_Tumbleweed` (x86_64 project; the package itself
 is noarch).
 
 - Package: **access-os-branding 1.2-1** (noarch), MIT licensed
-- OBS status: 1.2 sources pushed to this repo 2026-12-23; the OBS
-  upload itself (web UI) is the remaining step — once the two source
-  files below replace the 1.1 files in the OBS package, OBS builds
-  and publishes automatically, as 1.1 did (published 2026-12-21 as
-  access-os-branding-1.1-4.1.noarch.rpm at
-  https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/).
+- OBS build: **succeeded** (2026-12-23, source revision 6, uploaded
+  with osc); published as access-os-branding-1.2-1.1.noarch.rpm at
+  https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/
+- VM proof (2026-12-23, on a Tumbleweed system the current CLI
+  installer built using this 1.2 package from OBS): the Extension
+  Manager half is fully proven — the Flathub remote is present
+  system-wide from the shipped remotes.d file, and the first-boot
+  unit installed com.mattjakeman.ExtensionManager 0.7.0 as a system
+  flatpak and wrote its done-file. The GDM theme half does NOT take
+  effect on this snapshot (gdm 51.2 / gnome-shell 51.2): the
+  keyfile compiles into the gdm dconf database, but Tumbleweed's
+  gdm dconf profile ships without a system-db:gdm line, and even
+  with a corrected profile the shell 51 greeter still renders its
+  default backdrop in screendumps. Root-cause evidence is recorded
+  in the Access OS Tumbleweed working notes (GNOME additions).
 - What it is: Access OS's identity package and its
   distribution-release replacement. It owns /usr/lib/os-release,
   provides and conflicts `distribution-release` (the Aeon/Kalpa
