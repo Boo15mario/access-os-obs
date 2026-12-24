@@ -6,12 +6,25 @@ built for `openSUSE_Tumbleweed` (x86_64 project; the package itself
 is noarch).
 
 - Package: **access-os-branding 1.3-1** (noarch), MIT licensed
-- OBS status: 1.2 was uploaded via osc on 2026-12-23 (revision 6)
-  and published as access-os-branding-1.2-1.1.noarch.rpm. The 1.3
-  sources below were pushed to this repo 2026-12-23; the osc upload,
-  build, publish and a fresh-install VM proof (fixed installer +
-  this branding) follow the 1.2 pattern and their outcome is
-  recorded here once complete.
+- OBS build: **succeeded** (2026-12-23, source revision 7, uploaded
+  with osc); published as access-os-branding-1.3-1.1.noarch.rpm at
+  https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/
+- VM proof (2026-12-23, one fresh unattended CLI install that pulled
+  this 1.3 package from OBS; branding 1.3-1.1 installed, rpm -V
+  clean): the installer's NetworkManager fix is verified on the
+  same install — NetworkManager and NetworkManager-wait-online
+  were enabled at install time, and the installed system came up
+  networked unaided on first boot (address by DHCP, DNS resolving).
+  The Extension Manager first-boot unit ran unaided to DONE, and
+  com.mattjakeman.ExtensionManager 0.7.0 is installed as a system
+  flatpak. On the greeter, gsettings as the gdm user returns the
+  themed values and the login banner ("Welcome to Access OS —
+  Based on openSUSE") renders on the auth (password) screen,
+  screendump-verified. The Braille Dots background does not render:
+  gnome-shell 51.2's greeter creates no background actor in greeter
+  mode and uses a fixed backdrop colour — proven from the shell
+  source, not a settings failure; the same keyfile values do render
+  on Fedora's greeter.
 - What it is: Access OS's identity package and its
   distribution-release replacement. It owns /usr/lib/os-release,
   provides and conflicts `distribution-release` (the Aeon/Kalpa
