@@ -1,5 +1,5 @@
 Name:           codex-cli
-Version:        0.179.0
+Version:        0.180.0
 Release:        2
 Summary:        OpenAI Codex CLI — a local coding agent from OpenAI
 
@@ -11,12 +11,12 @@ URL:            https://github.com/openai/codex
 # so the packages are shipped as SRPM sources and installed offline
 # in %%install. sha256 of each tarball, as downloaded from the npm
 # registry and verified locally:
-#   codex-0.179.0.tgz (@openai/codex, the Node launcher package)
-#     5d4c949982396e7cdab06646913bd7b45349021d533658bc35adb5c0ab638363
-#   codex-0.179.0-linux-x64.tgz (@openai/codex-linux-x64, native binary)
-#     d30846a4ec4cf6176887936b204af7cf2125c06869958194856a4cc5d08e4810
-Source0:        codex-0.179.0.tgz
-Source1:        codex-0.179.0-linux-x64.tgz
+#   codex-0.180.0.tgz (@openai/codex, the Node launcher package)
+#     e901cbeba1224d545f653b84c7e15c105f0d20e249834c0ab6e525b0cbac6524
+#   codex-0.180.0-linux-x64.tgz (@openai/codex-linux-x64, native binary)
+#     237ce4730665925c4d49d870daf3a26605a24fdc60987abc939c47085ab44571
+Source0:        codex-0.180.0.tgz
+Source1:        codex-0.180.0-linux-x64.tgz
 Source2:        codex.sh
 # OBS auto-detects <name>.rpmlintrc among the package sources
 # and applies it to the post-build rpmlint run. It carries
@@ -48,7 +48,7 @@ computer: it can read, change, and run code in a directory you choose,
 working with your existing tools and sign-in.
 
 This package bundles the upstream npm distribution of Codex CLI
-0.179.0 for linux-x64 — the @openai/codex Node launcher plus the
+0.180.0 for linux-x64 — the @openai/codex Node launcher plus the
 @openai/codex-linux-x64 native binary package — into the private
 directory /usr/lib/codex-cli, with /usr/bin/codex as the launcher.
 No network is used at install time.
@@ -81,33 +81,3 @@ install -p -m 0755 %{SOURCE2} %{buildroot}%{_bindir}/codex
 %{_prefix}/lib/codex-cli/
 
 %changelog
-* Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 0.179.0-2
-- Add codex-cli.rpmlintrc (Source3): the 0.179.0-1 OBS build
-  produced the RPM and then aborted in the post-build rpmlint
-  run -- badness 190052 against a threshold of 999, from 63
-  errors that all concern the unmodified upstream bundle in
-  the private /usr/lib/codex-cli tree: 19x missing-hash-section
-  (badness 10000 each) on the voice host's bundled libraries,
-  19x library-without-ldconfig-postin and 19x -postun for the
-  same private libraries, 4x statically-linked-binary for
-  upstream's musl binaries, 1x script-without-shebang for a
-  JSON data file with an executable bit, and 1x
-  env-script-interpreter for codex.js (never executed through
-  its shebang; /usr/bin/codex invokes it via /usr/bin/node).
-  The rpmlintrc filters exactly those classes, each scoped to
-  the /usr/lib/codex-cli path; nothing else is filtered.
-
-* Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 0.179.0-1
-- Adapt the Fedora/COPR spec for openSUSE Tumbleweed (OBS): drop
-  %{?dist} from Release; "Fedora Remix" wording replaced with
-  the "Based on openSUSE" form. Requires: nodejs carries over:
-  verified 2026-12-22 that Tumbleweed's nodejs-default and
-  nodejs26 packages Provide the bare nodejs name. Payload
-  unchanged from the Fedora 0.179.0-1 package.
-
-* Thu Dec 18 2026 Alek Don Balaberda <alek@boo15mario.com> - 0.179.0-1
-- Initial package of Codex CLI 0.179.0 for the Access OS COPR.
-  Bundled private-directory install under /usr/lib/codex-cli from
-  the upstream npm tarballs (@openai/codex launcher +
-  @openai/codex-linux-x64 native binary); tarball sha256 sums are
-  recorded in the spec header.

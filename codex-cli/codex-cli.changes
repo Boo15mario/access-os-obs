@@ -1,0 +1,44 @@
+-------------------------------------------------------------------
+Fri Dec 25 13:11:25 UTC 2026 - Boo15mario <bala.alek@gmail.com>
+
+- Update to 0.180.0 using the upstream npm launcher and linux-x64
+  binary tarballs; refresh source versions and SHA-256 checksums.
+- Move existing inline changelog history into this .changes file to
+  keep OBS changelog conversion from placing legacy text in %files.
+
+-------------------------------------------------------------------
+Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 0.179.0-2
+
+- Add codex-cli.rpmlintrc (Source3): the 0.179.0-1 OBS build
+  produced the RPM and then aborted in the post-build rpmlint
+  run -- badness 190052 against a threshold of 999, from 63
+  errors that all concern the unmodified upstream bundle in
+  the private /usr/lib/codex-cli tree: 19x missing-hash-section
+  (badness 10000 each) on the voice host's bundled libraries,
+  19x library-without-ldconfig-postin and 19x -postun for the
+  same private libraries, 4x statically-linked-binary for
+  upstream's musl binaries, 1x script-without-shebang for a
+  JSON data file with an executable bit, and 1x
+  env-script-interpreter for codex.js (never executed through
+  its shebang; /usr/bin/codex invokes it via /usr/bin/node).
+  The rpmlintrc filters exactly those classes, each scoped to
+  the /usr/lib/codex-cli path; nothing else is filtered.
+
+-------------------------------------------------------------------
+Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 0.179.0-1
+
+- Adapt the Fedora/COPR spec for openSUSE Tumbleweed (OBS): drop
+  %{?dist} from Release; "Fedora Remix" wording replaced with
+  the "Based on openSUSE" form. Requires: nodejs carries over:
+  verified 2026-12-22 that Tumbleweed's nodejs-default and
+  nodejs26 packages Provide the bare nodejs name. Payload
+  unchanged from the Fedora 0.179.0-1 package.
+
+-------------------------------------------------------------------
+Thu Dec 18 2026 Alek Don Balaberda <alek@boo15mario.com> - 0.179.0-1
+
+- Initial package of Codex CLI 0.179.0 for the Access OS COPR.
+  Bundled private-directory install under /usr/lib/codex-cli from
+  the upstream npm tarballs (@openai/codex launcher +
+  @openai/codex-linux-x64 native binary); tarball sha256 sums are
+  recorded in the spec header.
