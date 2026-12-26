@@ -1,0 +1,44 @@
+{
+  "version": "0.8.0",
+  "factory_rev": "7",
+  "factory_srcmd5": "9f4cce7735e22a283340306aed8d32e2",
+  "files": [
+    {
+      "name": "hyprland-protocols-0.8.0.tar.gz",
+      "md5": "2a483ee9a73013f57e870bdc4ab4c1f7",
+      "size": "12311",
+      "mtime": "1792830749",
+      "sha256": "e41ab206d89259fdf2059fdc523c39133e23ed9efa8b0ef0de9aeed61be96e72"
+    },
+    {
+      "name": "hyprland-protocols.changes",
+      "md5": "950f17649fe74d54832f177bafb8eb32",
+      "size": "2000",
+      "mtime": "1793205846",
+      "sha256": "bb2e0a248213aca2914ca21299140c06b17b6b7a256b58d5dc15c43933246cca"
+    },
+    {
+      "name": "hyprland-protocols.spec",
+      "md5": "dad09e6a74120e0b9c514086d1e46a43",
+      "size": "1953",
+      "mtime": "1792830749",
+      "sha256": "7bcc22199d94dae18f27601301b5ba0a4eb08149d029a742d34092b737117505"
+    }
+  ],
+  "obs_srcmd5": "13894035f46b97f920a0d5af448161d7",
+  "obs_rev": "3",
+  "access_os_files": [
+    {
+      "name": "hyprland-protocols-0.8.0.tar.gz",
+      "sha256": "e41ab206d89259fdf2059fdc523c39133e23ed9efa8b0ef0de9aeed61be96e72"
+    },
+    {
+      "name": "hyprland-protocols.changes",
+      "sha256": "0a85307399745cec70e1a2faca2485ff1d330878ee1eb0c9930f873b76aac364"
+    },
+    {
+      "name": "hyprland-protocols.spec",
+      "sha256": "7bcc22199d94dae18f27601301b5ba0a4eb08149d029a742d34092b737117505"
+    }
+  ]
+}

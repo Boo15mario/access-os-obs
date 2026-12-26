@@ -1,0 +1,110 @@
+{
+  "version": "0.57.2",
+  "factory_rev": "57",
+  "factory_srcmd5": "478e27d02eb5375f4c914847435f15b5",
+  "files": [
+    {
+      "name": "Splashes.hpp.opensuse",
+      "md5": "950422f8b339c32fb14f8cf3c8744fc2",
+      "size": "2193",
+      "mtime": "1769967701",
+      "sha256": "a9892371b42a56f836c516dfff053c82119d2643c623fd9e9c3e6a061a5e2e64"
+    },
+    {
+      "name": "_service",
+      "md5": "b5037e169a9cdcfd38f634179da50762",
+      "size": "661",
+      "mtime": "1681215628",
+      "sha256": "32027fed1aa16ea4505768a8d8d12399124a9374a736eab529aac9ae4fa91dd1"
+    },
+    {
+      "name": "disable-donation-nag-popup.patch",
+      "md5": "c4384170808dd57bd1012b6c832de702",
+      "size": "964",
+      "mtime": "1778339596",
+      "sha256": "de1e7acdac4adaa16c59d8f92932d7f73051ddb221fdaa62c6376eaf179634d8"
+    },
+    {
+      "name": "hyprland-0.57.2.tar.xz",
+      "md5": "dc02da5d370b7a3923db272a325601c8",
+      "size": "52660980",
+      "mtime": "1794236712",
+      "sha256": "afba9a7d6c3d48a92ebc573f5973769ab42498bb5122aa365d3a98838b11d1b9"
+    },
+    {
+      "name": "hyprland.changes",
+      "md5": "ac597d6eeea8c65daff43b493bd0bcdd",
+      "size": "361239",
+      "mtime": "1794230864",
+      "sha256": "004c8d22283cb38cc95ff70e1913be1887e888adf43690a01dd4b2a6891e8423"
+    },
+    {
+      "name": "hyprland.rpmlintrc",
+      "md5": "141c4b41b2f2d177393b51124d842ac8",
+      "size": "46",
+      "mtime": "1718401898",
+      "sha256": "16912073f4f07d39b1797eab5a336efdd7463ff56da4f81099f030a922972a0e"
+    },
+    {
+      "name": "hyprland.spec",
+      "md5": "83fd0dc411b07cad229b84f95ef378b2",
+      "size": "6463",
+      "mtime": "1794230864",
+      "sha256": "0aad9e55d9009590ec4f95415dedaa22c7d2784864cd2606ecd2f6fbfb91c077"
+    },
+    {
+      "name": "revert-modernize-truthy.patch",
+      "md5": "3c884d16233bea1d9d4b2c588a465da8",
+      "size": "1514",
+      "mtime": "1784584089",
+      "sha256": "d603a1ba6a89f3070df85ccc5f4dcb421a9c8bf2c73855728e897eaeec2ba3bb"
+    },
+    {
+      "name": "start_hyprland_no_nixgl.patch",
+      "md5": "8821cc123b20521f7ef5bed16fcbd4dc",
+      "size": "8211",
+      "mtime": "1794238088",
+      "sha256": "dbac1ab35af3a02dd8c7cc71e30581ea91ca24b17f47b77607934ec41242a08a"
+    }
+  ],
+  "obs_srcmd5": "af29f4399d4825b8c77e9416a4746b42",
+  "obs_rev": "3",
+  "access_os_files": [
+    {
+      "name": "Splashes.hpp.opensuse",
+      "sha256": "a9892371b42a56f836c516dfff053c82119d2643c623fd9e9c3e6a061a5e2e64"
+    },
+    {
+      "name": "_service",
+      "sha256": "2a97f765e3fbfcc176e51f673aba37d9f5e6e018aefc36fa316c4de890e05ad6"
+    },
+    {
+      "name": "disable-donation-nag-popup.patch",
+      "sha256": "de1e7acdac4adaa16c59d8f92932d7f73051ddb221fdaa62c6376eaf179634d8"
+    },
+    {
+      "name": "hyprland-0.57.2.tar.xz",
+      "sha256": "afba9a7d6c3d48a92ebc573f5973769ab42498bb5122aa365d3a98838b11d1b9"
+    },
+    {
+      "name": "hyprland.changes",
+      "sha256": "e28ac5b60485e79b03cb3a3262aa99819c5b41c23baab944f2ae85bb139bdbff"
+    },
+    {
+      "name": "hyprland.rpmlintrc",
+      "sha256": "16912073f4f07d39b1797eab5a336efdd7463ff56da4f81099f030a922972a0e"
+    },
+    {
+      "name": "hyprland.spec",
+      "sha256": "b0854a8f19d6e3c349c23dec687ba90c81195e5f29ee26704986568412a85104"
+    },
+    {
+      "name": "revert-modernize-truthy.patch",
+      "sha256": "d603a1ba6a89f3070df85ccc5f4dcb421a9c8bf2c73855728e897eaeec2ba3bb"
+    },
+    {
+      "name": "start_hyprland_no_nixgl.patch",
+      "sha256": "dbac1ab35af3a02dd8c7cc71e30581ea91ca24b17f47b77607934ec41242a08a"
+    }
+  ]
+}

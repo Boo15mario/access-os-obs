@@ -1,0 +1,77 @@
+{
+  "version": "0.4.6",
+  "factory_rev": "8",
+  "factory_srcmd5": "ce624fcf4969571a69dd6f8367323676",
+  "files": [
+    {
+      "name": "_service",
+      "md5": "2ae0a5f31babd28368ede01f1b708372",
+      "size": "636",
+      "mtime": "1717668990",
+      "sha256": "b51f70c517b13b8c31bf1b1b41d87855350a2105e00d07afc82abfb3d0598770"
+    },
+    {
+      "name": "hyprwayland-scanner-0.4.6.obscpio",
+      "md5": "228f0cf95e5b609e26431d45fd6e3f4b",
+      "size": "49674",
+      "mtime": "1784210373",
+      "sha256": "a7fcf5e2a872c450fb0c6d2d8207e575b7c5c06c3fed462ed22c2dc75df7e3bc"
+    },
+    {
+      "name": "hyprwayland-scanner.changes",
+      "md5": "406c338b181c07de443e1713f0b5fc52",
+      "size": "2834",
+      "mtime": "1784210373",
+      "sha256": "c4d358f9d703b3cc93e99893950d4b939629f40a010019548648e17420189193"
+    },
+    {
+      "name": "hyprwayland-scanner.obsinfo",
+      "md5": "062df850ce25b827559054faced8b34d",
+      "size": "108",
+      "mtime": "1784210373",
+      "sha256": "4bce78b729d882a49473fd068866eabb6f0f9d2b16c50090568db20645e219af"
+    },
+    {
+      "name": "hyprwayland-scanner.rpmlintrc",
+      "md5": "a8031c13cb3a4cb232bed0fd7f42dd4e",
+      "size": "45",
+      "mtime": "1714862277",
+      "sha256": "879d781797c9421ad868a48227470bb7ce6766a737645b3cb3dd8715dda2e061"
+    },
+    {
+      "name": "hyprwayland-scanner.spec",
+      "md5": "7cbbdfa14a004b732d306bbe11dba216",
+      "size": "1477",
+      "mtime": "1784210374",
+      "sha256": "1838b1623ad71d93768a302b90e16597f38d85256641c0c19f9f8367cfa286da"
+    }
+  ],
+  "obs_srcmd5": "b10fe61bcce6ec2c430bc4da4f0badf0",
+  "obs_rev": "3",
+  "access_os_files": [
+    {
+      "name": "_service",
+      "sha256": "277212d6a68fda22d13a877677a9845af817e218b0393ad350b72af452ee8154"
+    },
+    {
+      "name": "hyprwayland-scanner-0.4.6.obscpio",
+      "sha256": "a7fcf5e2a872c450fb0c6d2d8207e575b7c5c06c3fed462ed22c2dc75df7e3bc"
+    },
+    {
+      "name": "hyprwayland-scanner.changes",
+      "sha256": "7ab7c8f00e3de6a7b8e1ecd663981602f4f7a974eb8cf45a14f51038e4cf0c17"
+    },
+    {
+      "name": "hyprwayland-scanner.obsinfo",
+      "sha256": "4bce78b729d882a49473fd068866eabb6f0f9d2b16c50090568db20645e219af"
+    },
+    {
+      "name": "hyprwayland-scanner.rpmlintrc",
+      "sha256": "879d781797c9421ad868a48227470bb7ce6766a737645b3cb3dd8715dda2e061"
+    },
+    {
+      "name": "hyprwayland-scanner.spec",
+      "sha256": "1838b1623ad71d93768a302b90e16597f38d85256641c0c19f9f8367cfa286da"
+    }
+  ]
+}

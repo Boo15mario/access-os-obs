@@ -1,0 +1,44 @@
+{
+  "version": "0.6.7",
+  "factory_rev": "8",
+  "factory_srcmd5": "a0c0ee9f05bf67f91c761d1232428ba0",
+  "files": [
+    {
+      "name": "hyprlang-0.6.7.tar.gz",
+      "md5": "b563a8db0311d1879052f76092da963c",
+      "size": "63195",
+      "mtime": "1767043526",
+      "sha256": "e8d54af895ec04fe99553c68d1255dceddb43723ada4a134acdd46bfe1dbf924"
+    },
+    {
+      "name": "hyprlang.changes",
+      "md5": "e4b6feeb3369204d252c80a782c96cde",
+      "size": "4002",
+      "mtime": "1767043526",
+      "sha256": "be4a04ac0a1aef90bd7eae317770d33023d056df994b14e3182f8bc64bd61833"
+    },
+    {
+      "name": "hyprlang.spec",
+      "md5": "1576ca7fdc11680dea276a1bb7b09363",
+      "size": "2151",
+      "mtime": "1767043526",
+      "sha256": "50cb9cff4cd40618b64c25cfee4d3fdbe1b41d5d9ca85d6f100e65de06c55bc3"
+    }
+  ],
+  "obs_srcmd5": "7a414e313cf7ddc302ebe1a0f2d7bff8",
+  "obs_rev": "3",
+  "access_os_files": [
+    {
+      "name": "hyprlang-0.6.7.tar.gz",
+      "sha256": "e8d54af895ec04fe99553c68d1255dceddb43723ada4a134acdd46bfe1dbf924"
+    },
+    {
+      "name": "hyprlang.changes",
+      "sha256": "b9a95818aad27696e327d2c1616714a78cb9f37a190a3092a3bbe343d110113d"
+    },
+    {
+      "name": "hyprlang.spec",
+      "sha256": "50cb9cff4cd40618b64c25cfee4d3fdbe1b41d5d9ca85d6f100e65de06c55bc3"
+    }
+  ]
+}

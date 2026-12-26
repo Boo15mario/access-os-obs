@@ -1,0 +1,44 @@
+{
+  "version": "0.3.1",
+  "factory_rev": "3",
+  "factory_srcmd5": "77dbcbadaa7549653ba10056c14cfe22",
+  "files": [
+    {
+      "name": "hyprwire-0.3.1.tar.gz",
+      "md5": "380aeeb733bd6f992c3482217683a4a9",
+      "size": "53928",
+      "mtime": "1777296462",
+      "sha256": "92a673d40ae6a7d66fbcd0a34ec071e026e17eaeeb0040c3375e4b2a80dba737"
+    },
+    {
+      "name": "hyprwire.changes",
+      "md5": "60900a994778c4cf3bd310cca62d069d",
+      "size": "2501",
+      "mtime": "1777296462",
+      "sha256": "008d935c4a504126b36d294e611c751792f5a853c97884553307666591d2820a"
+    },
+    {
+      "name": "hyprwire.spec",
+      "md5": "2fc8616104d905be02e64021925312c6",
+      "size": "2513",
+      "mtime": "1777296462",
+      "sha256": "3372d2d4c47ce0f6e1fb5e0f72913f686e6da4cafcf3a48461442c4bfcd9067c"
+    }
+  ],
+  "obs_srcmd5": "db95bca5b476c87911ee7c463bb4a9f6",
+  "obs_rev": "3",
+  "access_os_files": [
+    {
+      "name": "hyprwire-0.3.1.tar.gz",
+      "sha256": "92a673d40ae6a7d66fbcd0a34ec071e026e17eaeeb0040c3375e4b2a80dba737"
+    },
+    {
+      "name": "hyprwire.changes",
+      "sha256": "df88f98a82a60285ed575708618bd58c872c6c5307418b2fc7465a327c011a2c"
+    },
+    {
+      "name": "hyprwire.spec",
+      "sha256": "3372d2d4c47ce0f6e1fb5e0f72913f686e6da4cafcf3a48461442c4bfcd9067c"
+    }
+  ]
+}

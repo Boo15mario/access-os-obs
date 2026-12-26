@@ -1,0 +1,130 @@
+-------------------------------------------------------------------
+Sat Dec 26 22:05:12 UTC 2026 - Boo15mario <boo15mario@users.noreply.github.com>
+
+- Seed independently maintained Access OS package from pinned Factory
+  source 4b38aaab6c4b9c023c2d82ba88315cbe.
+- Record every source SHA256; pin manual SCM service to release tag.
+
+-------------------------------------------------------------------
+Sat Dec  5 15:23:01 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
+
+- Update to version 0.8.0:
+  - ABI breaking update:
+    * build: add giflib dependency
+    * helpers: add Memory.hpp
+    * image: accept a stylesheet for svgs
+    * image: add gif decoder
+    * image: add gif format detection
+    * image: add raw pixel buffer support
+    * image: add save and encode with png, jpeg and bmp
+    * image: add webp, jxl and avif encoding
+    * image: drop dangling mime data from loaded surfaces
+    * image: fix alpha handling in bmp and jxl loaders
+    * image: load gifs into CImage
+    * resource: expose the loaded image in image resources
+    * tests: add gif loading and animation tests
+    * tests: add image encoding tests
+  - Add giflib-devel as build dependency
+
+-------------------------------------------------------------------
+Sat Nov 28 17:29:24 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
+
+- Update to version 0.7.0:
+  * ABI breaking update
+  * resources/text: fix rendering hints from font family
+    being overwritten
+  * resource/gatherer: fix lost wakeups 
+
+-------------------------------------------------------------------
+Tue Nov  3 18:34:38 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
+
+- Update to version 0.6.0:
+   - ABI breaking update:
+    * resource/text: remove dep on pango
+    * Add missing include for uint8_t
+    * egl: add XRGB16161616F and ARGB16161616F to formats
+    * render: add missing weight and italic to STextResourceData
+    * packaging: add Requires to pkgconfig for automatic make cflags
+    * packaging: make optional pkg-config deps conditional
+   - Add pkgconfig(libheif) as build dep to enable HEIF/AVIF support
+
+-------------------------------------------------------------------
+Sat May  9 14:47:23 UTC 2026 - Florian "spirit" <sp1rit@disroot.org>
+
+- Update to version 0.5.1:
+  + A new patch release
+  + Changes:
+    - Add missing #include
+    - feat: add isImageFile() static utility method
+    - egl: add egl formats and helpers
+    - Fix missing include for span
+
+-------------------------------------------------------------------
+Wed Jan  7 22:14:26 UTC 2026 - Avindra Goolcharan <avindra@opensuse.org>
+
+- Update to version 0.5.0:
+  * image: cleanup format detection
+  * image/svg: implement embeded
+  * resource/image: add byte stream
+  * image: fix missing svg byte stream
+- Changes from version 0.4.0:
+  * resource/AsyncResource: add await() for resources
+
+-------------------------------------------------------------------
+Fri Nov  7 21:21:42 UTC 2025 - Florian "spirit" <sp1rit@disroot.org>
+
+- Update to version 0.3.0:
+  + This update breaks ABI.
+  + resources/text: fix alignment layout with center/right
+  + add buffer option to image resource
+
+- Changes from version 0.2.0:
+  + This update breaks ABI.
+  + Image: added svg support
+  + text: various fixes and improvements
+
+- Changes from version 0.1.6:
+  + New module: AsyncResourceGatherer
+  + formats: add optional AVIF image support with libheif
+  + formats: include vector header
+  + png: fix gray pix formats
+
+-------------------------------------------------------------------
+Wed Sep 10 19:58:48 UTC 2025 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.1.5:
+  - Fixes
+    - png: libpng is straight alpha but cairo is premult
+  - MRs
+    - Add Image Embedding Support by @salfel in #24
+    - image: include span header by @LinuxUserGD in #26
+    - fix style as determined by clang by @salfel in #27
+    - formats: fix format selection and some safeguards by
+      @PaideiaDilemma in #28
+- Changes from version 0.1.4:
+  - Notes for packagers
+    - spng -> libpng
+  - Fixes
+    - images/png: mark surface dirty after copy
+
+-------------------------------------------------------------------
+Fri May  9 09:59:41 UTC 2025 - Florian "sp1rit" <sp1rit@disroot.org>
+
+- Update to version 0.1.3:
+  + A minor update with some fixes and new CM-related math
+  + Additions:
+    - CM structs, constants & math
+
+- Changes from version 0.1.2:
+  + This release adds a few small fixes, and moves to a more robust
+    and fast png parser.
+  + Changes:
+    - move to libspng for png parsing
+    - Allow compiling without JXL support
+  + Fixes:
+    - add symlink support for image
+
+-------------------------------------------------------------------
+Tue Dec 17 13:15:53 UTC 2024 - Florian "sp1rit" <sp1rit@disroot.org>
+
+- Initial packaging of hyprgraphics-0.1.1

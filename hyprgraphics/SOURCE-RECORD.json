@@ -1,0 +1,55 @@
+{
+  "version": "0.8.0",
+  "factory_rev": "9",
+  "factory_srcmd5": "4b38aaab6c4b9c023c2d82ba88315cbe",
+  "files": [
+    {
+      "name": "_service",
+      "md5": "920c26ed2073b92ed5baa73e4ec99ee1",
+      "size": "619",
+      "mtime": "1734441399",
+      "sha256": "75960a9a8326086da2a28b54611d0fdfb43f36cb231f2f4fe042caa03c5aa6b2"
+    },
+    {
+      "name": "hyprgraphics-0.8.0.tar.xz",
+      "md5": "66f9a5e92d025197b0855bf26c2b9849",
+      "size": "461188",
+      "mtime": "1796484589",
+      "sha256": "0dab4df11d419d8afd45306793c1b04c03d92e40fcc65f8b165203bbfd57328d"
+    },
+    {
+      "name": "hyprgraphics.changes",
+      "md5": "b4797b8b5a8096a274903f4480af9bf9",
+      "size": "4462",
+      "mtime": "1796484590",
+      "sha256": "281048b3b5ecb80f8712de303991145d48a3efa5fcba3f584845103da2733dbf"
+    },
+    {
+      "name": "hyprgraphics.spec",
+      "md5": "5c820170207050b5d82da4496114def0",
+      "size": "2661",
+      "mtime": "1796484590",
+      "sha256": "4b3d305831996ea48d2f9d75e01640217657f61919627308cf0e187a0be3b413"
+    }
+  ],
+  "obs_srcmd5": "cf2a035f4f3a4373c275c07131848d83",
+  "obs_rev": "3",
+  "access_os_files": [
+    {
+      "name": "_service",
+      "sha256": "3144c66c58f39986d055d64178b55fafe72c5b596d542a642a01c37595c2833f"
+    },
+    {
+      "name": "hyprgraphics-0.8.0.tar.xz",
+      "sha256": "0dab4df11d419d8afd45306793c1b04c03d92e40fcc65f8b165203bbfd57328d"
+    },
+    {
+      "name": "hyprgraphics.changes",
+      "sha256": "5e2e66f70980807b2c8334b5793d119c95382e03d1f944b0c3e6941fb8677470"
+    },
+    {
+      "name": "hyprgraphics.spec",
+      "sha256": "4b3d305831996ea48d2f9d75e01640217657f61919627308cf0e187a0be3b413"
+    }
+  ]
+}

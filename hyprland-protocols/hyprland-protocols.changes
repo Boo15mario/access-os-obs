@@ -1,0 +1,60 @@
+-------------------------------------------------------------------
+Sat Dec 26 22:05:12 UTC 2026 - Boo15mario <boo15mario@users.noreply.github.com>
+
+- Seed independently maintained Access OS package from pinned Factory
+  source 9f4cce7735e22a283340306aed8d32e2.
+- Record every source SHA256; pin manual SCM service to release tag.
+
+-------------------------------------------------------------------
+Wed Oct 28 16:36:45 UTC 2026 - Florian "sp1rit" <sp1rit@disroot.org>
+
+- Update to version 0.8.0:
+  * protocols: init workspace image source
+  * build: LANGUAGES NONE -> LANGUAGES C
+  * typo-fix: latin "C" instead of cyrillic "С"
+- Changes from version 0.7.1:
+  * input-capture-v1: add destroy destructor to the session interface
+- Moved from meson to cmake, as meson got dropped
+
+-------------------------------------------------------------------
+Thu Jul 30 07:31:09 UTC 2026 - Florian "spirit" <sp1rit@disroot.org>
+
+- Update to version 0.7.0:
+  * New release with a new EIS protocol
+
+-------------------------------------------------------------------
+Tue Jun  3 12:38:27 UTC 2025 - Michal Hrusecky <michal@hrusecky.net>
+
+- Update to version 0.6.4:
+  * Add hyprland-toplevel-mapping-v1 to meson build
+- Update to version 0.6.3:
+  * Add toplevel mapping protocol
+
+-------------------------------------------------------------------
+Fri Feb 14 15:20:33 UTC 2025 - Danilo Spinella <danilo.spinella@suse.com>
+
+- Update to version 0.6.2:
+  * protocols: add hyprland_ctm_control_manager_v1.blocked
+- Update to version 0.6.1:
+  * hyprland-surface: add set_visible_region
+- Update to version 0.6.0:
+  * protocols: add hyprland-lock-notify-v1
+- Update to version 0.5.0:
+  * protocols: add hyprland-surface-v1
+
+-------------------------------------------------------------------
+Wed Oct  9 10:46:15 UTC 2024 - Soc Virnyl Estela <obs@uncomfyhalomacro.pl>
+
+- Update to version 0.4.0:
+  * Protocols: add a CTM control protocol
+
+-------------------------------------------------------------------
+Tue Jul  9 23:38:23 UTC 2024 - Soc Virnyl Estela <obs@uncomfyhalomacro.pl>
+
+- Update to version 0.3.0:
+  * Add hyprland_focus_grab_v1
+
+-------------------------------------------------------------------
+Sat Feb 24 00:29:30 UTC 2024 - Soc Virnyl Estela <uncomfy+openbuildservice@uncomfyhalomacro.pl>
+
+- Initial specfile for hyprland-protocols 0.2

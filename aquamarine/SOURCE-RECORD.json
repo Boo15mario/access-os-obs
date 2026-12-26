@@ -1,0 +1,66 @@
+{
+  "version": "0.16.0",
+  "factory_rev": "14",
+  "factory_srcmd5": "4d9f5da8f94c14660995f5e081882f17",
+  "files": [
+    {
+      "name": "_service",
+      "md5": "602b5b7fa1db2be0138a3195e43caec7",
+      "size": "580",
+      "mtime": "1723102371",
+      "sha256": "9ced423885180e849bd8145674a5d7758b06c8bc5a6bef4da2eee119542c1200"
+    },
+    {
+      "name": "aquamarine-0.16.0.tar.xz",
+      "md5": "4193f40e8aabef5e925f9e5e057d6ad3",
+      "size": "99708",
+      "mtime": "1793713097",
+      "sha256": "a490c9c8207e84b89f2fd76a5aee84749d837824adcd319109b5c57b228e20a7"
+    },
+    {
+      "name": "aquamarine.changes",
+      "md5": "e2f5362f097b024c2366974a7b9efc6d",
+      "size": "13681",
+      "mtime": "1793713097",
+      "sha256": "07984486676b0543dd6571947bcf0eeeb1a8d9f5cf455f284a3eb0f9f7b5c14d"
+    },
+    {
+      "name": "aquamarine.obsinfo",
+      "md5": "8e0435b1db7ec4ae71a9d50a27b3baf5",
+      "size": "100",
+      "mtime": "1793713097",
+      "sha256": "2b3187bf93aacba0ea4e759bfc7d4c36ff2da087ea2f313d2390f0ff408a46ba"
+    },
+    {
+      "name": "aquamarine.spec",
+      "md5": "3406bb8cf53e45fcf8a150ae96db4ca6",
+      "size": "2671",
+      "mtime": "1793713098",
+      "sha256": "2136e593f502e1a842c38dc638c7cfb881930fd70582dd1d75dbf7ca0b9eb9ad"
+    }
+  ],
+  "obs_srcmd5": "f3b8b4fc173c2fd8d89e9239ce2c471a",
+  "obs_rev": "3",
+  "access_os_files": [
+    {
+      "name": "_service",
+      "sha256": "ab43dc351dc619c60dc9c2685de77e9307a55cbad11c8c7309300c8cf11f81f4"
+    },
+    {
+      "name": "aquamarine-0.16.0.tar.xz",
+      "sha256": "a490c9c8207e84b89f2fd76a5aee84749d837824adcd319109b5c57b228e20a7"
+    },
+    {
+      "name": "aquamarine.changes",
+      "sha256": "45c7084fe06bc6046f986f89dbc24f3b689aa746430804777fcbf7760e1e1c5f"
+    },
+    {
+      "name": "aquamarine.obsinfo",
+      "sha256": "2b3187bf93aacba0ea4e759bfc7d4c36ff2da087ea2f313d2390f0ff408a46ba"
+    },
+    {
+      "name": "aquamarine.spec",
+      "sha256": "2136e593f502e1a842c38dc638c7cfb881930fd70582dd1d75dbf7ca0b9eb9ad"
+    }
+  ]
+}

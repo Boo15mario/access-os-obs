@@ -1,0 +1,344 @@
+-------------------------------------------------------------------
+Sat Dec 26 22:05:12 UTC 2026 - Boo15mario <boo15mario@users.noreply.github.com>
+
+- Seed independently maintained Access OS package from pinned Factory
+  source 7081e3d488a6cf3f376b40f10a43de0e.
+- Record every source SHA256; pin manual SCM service to release tag.
+
+-------------------------------------------------------------------
+Mon Dec  7 17:02:52 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
+
+- Update to version 0.14.5:
+  * cli: allow positional arguments
+  * cli: treat everything after -- as positional
+  * state: make KV commits durable
+
+-------------------------------------------------------------------
+Wed Nov 18 14:53:42 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
+
+- Update to version 0.14.4:
+  * nix: add propagated deps
+  * state/kv: add a state kv object
+  * path: add getDataDir 
+
+-------------------------------------------------------------------
+Sat Oct 24 09:40:19 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
+
+- Update to version 0.14.3:
+  * i18n: support LC_MESSAGES
+  * string/utf8: init utf8 header
+
+-------------------------------------------------------------------
+Thu Sep 10 10:59:10 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
+
+- Update to version 0.14.2:
+  * eventLoop: init event loop
+
+-------------------------------------------------------------------
+Sun Aug 16 14:46:39 UTC 2026 - Nassim Lhadj <lhadjnassim311@gmail.com>
+
+- Update to version 0.14.1:
+  * weakptr: check for expired in casting
+  * Normalize all namespaces to be nested and clang-format them
+  * os: add init ProcLock and Semaphore
+
+-------------------------------------------------------------------
+Fri Jul 17 23:12:02 UTC 2026 - Avindra Goolcharan <avindra@opensuse.org>
+
+- Update to version 0.14.0:
+  * animations: advance springs by elapsed time
+  * animation: expose spring
+  * animation/variable: set m_Begun for setValueAndWarp
+  * memory: add move assignment to CWeakPointer
+  * memory: fix implicit comparison of unrelated types
+  * memory: fix virtual inheritance casts
+  * memory: add operators, fix a nullptr deref, and follow #115 with uniqueptr
+  * memory: assert on locking unique pointer
+
+-------------------------------------------------------------------
+Sat May  9 14:36:45 UTC 2026 - Florian "spirit" <sp1rit@disroot.org>
+
+- Update to version 0.13.1:
+  + A minor patch release to catch hyprland.
+  + Changes:
+    - path: add function overloads with extension param
+
+- Changes from version 0.13.0:
+  + A new ABI-breaking release with a bit of stuff
+  + Changes:
+    - process: free argv allocations on execvp failure
+    - process: handle execvp failure in runAsync and fix fd cleanup
+	  on fork error
+    - animations: add spring controlled curves
+    - fix: CBox::overlaps should not count adjacent boxes
+
+- Changes from version 0.12.0:
+  + A new release with an ABI break.
+  + Changes:
+    - string/varlist2: add string_view ctors
+    - Add libc++ < 20 fallback for floating-point strToNumber
+
+- Changes from version 0.11.1:
+  + A patch release with some additions.
+  + Changes:
+    - string: add isNumber2 for sv
+    - path: add resolvePath
+    - string/numeric: add hex parsing
+    - string/numeric: add numeric parsing
+    - memory: add dynamicPointerCast for weak ptrs
+    - memory: fix a few UAF cases, add asan to test
+    - cli/logger: flush stdout after logging
+    - signal: check for trivially copyable
+    - signals: check if listeners is empty in emitInternal
+    - logger: bump to C++26, set FD_CLOEXEC on log file descriptor
+    - i18n: include vector header
+
+-------------------------------------------------------------------
+Mon Dec 29 21:26:11 UTC 2025 - Florian "sp1rit" <sp1rit@disroot.org>
+
+- Update to version 0.11.0:
+  + A new update with a few things, breaking ABI.
+  + Changes:
+    - logger: don't crash on failing to print to stdout
+    - cli/argumentParser: improve formatting of description
+    - cli/argumentParser: allow empty short
+    - animation: allow/intend for animated vars to be unique pointers
+    - memory/shared: add dynamicPointerCast
+  + Fixes:
+    - i18n: fix typo in sorting entries
+
+- Changes from version 0.10.4:
+  + A small patch release to add redirection to
+    CLI::CLoggerConnection
+  + Changes:
+    - cli/logger: add redirection
+    - src/cli/ArgumentParser.cpp: added <algorithm> include
+
+- Changes from version 0.10.3:
+  + A sizeable update with performance fixes and new CLI APIs.
+  + Changes:
+    - i18n/Engine: fix pure stem matches
+    - i18n/engine: optimize string generations
+    - cli: add CArgumentParser
+    - cli: add logger
+
+- Changes from version 0.10.2:
+  + A minor update with a few new things.
+  + Changes:
+    - i18n: add i18n engine
+    - string: add VarList2
+
+- Changes from version 0.10.1:
+  + A small patch release to add some fixes
+  + Changes:
+    - string/constVarList: fixed a UAF case
+    - Fix OOB in getYForPoint for non-monotonic 4-point curves
+
+- Changes from version 0.10.0:
+  + A new release fixing last release's region fuckup due to a stupid
+    library (thanks pixman) and adding a nice perf boost to our
+    pointer arch. Breaks ABI.
+  + Fixes:
+    - math/region: fix scale() on some systems
+  + Changes:
+    - memory: make SP/ASP control blocks type agnostic
+
+- Changes from version 0.9.0:
+  + This update breaks ABI, thus sover has been bumped.
+  + Changes:
+    - bezier: add setup4 for setting up a curve with 4 points
+    - region: avoid tons of allocs for scale()
+    - few memory fixups
+    - vector2d: make vector trivial
+
+-------------------------------------------------------------------
+Wed Sep 10 19:44:04 UTC 2025 - Marcus Rueckert <mrueckert@suse.de>
+
+- Update to version 0.8.4:
+  - add setStdinFD to CProcess by @ikalco in #74
+- Changes from version 0.8.3:
+  - Add C++ cast aliases; replace existing casts and remove
+    redundant casts by @Kam1k4dze in #71
+  - smart pointer factories should not be static by @lukasx999 in
+    #72
+- Changes from version 0.8.2:
+  - introduce CRegion foreach and cleanup clangd warnings by
+    @gulafaran in #65
+  - some minor optimisations by @gulafaran in #66
+  - memory: fix CAtomicSharedPointer mutex unlock and lifetime
+    issues by @PaideiaDilemma in #68
+  - memory: add missing lock by @PaideiaDilemma in #69
+  - mat3x3: check for finite in toString by @gulafaran in #70
+
+-------------------------------------------------------------------
+Wed Jul 16 12:23:15 UTC 2025 - Florian "sp1rit" <sp1rit@disroot.org>
+
+- Update to version 0.8.1:
+  + A small update with a few small new things.
+  + Features:
+    - make hyprctl animations print details about bezier curves
+    - Added transform method to Vector2D class
+  + Fixes:
+    - implbase: include cstdint and fix building with GCC 16
+
+- Changes from version 0.8.0:
+  + This version introduces a few new things and fixes, and breaks
+    ABI.
+  + New stuff:
+    - signals: add typed signals with CSignalT<>
+    - memory: add CAtomicSharedPointer and CAtomicWeakPointer
+  + Fixes:
+    - os/process: disallow copy/move
+    - tests: fix matrix test on 32-bit
+    - include/hyprutils/memory/SharedPtr.hpp: include missing
+
+-------------------------------------------------------------------
+Mon May 19 01:32:14 UTC 2025 - Soc Virnyl Estela <uncomfyhalomacro@opensuse.org>
+
+- Update to version 0.7.1:
+  * string: add ConstVarList
+  * os/process: add exitCode()
+  * os/process: add fd control for async
+  * animations: minor follow-up fix for std::string (#49)
+  * animation: avoid using constexpr std::string
+
+-------------------------------------------------------------------
+Sun Mar 23 22:32:57 UTC 2025 - Florian "sp1rit" <sp1rit@disroot.org>
+
+- Update to version 0.5.2:
+  + A minor release with a new SP pointer-type reinterpret cast.
+
+- Changes from version 0.5.1:
+  + A minor update with some fixes.
+  + Fixes:
+    - os/process: pid is now populated for sync runs as well.
+    - animation: fix end callbacks readding the animation var
+  + Other:
+    - core: clang, clang-tidy fixes and comp options
+    - reenable wreorder
+
+-------------------------------------------------------------------
+Tue Jan 28 18:38:47 UTC 2025 - Florian "spirit" <sp1rit@disroot.org>
+
+- Update to version 0.5.0:
+  + This is another major update breaking ABI.
+    Thanks to the ABI break though, we fixed crashes and improved
+    performance around the animation manager.
+  + Fixes:
+    - add missing nullptr comparison operators for WeakPtr
+    - animation: fix crashes and cleanup of active vars
+
+- Changes from version 0.4.0:
+  + This is a major update with fixes, new stuff, and an ABI break
+    (as such, sover bump)
+  + New stuff:
+    - memory: Added UniquePointer
+  + Fixes:
+    - animation: don't fire update events if the avar is not being
+      animated
+    - animations: fix adding/removing vars during ::tick
+    - fix CRegion::scale using x scale as y scale by
+  + Other:
+    - animation: add virtual dtor to AnimationManager
+
+- Changes from version 0.3.3:
+  + A small update mostly because I forgot to bump VERSION for 0.3.2
+
+- Changes from version 0.3.2:
+  + Another small update to add the new AnimationConfigTree.
+  + Additions:
+    - animation: add CAnimationConfigTree
+
+- Changes from version 0.3.1:
+  + A small update with new animation stuff
+  + Additions:
+    - animation: add BezierCurve, AnimationManager and
+      AnimatedVariable
+  + Fixes:
+    - fix: compile warnings
+
+- Changes from version 0.3.0:
+  + This is a breaking update. API is unbroken, but ABI is.
+    The previous 0.2.6 update also was breaking. Sorry for that!
+  + New stuff:
+    - os/process: add pid()
+    - add filedescriptor class
+  + Fixes:
+    - region: fix header path
+
+-------------------------------------------------------------------
+Tue Dec 17 15:13:30 UTC 2024 - Florian "sp1rit" <sp1rit@disroot.org>
+
+- Update to version 0.2.6:
+  + A small update with small stuff.
+  + Additions:
+    - os: added addEnv to Process
+  + Other:
+    - os: fixed some zombie processes being left with Process
+
+- Changes from version 0.2.5:
+  + Minor fixes to process and bsd
+  + Fixes:
+    - os: Fixed deadlock when pipes overflow the 64k buffer size.
+
+- Changes from version 0.2.4:
+  + A small update to add hyprutils/OS
+  + Additions:
+    - os: Add process
+
+-------------------------------------------------------------------
+Thu Sep 26 13:46:59 UTC 2024 - Soc Virnyl Estela <obs@uncomfyhalomacro.pl>
+
+- Update to version 0.2.3:
+  * Math: add Mat3x3 
+
+- Changes from 0.2.2:
+  * string: fixup isNumber not accepting -1.0
+
+-------------------------------------------------------------------
+Thu Aug  8 07:39:55 UTC 2024 - Florian "sp1rit" <sp1rit@disroot.org>
+
+- Update to version 0.2.1:
+  + A small, ABI-compatible update to add Edges.
+  + Other:
+    - Add Edges type and Box::extent() for its bottom right corner
+
+- Changes from version 0.2.0:
+  + A major release which also breaks ABI compat, as such bumping the
+    sover.
+  + Fixes:
+    - math: avoid assert fail in std::clamp in closestPoint
+    - math/region: add expand
+    - memory: do not release pointers after emitting a signal
+    - adjust right and bottom box edges when getting closest point
+  + Other:
+    - avoid undefined behaviour from downcasting ptr implentation
+    - string: respect removeEmpty when VarList input is empty
+    - path: add findConfig and dir utils
+
+-------------------------------------------------------------------
+Wed Jun 26 12:12:54 UTC 2024 - Florian "sp1rit" <sp1rit@disroot.org>
+
+- Update to version 0.1.5:
+  + A small update with a few patches.
+  + Fixes:
+    - Math: fixed macro collisions with hyprland
+  + Other:
+    - Added some constants to handle floating point presicion
+      comparisons
+    - Minor Box improvements
+
+- Changes from version 0.1.4:
+  + This is an update that adds a few new stuff under Math
+  + Additions:
+    - Math: added Vector2D, Region and Box
+
+- Changes from version 0.1.3:
+  + A small update to fix String::isNumber sometimes being wrong.
+  + Fixes:
+    - String: fix isNumber accepting - as a number
+
+-------------------------------------------------------------------
+Thu Jun 13 16:58:17 UTC 2024 - Florian "sp1rit" <sp1rit@disroot.org>
+
+- Initial packaging of hyprutils 0.1.2

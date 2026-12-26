@@ -1,0 +1,66 @@
+{
+  "version": "0.14.5",
+  "factory_rev": "18",
+  "factory_srcmd5": "7081e3d488a6cf3f376b40f10a43de0e",
+  "files": [
+    {
+      "name": "_service",
+      "md5": "fd2b097472677c2ebbf6c115cae60d1f",
+      "size": "579",
+      "mtime": "1786891848",
+      "sha256": "3e8aa41751e35b2d5c18e8e146c1c2475259e73c76bac6895494647f99250ad9"
+    },
+    {
+      "name": "hyprutils-0.14.5.tar.xz",
+      "md5": "2bb713481d69214699648bad9a58acc6",
+      "size": "86632",
+      "mtime": "1796663136",
+      "sha256": "5716fc27a459951dadc6a64e8dfa4cd64db40e97d2cc186ce7951cf43dd6fe29"
+    },
+    {
+      "name": "hyprutils.changes",
+      "md5": "35df3a1ce49721bbb6aa4e9ae8e7f14b",
+      "size": "11847",
+      "mtime": "1796663137",
+      "sha256": "3ff32a59ff3501fe731823d9174e906c9fb5ed24652da91afeea91bf8aec4ef9"
+    },
+    {
+      "name": "hyprutils.obsinfo",
+      "md5": "da1a937f58294befe8c8340cb49aeae6",
+      "size": "99",
+      "mtime": "1796663138",
+      "sha256": "0a32d98d2380e08756292c2620bfdbbca71440fec3bf25c942db28d1da22ad8d"
+    },
+    {
+      "name": "hyprutils.spec",
+      "md5": "aa620a517b5b0a255edbefdcdeb8920f",
+      "size": "2124",
+      "mtime": "1796663138",
+      "sha256": "0d22d75c54e1433ed2f7af08b53413d45dfefc6e2f6ada701bb4ce3f08d8ec0e"
+    }
+  ],
+  "obs_srcmd5": "d074ef81042b2b339bdf588a31b3d17c",
+  "obs_rev": "3",
+  "access_os_files": [
+    {
+      "name": "_service",
+      "sha256": "944278f0d0628ee40ec45644a036591ced48861f45151684d7144847adf3d1db"
+    },
+    {
+      "name": "hyprutils-0.14.5.tar.xz",
+      "sha256": "5716fc27a459951dadc6a64e8dfa4cd64db40e97d2cc186ce7951cf43dd6fe29"
+    },
+    {
+      "name": "hyprutils.changes",
+      "sha256": "7e78f5b7159a3d556327d5f15a15a15cfd81f32b249adc8dec23365279d75475"
+    },
+    {
+      "name": "hyprutils.obsinfo",
+      "sha256": "0a32d98d2380e08756292c2620bfdbbca71440fec3bf25c942db28d1da22ad8d"
+    },
+    {
+      "name": "hyprutils.spec",
+      "sha256": "0d22d75c54e1433ed2f7af08b53413d45dfefc6e2f6ada701bb4ce3f08d8ec0e"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "version": "0.1.13",
+  "factory_rev": "7",
+  "factory_srcmd5": "e42646539900c5daccdffccdb96506b3",
+  "files": [
+    {
+      "name": "_service",
+      "md5": "3ffa28ddceec4175ba4248b05d7b6327",
+      "size": "616",
+      "mtime": "1757534282",
+      "sha256": "a283b48dda1590a5d1ff88709bba9e8854c226b58de37228347f878c88196cbc"
+    },
+    {
+      "name": "hyprcursor-0.1.13.tar.xz",
+      "md5": "008de2db67ef3bf72148dfa5d9e342e6",
+      "size": "24972",
+      "mtime": "1757534282",
+      "sha256": "5abfbc36ee523e352f7b6bbe045f7c0ed04d2cf6409ed8b4d0d63d391e1671be"
+    },
+    {
+      "name": "hyprcursor-fstream.patch",
+      "md5": "7ab024934703e4acb22d703d4581ad67",
+      "size": "348",
+      "mtime": "1740389996",
+      "sha256": "fe4f60d0058715154c65cfeb3af7d240b22a4b38da12d65ae487a3d005b5c3d4"
+    },
+    {
+      "name": "hyprcursor.changes",
+      "md5": "7328c8378cc6a69558c3db6280f20823",
+      "size": "3312",
+      "mtime": "1757534282",
+      "sha256": "a0a3fd9241742ef2bc03e47235c704ae9f6b18c4b9120280fd2b64333af2c796"
+    },
+    {
+      "name": "hyprcursor.spec",
+      "md5": "b38b40726ca59b4f7c55081c64a82589",
+      "size": "2548",
+      "mtime": "1757534282",
+      "sha256": "fe433eaeba9618189b485a0206b6eb0f15e8cf08bd8c3cb625079598183b3eda"
+    }
+  ],
+  "obs_srcmd5": "25f2ca25acdacc19353d7fa9efbe0b31",
+  "obs_rev": "3",
+  "access_os_files": [
+    {
+      "name": "_service",
+      "sha256": "a283b48dda1590a5d1ff88709bba9e8854c226b58de37228347f878c88196cbc"
+    },
+    {
+      "name": "hyprcursor-0.1.13.tar.xz",
+      "sha256": "5abfbc36ee523e352f7b6bbe045f7c0ed04d2cf6409ed8b4d0d63d391e1671be"
+    },
+    {
+      "name": "hyprcursor-fstream.patch",
+      "sha256": "fe4f60d0058715154c65cfeb3af7d240b22a4b38da12d65ae487a3d005b5c3d4"
+    },
+    {
+      "name": "hyprcursor.changes",
+      "sha256": "54c232c98cd62a2970cff61d4b370aa186ae89b40e9ed6dea4835210079a0563"
+    },
+    {
+      "name": "hyprcursor.spec",
+      "sha256": "fe433eaeba9618189b485a0206b6eb0f15e8cf08bd8c3cb625079598183b3eda"
+    }
+  ]
+}
