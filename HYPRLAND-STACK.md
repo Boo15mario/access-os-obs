@@ -67,9 +67,10 @@ Kate's Fedora/config work is not duplicated here.
   systemd target remain. Do not assume Fedora package feature parity.
 - Factory's openSUSE splash set and donation/nixGL/compiler compatibility
   patches remain; Access OS visual/config policy is separate follow-up work.
-- Existing narrow rpmlint exceptions are preserved: scanner metadata belongs
-  with its code generator (devel-file-in-non-devel-package); Hyprland suppresses
-  macro-in-comment. No broad or newly invented filters were added.
+- Scanner metadata belongs with its code generator; its inherited narrow
+  devel-file-in-non-devel-package exception is preserved. Hyprland's inherited
+  unused macro-in-comment filter was removed after actual log review.
+  No broad or newly invented filters were added.
 - Packaging/build success is NOT an installed-session, portal or accessibility
   acceptance result. No Hyprland installation was performed on hermes-boo.
 

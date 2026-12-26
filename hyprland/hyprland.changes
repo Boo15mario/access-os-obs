@@ -1,4 +1,10 @@
 -------------------------------------------------------------------
+Sat Dec 26 22:27:09 UTC 2026 - Boo15mario <boo15mario@users.noreply.github.com>
+
+- Remove inherited unused macro-in-comment rpmlint filter; do not hide
+  diagnostics. Rebuild with package-scoped debuginfo enabled.
+
+-------------------------------------------------------------------
 Sat Dec 26 22:05:12 UTC 2026 - Boo15mario <boo15mario@users.noreply.github.com>
 
 - Seed independently maintained Access OS package from pinned Factory

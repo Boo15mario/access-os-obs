@@ -29,7 +29,6 @@ License:        BSD-3-Clause
 URL:            https://hyprland.org/
 Source0:        %{name}-%{version}.tar.xz
 Source10:       Splashes.hpp.opensuse
-Source99:       %{name}.rpmlintrc
 Patch0:         disable-donation-nag-popup.patch
 Patch1:         start_hyprland_no_nixgl.patch
 Patch2:         revert-modernize-truthy.patch
