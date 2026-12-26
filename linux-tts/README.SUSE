@@ -1,0 +1,59 @@
+linux-tts 0.1.3 for Access OS: optional CPU-only audiocpp
+
+No Speech Dispatcher default is changed. See Access OS opensuse/KOKORO.md.
+The module is /usr/lib/linux-tts/sd_audiocpp and its configuration is
+/etc/speech-dispatcher/modules/audiocpp.conf. The separate model RPM is
+audiocpp-tts-model-kokoro-mul. AudioCopyDir in the module configuration
+can capture synthesized WAV and matching post-normalization text.
+
+Pinned sources from upstream v0.1.3 (tag 267ade1133de2a93dd077cbbd34d38a5fc196a65):
+audio.cpp 7c0253d24a754f77484c2930a1b84e2e1435d3e8 (0.9.8 plus upstream patches)
+eSpeak NG fe4ad0aa63a91d1ba3b90bb634e6aead00cd8aba (private prefix)
+zyphra-textnorm 8a73d05042fee39808a1899522281e0f3d51387e (0.3.2)
+
+Only upstream v0.1.3's dependency patch series is applied to audio.cpp.
+Its source repack excludes the exact Files-Excluded list in upstream's
+packaging/audiocpp-tts/debian/copyright (weights/test audio/nonfree calibration).
+Zyphra's Cargo.lock closure is vendored and checked by upstream check-vendor.py.
+No Arch binary libraries are repackaged. Model GGUF bytes are independently
+checked against upstream's exact published source-preparation checksum.
+
+Scope reductions using supported build options, not source patches:
+CPU only; Kokoro and the shared Silero stress API only, no downloaded stress
+model; no Vulkan, other synthesizer modules, model downloaders or private CLI.
+No libsonic development or runtime package exists in the current Factory
+inventory (sonic-visualiser is unrelated). To retain screen-reader high-rate
+pitch-preserving post-processing, Sonic release-0.2.0 is built as a private
+static library and linked into the module, not installed over a distro library.
+Sonic is Apache-2.0; pinned upstream commit:
+60eeb064f62a106069d2ce148fabd724f9df9780 (waywardgeek/sonic).
+Its source archive includes only sonic.c, sonic.h, COPYING and README, omitting
+all samples and unrelated tools. No source changes are made to Sonic.
+Private SONAMEs are excluded from RPM dependency advertisements so they cannot
+satisfy distro library requirements; external library requirements are retained.
+This is dependency scoping, not an rpmlint suppression. No custom rpmlint filters.
+Zyphra release compilation uses 16 codegen units and optimization level 2,
+with LTO disabled, to keep compilation bounded; grammar features are unchanged.
+Disable Cargo release stripping so RPM can extract the Rust debug information.
+Own the module configuration parent directories as shared directories, including
+in minimal package-check roots without the runtime speech-dispatcher RPM.
+
+Runtime packaging omits the four unversioned linker-only symlinks for audio.cpp,
+ggml, ggml-base and eSpeak; CPU backend plugin .so files remain installed.
+The standard SUSE ldconfig lifecycle hooks are included without adding private
+paths to ld.so.conf. Component notices are installed before fdupes so their
+hardlinks survive RPM license handling; no license text is removed.
+
+Licenses are not uniformly GPL: linux-tts and private eSpeak are GPL-3.0-or-later;
+audio.cpp is Apache-2.0 with permissive bundled components; Zyphra is
+MIT AND Apache-2.0 AND Unicode-3.0. Kokoro model is independently Apache-2.0.
+
+0.1.3 recipe adaptation:
+The standalone Vosk, ONNX Kokoro, TeraTTS, sherpa and Silero targets and
+Meson options were removed upstream; they were already disabled here.
+Kokoro inside sd_audiocpp still uses the detected private eSpeak NG and
+misaki data. Keep audiocpp, Sonic and RN textnorm enabled. Retain the
+same CPU-only Kokoro/Silero-stress model set, private dependencies and
+manual runtime installation. No Piper default or model package changes.
+The source contains the v0.1.3 audio.cpp patch series, including new
+Piper/Silero patches; these do not enable extra models in this recipe.

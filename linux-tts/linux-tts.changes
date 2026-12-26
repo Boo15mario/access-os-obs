@@ -1,0 +1,32 @@
+-------------------------------------------------------------------
+Sat Dec 26 13:45:55 UTC 2026 - Boo15mario <boo15mario@users.noreply.github.com>
+
+- Update to linux-tts 0.1.3 and its bundled upstream dependency patches.
+- Remove obsolete vosk/kokoro/teratts/sherpa/silero Meson switches;
+  their standalone modules were already disabled. Kokoro remains in
+  sd_audiocpp through private eSpeak detection; preserve CPU model set,
+  Sonic, textnorm, private paths and Piper default.
+
+-------------------------------------------------------------------
+Thu Dec 24 13:19:28 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
+
+- Add SUSE ldconfig lifecycle scriptlets without advertising private paths.
+- Drop four linker-only .so links while retaining CPU backend plugins.
+- Install component notices before fdupes to preserve hardlinked licenses.
+
+-------------------------------------------------------------------
+Thu Dec 24 13:00:51 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
+
+- Own shared speech-dispatcher configuration parent directories for
+  the minimal RPM installation check.
+- Disable Cargo release stripping to preserve Rust debuginfo.
+
+-------------------------------------------------------------------
+Thu Dec 24 12:30:00 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
+
+- Package the opt-in Kokoro audiocpp stack from linux-tts v0.1.2.
+  Preserve Piper default and use private library paths.
+- Retain high-rate audio support with private static Apache-2.0 Sonic
+  0.2.0 because Factory has no Sonic library/development package.
+- Keep private SONAMEs out of distro dependency resolution, ship full
+  component notices and bound Rust compiler resource use.
