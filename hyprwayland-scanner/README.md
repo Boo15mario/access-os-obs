@@ -15,11 +15,12 @@ Access OS source revision: 3
 Access OS source identity: b10fe61bcce6ec2c430bc4da4f0badf0
 Source URL: https://api.opensuse.org/source/home:Boo15mario:AccessOS/hyprwayland-scanner?rev=b10fe61bcce6ec2c430bc4da4f0badf0
 
-Archives are deliberately not committed to git, following codex-cli's
-large-source convention. Retrieve exact archive bytes from the revision
-above, not by rerunning a source service. Manual SCM service revisions
-are pinned to this release tag. SOURCE-RECORD.json records both original
-and current input checksums. Every nonarchive build input is in this directory.
+The small native .obscpio source archive is included in git byte-for-byte.
+Factory's buildtime tar/recompress services create Source0 (.tar.xz) from
+that pinned archive; they do not fetch upstream. Retrieve the same archive
+from the exact OBS revision above if needed, not by rerunning SCM. The manual
+SCM service is pinned to this release tag. SOURCE-RECORD.json records both
+original and current input checksums.
 
 ## Access OS changes
 

@@ -1,0 +1,7 @@
+<package name="hyprlang" project="home:Boo15mario:AccessOS">
+  <title/>
+  <description/>
+  <debuginfo>
+    <enable arch="x86_64" repository="openSUSE_Tumbleweed"/>
+  </debuginfo>
+</package>

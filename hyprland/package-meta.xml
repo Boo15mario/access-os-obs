@@ -1,0 +1,8 @@
+<package name="hyprland" project="home:Boo15mario:AccessOS">
+  <title>Hyprland</title>
+  <description>Hyprland is a dynamic tiling Wayland compositor that doesn't sacrifice on its looks.</description>
+  <debuginfo>
+    <enable arch="x86_64" repository="openSUSE_Tumbleweed"/>
+  </debuginfo>
+  <url>https://hyprland.org/</url>
+</package>

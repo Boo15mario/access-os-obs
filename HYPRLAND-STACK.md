@@ -73,6 +73,11 @@ Kate's Fedora/config work is not duplicated here.
 - Packaging/build success is NOT an installed-session, portal or accessibility
   acceptance result. No Hyprland installation was performed on hermes-boo.
 
+Per-package package-meta.xml explicitly enables debuginfo only for the
+Tumbleweed x86_64 target; unrelated project flags were not changed.
+The scanner retains its small pinned .obscpio archive and uses inherited
+buildtime tar/recompress services to produce Source0 without network access.
+
 Publication verification and remaining work are recorded in
 /home/hermes/sarah-hyprland-report.md on hermes-boo. Binary presence must be
 verified in the public download repository and RPM DISTURL must match the
