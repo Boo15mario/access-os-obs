@@ -1,0 +1,7 @@
+<package name="hypridle" project="home:Boo15mario:AccessOS">
+  <title>Hyprland idle daemon</title>
+  <description>Access OS hypridle 0.1.8, independently copied from pinned Factory sources.</description>
+  <debuginfo>
+    <enable arch="x86_64" repository="openSUSE_Tumbleweed"/>
+  </debuginfo>
+</package>

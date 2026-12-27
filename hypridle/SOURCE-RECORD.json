@@ -1,0 +1,95 @@
+{
+  "version": "0.1.8",
+  "factory_rev": "5",
+  "factory_srcmd5": "2cde3c75f9353511315fb03108e65922",
+  "obs_rev": "3",
+  "obs_srcmd5": "6a0c06707c29e48538e7144c926e5bb0",
+  "files": [
+    {
+      "name": "_service",
+      "md5": "8c49365414870dda1d7390adad0e7df8",
+      "size": "584",
+      "mtime": "1713827347",
+      "sha256": "c50b3888473f8a926d61e3edc67823059478a8b9d0d07353f489a26bc9ff83cd"
+    },
+    {
+      "name": "hypridle-0.1.8.obscpio",
+      "md5": "7f5ad0d5205380e9179993794512b497",
+      "size": "75787",
+      "mtime": "1785438250",
+      "sha256": "0c741ae441e4aa269665b93512329754a258527158f54661c643de3de96fe35e"
+    },
+    {
+      "name": "hypridle.changes",
+      "md5": "98ef10dd330bb1f3cf58120964940c69",
+      "size": "3945",
+      "mtime": "1785438251",
+      "sha256": "01d162c12e0c7c8d107de04d3b4f4f32764aa705c35b9f517ce3009a392575a1"
+    },
+    {
+      "name": "hypridle.conf",
+      "md5": "8c6dcc7069c10f881795e7286f7aedeb",
+      "size": "1460",
+      "mtime": "1712266896",
+      "sha256": "99056aac28afdf6ccd8bc484ae95feedf97aec46b8ca211bd008e4ff3b2468f4"
+    },
+    {
+      "name": "hypridle.obsinfo",
+      "md5": "dd34bfe2b851f125957c58258f2a64e2",
+      "size": "97",
+      "mtime": "1785438251",
+      "sha256": "31c8bce2790a622986fec207d35f47a797c29d2ee4bc4584fa93a79176dfd127"
+    },
+    {
+      "name": "hypridle.spec",
+      "md5": "797a806e2282e60a8c28f4efb45aa2c6",
+      "size": "1940",
+      "mtime": "1785438251",
+      "sha256": "453928f32f34abcd68cbfee1402842ebff8bba518fc0570885ce05534e2405fe"
+    }
+  ],
+  "access_os_files": [
+    {
+      "name": "_service",
+      "md5": "69ca6c6d5b9f45ca82a4df2d2cde3e6f",
+      "size": "578",
+      "mtime": "1798365224",
+      "sha256": "6d93dcfbe58e50e1b31c2957f11f96b1a7562cd3e8fdf006eb5e9d558b599741"
+    },
+    {
+      "name": "hypridle-0.1.8.obscpio",
+      "md5": "7f5ad0d5205380e9179993794512b497",
+      "size": "75787",
+      "mtime": "1785438250",
+      "sha256": "0c741ae441e4aa269665b93512329754a258527158f54661c643de3de96fe35e"
+    },
+    {
+      "name": "hypridle.changes",
+      "md5": "f9d783224f9fd73b3c240d39790e5a63",
+      "size": "4541",
+      "mtime": "1798365313",
+      "sha256": "e5426149aadb8a9895d0f8755239804ec41a875e244f9af16bc37f72846a7740"
+    },
+    {
+      "name": "hypridle.conf",
+      "md5": "8c6dcc7069c10f881795e7286f7aedeb",
+      "size": "1460",
+      "mtime": "1712266896",
+      "sha256": "99056aac28afdf6ccd8bc484ae95feedf97aec46b8ca211bd008e4ff3b2468f4"
+    },
+    {
+      "name": "hypridle.obsinfo",
+      "md5": "dd34bfe2b851f125957c58258f2a64e2",
+      "size": "97",
+      "mtime": "1785438251",
+      "sha256": "31c8bce2790a622986fec207d35f47a797c29d2ee4bc4584fa93a79176dfd127"
+    },
+    {
+      "name": "hypridle.spec",
+      "md5": "d72c07c0e92daef512475f0fbb51a81c",
+      "size": "1907",
+      "mtime": "1798365314",
+      "sha256": "277b404a559c07b5308f67546467a4b49cea0faced05e7b8b99c9b979bea9f0c"
+    }
+  ]
+}
