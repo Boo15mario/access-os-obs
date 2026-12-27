@@ -53,9 +53,13 @@ checksums. `evidence-release9/` contains the exact verifier scripts, logs,
 source comparison and publication evidence for this upgrade. Historical R7
 evidence remains under `evidence/`; it is not evidence of the current version.
 
-At this checkpoint the current source is built and byte-verified, but public
-metadata still serves R7 while unrelated repository builds finish. The top-level
-PUBLICATION.json explicitly records pending status, not a publication claim.
+Both current public RPMs are now downloaded and verified at 0.1.0-11.1.
+PUBLICATION.json records the exact public URLs/checksums, current source DISTURL,
+payload and preservation checks. The public main payload has 47 old files byte-
+identical, ten intended changed files and one added migration; all four branding
+files are byte-identical. All old header attributes and scriptlets are preserved.
+Repository publication was awaited while unrelated builds completed; old R7
+public RPMs were rejected rather than accepted as current proof.
 
 Public verification requires both public RPMs, repomd-to-primary and
 primary-to-RPM checksums, current DISTURL, header file digests, exact prepared

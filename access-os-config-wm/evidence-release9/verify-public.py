@@ -29,8 +29,8 @@ data,_=fetch(REPO+href)
 checked(data,primary.find('r:checksum',NS))
 assert href.endswith('.gz'),href
 primary_xml=gzip.decompress(data)
-if primary.find('r:open-checksum',NS) is not None:
-    checked(primary_xml,primary.find('r:open-checksum',NS))
+assert primary.find('r:open-checksum',NS) is not None
+checked(primary_xml,primary.find('r:open-checksum',NS))
 packages=ET.fromstring(primary_xml).findall('c:package',NS)
 (B/'public-primary.xml.gz').write_bytes(data)
 results=[]
@@ -95,6 +95,8 @@ for name in ['access-os-config-wm','access-os-config-wm-branding-access-os']:
     # Compare every old payload byte, mode, owner and config flag to R7's public RPM.
     old_path=Path('/home/hermes/hyprland-finish-config')/(name+'-0.1.0-10.1.noarch.rpm')
     old_rpm=rpmfile.open(str(old_path))
+    for tag in ['prein','postin','preun','postun']:
+        assert old_rpm.headers.get(tag)==rpm.headers.get(tag),tag
     old_members={m.name.removeprefix('./'):m for m in old_rpm.getmembers()}
     permitted={
       'usr/bin/access-os', 'usr/libexec/access-os-hotkeys',
@@ -128,9 +130,9 @@ for name in ['access-os-config-wm','access-os-config-wm-branding-access-os']:
     if added:
         for path in added:assert members[path].mode & 0o777==0o755,path
     (B/location.split('/')[-1]).write_bytes(binary)
-    results.append({'public_url':REPO+location,'download_url':final,'sha256':hashlib.sha256(binary).hexdigest(),'size':len(binary),'headers':headers,'repo_checksum_verified':True,'all_simulated_install_file_bytes_match':matches,'requires':requires,'all_old_file_attributes_preserved':True,'old_payload_files_byte_identical':preserved,'old_payload_files_intentionally_changed':changed,'new_payload_files':sorted(added),'payload':list(members)})
+    results.append({'public_url':REPO+location,'download_url':final,'sha256':hashlib.sha256(binary).hexdigest(),'size':len(binary),'headers':headers,'repo_checksum_verified':True,'header_file_sha256_verified':True,'rpm_scriptlets_preserved':True,'all_simulated_install_file_bytes_match':matches,'requires':requires,'all_old_file_attributes_preserved':True,'old_payload_files_byte_identical':preserved,'old_payload_files_intentionally_changed':changed,'new_payload_files':sorted(added),'payload':list(members)})
     (B/(name+'-primary.xml')).write_bytes(ET.tostring(pkg))
-evidence={'verified_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'obs_revision':record['obs_revision'],'obs_srcmd5':record['obs_srcmd5'],'fedora_commit':record['fedora_commit'],'target_release':'Fedora Releases 8 and 9 only; OBS release number independently generated','primary_checksum_verified':True,'repomd_revision':root.findtext('r:revision',namespaces=NS),'public_repo':REPO,'packages':results,'checks':['all Hyprland installed bytes equal pinned 9e868a0 archive','original MiracleWM runtime/skeleton and sounds preserved','all added Release 5/6 payload bytes equal prepared source','SUSE vendor skeleton, branding split and lock naming retained','Release 8 daemon-first autostart and Release 9 panel/CLI/migration changes included','dependency and schema scriptlet headers checked'],'limitations':['No image build or installed session/Orca/idle/lock/audio runtime testing','No installed-session acceptance testing performed','Existing MiracleWM runtime remains unchanged; migration runner callable but not injected into old skeleton']}
+evidence={'verified_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'obs_revision':record['obs_revision'],'obs_srcmd5':record['obs_srcmd5'],'fedora_commit':record['fedora_commit'],'target_release':'Fedora Releases 8 and 9 only; OBS release number independently generated','primary_checksum_verified':True,'primary_href':href,'primary_checksum':{'type':primary.find('r:checksum',NS).get('type'),'value':primary.findtext('r:checksum',namespaces=NS)},'primary_open_checksum_verified':True,'repomd_revision':root.findtext('r:revision',namespaces=NS),'public_repo':REPO,'packages':results,'checks':['all Hyprland installed bytes equal pinned 9e868a0 archive','original MiracleWM runtime/skeleton and sounds preserved','all added Release 5/6 payload bytes equal prepared source','SUSE vendor skeleton, branding split and lock naming retained','Release 8 daemon-first autostart and Release 9 panel/CLI/migration changes included','dependency and schema scriptlet headers checked'],'limitations':['No image build or installed session/Orca/idle/lock/audio runtime testing','No installed-session acceptance testing performed','Existing MiracleWM runtime remains unchanged; migration runner callable but not injected into old skeleton']}
 (B/'public-repomd.xml').write_bytes(repomd)
 (B/'PUBLICATION.json').write_text(json.dumps(evidence,indent=2)+'\n')
 print(json.dumps({'obs_revision':evidence['obs_revision'],'obs_srcmd5':evidence['obs_srcmd5'],'packages':[{k:p[k] for k in ['public_url','sha256','headers']} for p in results],'checks':evidence['checks']},indent=2))

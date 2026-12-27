@@ -1,0 +1,301 @@
+{
+  "repo": "Boo15mario/access-os-obs",
+  "branch": "main",
+  "commit": "fc7062dea00794e62748d269532e43fde0d8184f",
+  "ls_remote_exact": true,
+  "fetched_remote_files": [
+    {
+      "path": "access-os-config-wm/PUBLICATION.json",
+      "sha256": "9834e43ede4017142276f8b8a6fff60f15b62a39ad0eebf2edb18da3f1bd49ce",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/README.md",
+      "sha256": "264086a389a51b6feb2091516ad47a7f42e8cfe23ed37a410affd883fbee0e22",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/SOURCE-RECORD.json",
+      "sha256": "5b10227277288f8f8d3e6e245f471d7cdc6e7c2b7a25b9f94fb25578b3e9a794",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-release9-9e868a0.tar.gz",
+      "sha256": "2dc8524bd1cbb4b8ac71d547767bfe0976ae307956a9cb9ded6bbfcef9ec8e14",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm-0.1.0.tar.gz",
+      "sha256": "7af9cdee2f42c98d8a90cdc2b96167203610c52c9bc2c72958385091136b4fe2",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm-release9-suse.patch",
+      "sha256": "98b23101d12e04737953b01d2dbac3deaf7e0552687f1d3fe797f451ee94521f",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm-runtime.patch",
+      "sha256": "b2c410c75b20ed30d13e101392145bb45841e312e07f05b5e5e3158bae4a452f",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm-session.patch",
+      "sha256": "fd8d5dfb6eb64899a96e5ac24d833e158ec1d7dc633dca7cf01915645ee02e35",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm-suse.patch",
+      "sha256": "fa97439038374411ed61c15d7687b4b4363c59cc448a61144b987fb4ff243837",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm.changes",
+      "sha256": "994e9e57ff790ff70d3ae402093cf82d5b296dd282fac717e95f5900fdb596a1",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm.spec",
+      "sha256": "45c6ace6dea39f5283ec8352664c807dd2b3ca9d4eeddb02b920af830a501826",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/archive-proof.json",
+      "sha256": "054f252f235fa23a50f95c893aaf10bdec603cc25cfa837508bdfe02c1379d7c",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/BUILT.json",
+      "sha256": "209ff25f639543f0f8be93b5c4e9f719c831c09f2bc31b23aebbe8e21a47abf8",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/SOURCE-RECORD.json",
+      "sha256": "5b10227277288f8f8d3e6e245f471d7cdc6e7c2b7a25b9f94fb25578b3e9a794",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/archive-proof.json",
+      "sha256": "723ed8cc898bd3abb22731ba4777cfe4534184915e9c6bb4b34e70f8d5fc014a",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/binaries-rev11.xml",
+      "sha256": "8b0e7a04d85a204941222486da64e4ed0e0d38a7855d3c89dbf9c86a7e6ddffd",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/build-rev11.log",
+      "sha256": "907b7629e9d1acc6be86d5afdada580be99adaed2847f0e2de15fb188878b42a",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/buildinfo-rev11.xml",
+      "sha256": "0ff943affc86623e9908028be8c12e5ee7ee9bfebea8296c317ef9eef8c257f7",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/exercise-local.py",
+      "sha256": "581a5efc2f9920dc4e4c15abba84387e9f7c12346373aafd73f692f77b54e12f",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/fedora-r8-r9-diff-and-spec.txt",
+      "sha256": "3b08fbad24037d73f20cde1a62297e605da74e21bdb04758a3ef040d7315244e",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/local-install.py",
+      "sha256": "bc90a6c9d917870f0c3a6a30525e66f1425d41ff818683b64e3f6d43d9368c06",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/local-tests.log",
+      "sha256": "5c681f550d79a3065eea0013038c7c321febc5352a7b1fa1afece3eb2dddb202",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/package-meta.xml",
+      "sha256": "d4dfb227b3c2c933fb756dd79bdd6f9b4b8f6ea3c36df51edd7413dfeaed3697",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/prepare.py",
+      "sha256": "2cc1b3ab0175b8bcf625060791c2a17dfcadde3dcee5a5ee0442eb935f4ec046",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/project-meta.xml",
+      "sha256": "36477f98c85ef286fbd2b2c4b2b9a57163890d2293b414b46ec6e8eee8448146",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/remote-source-directory.xml",
+      "sha256": "0bb83d3d5aa190fd84a5bdfcc60701d30f75144cbfff68a051b416f48eb15b2e",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/result-rev11.xml",
+      "sha256": "2c64660934fcad1a870a720a2badf04d8072d501b4679fb432303d5d37919529",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/rpmlint-rev11.log",
+      "sha256": "c529312a6dd7ed08df3e0122b6647ecd6e9de7b985a793580d3d736572756c8a",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/verify-built.py",
+      "sha256": "f65d11ab754753cea4743fa917ea823da8f369af167455c04ad8aae6932fc2cd",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/verify-git.py",
+      "sha256": "9437a643a47146c3b51047f64a5dfe368961e6ca772871eaf3af03c741087218",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/verify-public.py",
+      "sha256": "ce6d26cc583e121e45d986c195f5fe27a621a46a936d33cd523a49c951a60d12",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence-release9/verify-source.py",
+      "sha256": "48f8d7c5b77895dcaa5b1753bdfd48923e294980db838ce0ff07448a4430551b",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence/access-os-config-wm-branding-access-os-primary.xml",
+      "sha256": "8c7b03d2d13c7ea3840627733784006c83370479048d5728458fc8c4dfd4c79d",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence/access-os-config-wm-primary.xml",
+      "sha256": "b0ae04a8c95215a8403a890cbf320b7618c76124080b9bee3e0722bb2196fce4",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence/binaries-rev10.xml",
+      "sha256": "d342cade6fad5518a47e0af4254841e84a2269334716d7450d18cfbb46b9cbc7",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence/build-rev10.log",
+      "sha256": "b3f6bef9a5d872ed43e762b0f84c2e0cfde8189f20a6ccb9e2000774a183ccba",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence/build-rev9.log",
+      "sha256": "ef347e7a58aace1f15dfdbf78a3ff3ad51099d1ccf1eb4760e2b82c6c495fc3f",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence/public-repomd.xml",
+      "sha256": "ba84f146eeeab4ae03be354ad504ecf2c5895d282f853f41f708b608c9bfcad2",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence/remote-source-directory.xml",
+      "sha256": "bc409fea1e942c454fa6bf42c227359765de59dd58b8b85a8bef6aac8591df60",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence/result-rev10.xml",
+      "sha256": "db3bea7fdb884e7cf2711d8ae18c7fa89a114485ad7007073f1871a72ced6acb",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/evidence/rpmlint-rev10.log",
+      "sha256": "de507ede7d444221696f106b627804d982bc3d15adda95160773ae721fe1e55a",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/package-meta.xml",
+      "sha256": "d4dfb227b3c2c933fb756dd79bdd6f9b4b8f6ea3c36df51edd7413dfeaed3697",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/test-integration.py",
+      "sha256": "f92f9f78efe8cf9c0068bfcf664b6a09ba5f8833b69fbb04fcc39a5025b0f21b",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/test-release89.py",
+      "sha256": "35e91f192ec17bd2856489fa45a9e1e300394171c61c0026862e0f022252437f",
+      "exact_remote_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/test-release9.py",
+      "sha256": "2f9f211cf098c7a53faa01fae7b8c3cf9009455f3346ce78b06b0aecdfed8bf1",
+      "exact_remote_bytes": true
+    }
+  ],
+  "github_api_source_blobs": [
+    {
+      "path": "access-os-config-wm/access-os-config-release9-9e868a0.tar.gz",
+      "blob_sha": "4e5275a38beb94f7827dbfa76d80b8235baf7f5d",
+      "sha256": "2dc8524bd1cbb4b8ac71d547767bfe0976ae307956a9cb9ded6bbfcef9ec8e14",
+      "api_exact_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm-0.1.0.tar.gz",
+      "blob_sha": "2cfc2948a95afae3621b486fdfacc644a50c9eb1",
+      "sha256": "7af9cdee2f42c98d8a90cdc2b96167203610c52c9bc2c72958385091136b4fe2",
+      "api_exact_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm-release9-suse.patch",
+      "blob_sha": "0b0ac1949f4e91cd423b77ef1a74d698a341a8a9",
+      "sha256": "98b23101d12e04737953b01d2dbac3deaf7e0552687f1d3fe797f451ee94521f",
+      "api_exact_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm-runtime.patch",
+      "blob_sha": "d267081d2a0067a610e9f3e31a29267e0532a9a2",
+      "sha256": "b2c410c75b20ed30d13e101392145bb45841e312e07f05b5e5e3158bae4a452f",
+      "api_exact_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm-session.patch",
+      "blob_sha": "7de0f634a551e104f0380b940267914de9369249",
+      "sha256": "fd8d5dfb6eb64899a96e5ac24d833e158ec1d7dc633dca7cf01915645ee02e35",
+      "api_exact_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm-suse.patch",
+      "blob_sha": "e4454b193a799951fa38ea3f6ebc3e03c76443be",
+      "sha256": "fa97439038374411ed61c15d7687b4b4363c59cc448a61144b987fb4ff243837",
+      "api_exact_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm.changes",
+      "blob_sha": "78cc1c0fa315920bc00dda8ebbd642d984066d88",
+      "sha256": "994e9e57ff790ff70d3ae402093cf82d5b296dd282fac717e95f5900fdb596a1",
+      "api_exact_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/access-os-config-wm.spec",
+      "blob_sha": "38b2ac2d82c57788c93cb0f48e224b1026240ee9",
+      "sha256": "45c6ace6dea39f5283ec8352664c807dd2b3ca9d4eeddb02b920af830a501826",
+      "api_exact_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/test-integration.py",
+      "blob_sha": "38eaa6803a62cebf6f9aba0aacb117d1f8931acd",
+      "sha256": "f92f9f78efe8cf9c0068bfcf664b6a09ba5f8833b69fbb04fcc39a5025b0f21b",
+      "api_exact_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/test-release89.py",
+      "blob_sha": "f0522438c1f1850ee4e60ac1839406995ff6c535",
+      "sha256": "35e91f192ec17bd2856489fa45a9e1e300394171c61c0026862e0f022252437f",
+      "api_exact_bytes": true
+    },
+    {
+      "path": "access-os-config-wm/test-release9.py",
+      "blob_sha": "476d76017a715a617ed0df84abb89c60332691a3",
+      "sha256": "2f9f211cf098c7a53faa01fae7b8c3cf9009455f3346ce78b06b0aecdfed8bf1",
+      "api_exact_bytes": true
+    }
+  ]
+}
