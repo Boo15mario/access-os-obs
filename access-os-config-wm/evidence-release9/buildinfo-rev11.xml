@@ -1,0 +1,179 @@
+<buildinfo project="home:Boo15mario:AccessOS" repository="openSUSE_Tumbleweed" package="access-os-config-wm" downloadurl="https://download.opensuse.org/repositories">
+  <arch>x86_64</arch>
+  <srcmd5>01d7587788154f7783f3d3862fb63edd</srcmd5>
+  <verifymd5>01d7587788154f7783f3d3862fb63edd</verifymd5>
+  <rev>11</rev>
+  <specfile>access-os-config-wm.spec</specfile>
+  <file>access-os-config-wm.spec</file>
+  <versrel>0.1.0-11</versrel>
+  <bcnt>2</bcnt>
+  <release>11.2</release>
+  <debuginfo>0</debuginfo>
+  <subpack>access-os-config-wm</subpack>
+  <subpack>access-os-config-wm-branding-access-os</subpack>
+  <bdep name="bash" preinstall="1" notmeta="1" version="5.3.20" release="11.1" arch="x86_64" hdrmd5="5e87b803643ac305f3683b48f6624586" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="bash-sh" preinstall="1" notmeta="1" version="5.3.20" release="11.1" arch="noarch" hdrmd5="de367c5f76653fbf0f55a2c8ca77782b" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="compat-usrmerge-tools" preinstall="1" notmeta="1" version="84.87" release="6.2" arch="x86_64" hdrmd5="04272c18acb83754ff76152323f05304" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="coreutils" preinstall="1" notmeta="1" version="9.12" release="1.2" arch="x86_64" hdrmd5="d50e80fd15445069467af4ef71989ef1" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="filesystem" preinstall="1" notmeta="1" version="84.87" release="21.3" arch="x86_64" hdrmd5="18141e00a3178e12ced9dd6a9278a149" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="fillup" preinstall="1" notmeta="1" version="1.42" release="281.8" arch="x86_64" hdrmd5="626044101d340861130d1e5ce24b930c" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="glibc" preinstall="1" notmeta="1" version="2.44" release="7.1" arch="x86_64" hdrmd5="dc540d4efbbf4034122c31a34b1facd7" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libacl1" preinstall="1" notmeta="1" version="2.4.0" release="1.3" arch="x86_64" hdrmd5="351c699e0e9a2d4ede7c5d04f3486157" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libattr1" preinstall="1" notmeta="1" version="2.6.0" release="1.3" arch="x86_64" hdrmd5="5d9d62e8c270eb20cdfa5946a0bbb6a8" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libbz2-1" preinstall="1" notmeta="1" version="1.0.8" release="7.2" arch="x86_64" hdrmd5="19490d082f1205cb1f37331afe32793d" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libcap2" preinstall="1" notmeta="1" version="2.78" release="1.5" arch="x86_64" hdrmd5="3fbb30c2e1f4f7fe23522d11c0987495" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libgcrypt20" preinstall="1" notmeta="1" version="1.12.5" release="1.1" arch="x86_64" hdrmd5="2bb367e78ab5b7421428f337a6e3305a" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libgmp10" preinstall="1" notmeta="1" version="6.3.0" release="5.7" arch="x86_64" hdrmd5="7d93b273375dfcb7dde85bf9d8c84b42" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libgpg-error0" preinstall="1" notmeta="1" version="1.62" release="1.1" arch="x86_64" hdrmd5="91e09d17b16d812cfc9cf0a979fd41fe" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libjitterentropy3" preinstall="1" notmeta="1" version="3.6.3" release="2.2" arch="x86_64" hdrmd5="f6806c0f1c900619b294dcaff10ce846" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="liblua5_5-5" preinstall="1" notmeta="1" version="5.5.0" release="2.1" arch="x86_64" hdrmd5="3b7b10b8da99c6c8f39a1c0e9d016475" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="liblzma5" preinstall="1" notmeta="1" version="5.8.4" release="1.2" arch="x86_64" hdrmd5="4962624e54dc2e6e2cd162b684be29f2" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libncurses6" preinstall="1" notmeta="1" version="6.6.20261212" release="121.1" arch="x86_64" hdrmd5="b029f5aa0868dd6e775e394e1519a49b" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libpcre2-8-0" preinstall="1" notmeta="1" version="10.50" release="1.1" arch="x86_64" hdrmd5="597ebe68fa4a4ef97ee814f297e0ef63" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libpopt0" preinstall="1" notmeta="1" version="1.19" release="3.1" arch="x86_64" hdrmd5="425bd1d8cf1d075ee18a3e2cd21f8978" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libreadline8" preinstall="1" notmeta="1" version="8.3.6" release="3.2" arch="x86_64" hdrmd5="558e7a0159f38a67463e8ec0bc7055bf" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libselinux1" preinstall="1" notmeta="1" version="3.12.1" release="1.1" arch="x86_64" hdrmd5="9faf038fbc97bfb6071b6e408f1dc708" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libz1" preinstall="1" notmeta="1" version="1.3.1" release="3.4" arch="x86_64" hdrmd5="423639e375de3d30f94c6cab4c1c82e6" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libzstd1" preinstall="1" notmeta="1" version="1.6.0" release="2.1" arch="x86_64" hdrmd5="2d609e4b44f8bd3942812a17d50a4da8" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="rpm" preinstall="1" notmeta="1" version="4.20.1" release="12.2" arch="x86_64" hdrmd5="768f25391b426afa05e85ea0684bc7e0" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="system-user-root" preinstall="1" notmeta="1" version="20190513" release="2.21" arch="noarch" hdrmd5="1d4ef0645978c21282a72fe8e5ae314e" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="terminfo-base" preinstall="1" notmeta="1" version="6.6.20261212" release="121.1" arch="x86_64" hdrmd5="c3a1898044242d15168e74af52632c51" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="grep" vminstall="1" version="3.12" release="1.6" arch="x86_64" hdrmd5="b5c1b0b9f65bd61357a0dd7017ca2180" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="kernel-obs-build" vminstall="1" notmeta="1" version="7.3.10" release="1.1" arch="x86_64" hdrmd5="c9656384ccd6457e61540b097e580b29" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libaudit1" vminstall="1" version="4.0.2" release="4.1" arch="x86_64" hdrmd5="acd861a6ecd09068a2a3438e83b4af85" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libblkid1" vminstall="1" version="2.42.4" release="2.2" arch="x86_64" hdrmd5="b266061971b6cfff81c5e08e0e4b4f8f" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libcap-ng0" vminstall="1" version="0.8.5" release="1.8" arch="x86_64" hdrmd5="c6c5aa12c5a538c2ff69761ca6cedd74" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libcrypt1" vminstall="1" version="4.5.2" release="2.5" arch="x86_64" hdrmd5="70ce10e7fc36f392494649e0c02d5ca0" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libeconf0" vminstall="1" version="0.8.8" release="1.1" arch="x86_64" hdrmd5="01d5ff8f70f164fcd1b60653276fd028" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libfdisk1" vminstall="1" version="2.42.4" release="2.2" arch="x86_64" hdrmd5="4b1e7c1f906446a0a8bf04fa08cca062" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libgcc_s1" vminstall="1" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="6511abda98790a301c1a4b1d89fbd4ea" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libmount1" vminstall="1" version="2.42.4" release="2.2" arch="x86_64" hdrmd5="b61dc1ee1d5d42f4e96bd8b9e24ad473" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libsmartcols1" vminstall="1" version="2.42.4" release="2.2" arch="x86_64" hdrmd5="8e4521f3b26fcd6f68caba79b65c45e2" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libuuid1" vminstall="1" version="2.42.4" release="2.2" arch="x86_64" hdrmd5="5678821075c873ecd4fa6240afb204c0" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="pam" vminstall="1" version="1.7.4+git1" release="1.1" arch="x86_64" hdrmd5="9a55e08cfce79b2cb7b100d61bb05507" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="perl-base" vminstall="1" notmeta="1" version="5.44.0" release="1.3" arch="x86_64" hdrmd5="f3a058d12f2282335dc50591a87dbdeb" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="permctl" vminstall="1" version="1699_20260917" release="2.1" arch="x86_64" hdrmd5="76b420b1645ef108ce548c14bdb8990e" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="permissions" vminstall="1" version="1699_20260917" release="2.1" arch="x86_64" hdrmd5="660462e1889e5706e6cd2e7e8230e661" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="permissions-config" vminstall="1" version="1699_20260917" release="2.1" arch="noarch" hdrmd5="76bb8875bb11c331151dade0a38b9ce2" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="util-linux" vminstall="1" version="2.42.4" release="2.2" arch="x86_64" hdrmd5="cbdac05bb696189c1a1e589b6dfc35ca" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="systemd-rpm-macros" version="26" release="1.4" arch="noarch" hdrmd5="fd818295857f0573ae1435d5751014f3" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="glib2-tools" version="2.90.3" release="1.1" arch="x86_64" hdrmd5="b00a51e8f192ba8912d00e480edd0035" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="caja-gschemas" version="1.28.0" release="1.12" arch="x86_64" hdrmd5="94d9dccd7b222c160ad1f0a3ab065dbf" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="mate-desktop-gschemas" version="1.28.2" release="1.11" arch="x86_64" hdrmd5="695e7cc0d62b758517f10a95c26a40b6" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="rpm-build" version="4.20.1" release="12.2" arch="x86_64" hdrmd5="708e4bb2528a79d8a8eca7365f935f95" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="python313-base" version="3.13.18" release="5.1" arch="x86_64" hdrmd5="bebc294ad686cf03a0d4f77be5c94dbf" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="python313-PyYAML" version="6.0.4" release="1.1" arch="x86_64" hdrmd5="643ddb9a628552514c5c5de27e66f5ac" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libxkbcommon-devel" version="1.13.3" release="1.1" arch="x86_64" hdrmd5="877275ecc75eaac6da9b4b0162d1c8e8" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libelf1" version="0.196" release="2.2" arch="x86_64" hdrmd5="eb7d56cc271690af62cffbf2c7acabde" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libgio-2_0-0" version="2.90.3" release="1.1" arch="x86_64" hdrmd5="e7849fca1f4b63abe8f56f0711831912" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="sed" version="4.10" release="1.5" arch="x86_64" hdrmd5="19f137a062df6d1065394539f32b77ed" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="findutils" version="4.11.0" release="2.1" arch="x86_64" hdrmd5="e57d718ae1d0702b6a33344c343a32fa" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="glibc-devel" version="2.44" release="7.1" arch="x86_64" hdrmd5="d3242618ee4ea5445e4ea0f11bdf3c05" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="diffutils" version="3.12" release="2.1" arch="x86_64" hdrmd5="4e83935967ac32507f2ddc8a4f37fd20" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="gcc" version="16" release="1.2" arch="x86_64" hdrmd5="bcb5a029529a010ac39b23a7de8d3db0" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="tar" version="1.35" release="10.2" arch="x86_64" hdrmd5="5fb76c102324701a33a1c58a86b88e17" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="xz" version="5.8.4" release="1.2" arch="x86_64" hdrmd5="bee21f2012aae0d30ef47df886486d81" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libarchive13" version="3.8.10" release="1.2" arch="x86_64" hdrmd5="9cd6789d0217c00a9744b7001b4d3ef4" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="make" version="4.4.1" release="3.8" arch="x86_64" hdrmd5="d29b7231bbc30b63551dfc05ef44118a" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="gawk" version="5.4.2" release="1.1" arch="x86_64" hdrmd5="0b7133d932e9ff93f68da96f60903310" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="cpio" version="2.15" release="11.1" arch="x86_64" hdrmd5="69c8b591d465ef4bc1fd15ce23f804a7" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="binutils" version="2.47" release="4.1" arch="x86_64" hdrmd5="47fc5ef4e937e7934d1213f447cbc761" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="file" version="5.48" release="3.1" arch="x86_64" hdrmd5="69e0489dd5cbabd15dd01e64ebc35c5b" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="bzip2" version="1.0.8" release="7.2" arch="x86_64" hdrmd5="9b00668539414ecec12df497375a4d28" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="which" version="2.25" release="1.4" arch="x86_64" hdrmd5="8bb3cd0f08213f49ad9d56eb83d730b2" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="patch" version="2.8.1" release="2.1" arch="x86_64" hdrmd5="90b35081d9946bb207e53a91f694da10" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="glibc-locale-base" version="2.44" release="7.1" arch="x86_64" hdrmd5="eade2ff7bfd42aa51fe8c2445a4ca317" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="dwz" version="0.17" release="1.2" arch="x86_64" hdrmd5="e414622d9a1f2b824f204ef0fdac593a" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="librpmbuild10" version="4.20.1" release="12.2" arch="x86_64" hdrmd5="1744bd7d2eaa613c809ce6c1a696e0b2" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="debugedit" version="5.1" release="1.8" arch="x86_64" hdrmd5="7ad8254234f54768d476e0dbbc5f1ff3" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="python-rpm-packaging" version="20210526+a18ca48" release="2.1" arch="noarch" hdrmd5="c21c7661243e3f3f3570bc77929d27c0" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libopenssl3" version="3.5.3" release="11.2" arch="x86_64" hdrmd5="58ac1278f22e2cceea4e6ca60b52b9ff" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libpython3_13-1_0" version="3.13.18" release="5.1" arch="x86_64" hdrmd5="ffe3fa65838a507b119aa90e60f1816b" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libexpat1" version="2.11.0" release="2.1" arch="x86_64" hdrmd5="a8b55c73ca259b57b0d4e936d9d23c92" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libffi8" version="3.5.2" release="2.6" arch="x86_64" hdrmd5="d60ba538281425506d914f10a33b4af5" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libmpdec4" version="4.0.1" release="2.6" arch="x86_64" hdrmd5="58444c67e9deff572917a03bab354130" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libyaml-0-2" version="0.2.5" release="2.12" arch="x86_64" hdrmd5="e7c3c955713aa83e906dedaf19b27f29" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="pkgconf-pkg-config" version="2.5.1" release="2.1" arch="x86_64" hdrmd5="3417a3ab6825133b97f6dad6e0b5a16c" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libxkbcommon0" version="1.13.3" release="1.1" arch="x86_64" hdrmd5="846fa3aaf50d0ef930656ee73704a681" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="shared-mime-info" version="2.5.1" release="1.2" arch="x86_64" hdrmd5="5661cbc0a6f083ff67de2d39505fcabc" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="linux-glibc-devel" version="7.3" release="1.1" arch="x86_64" hdrmd5="7d6f6204866c8c157ee3d0e8ab0ff5d1" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libxcrypt-devel" version="4.5.2" release="2.5" arch="x86_64" hdrmd5="386022fa4643a619a20c1b8aef71de58" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="gcc16" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="71d72618b6124ab5a1fd2dc422382778" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="cpp" version="16" release="1.2" arch="x86_64" hdrmd5="caf1915f081e3d9a99e26b49da63bc92" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libxml2-16" version="2.15.4" release="1.2" arch="x86_64" hdrmd5="c42c0258e7c79c2895d1e1aae9739294" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="liblz4-1" version="1.11.1" release="3.1" arch="x86_64" hdrmd5="c7bbeaa0b0e2e617380893e36c782cd9" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libmpfr6" version="4.2.2" release="1.6" arch="x86_64" hdrmd5="e4af03c3a08a37c496bc07d697e13992" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="alts" version="2.0+0.4f22c01" release="2.1" arch="x86_64" hdrmd5="f68c5887a3e69c07006aab1279da8896" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libsframe3" version="2.47" release="4.1" arch="x86_64" hdrmd5="744b36b8457c0ae544a122e28bd49958" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libctf0" version="2.47" release="4.1" arch="x86_64" hdrmd5="1101283446119beed5ce859d6b3ab15f" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libctf-nobfd0" version="2.47" release="4.1" arch="x86_64" hdrmd5="03c791fb3b8a98af31ce596658cc289b" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libseccomp2" version="2.6.2" release="2.1" arch="x86_64" hdrmd5="60b7de3c4c4b0995689ada6312155d5a" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libmagic1" version="5.48" release="3.1" arch="x86_64" hdrmd5="578533597861040cf3a73c045e610383" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="rpm-config-SUSE" version="20250904" release="1.4" arch="noarch" hdrmd5="130c44981a8a9d7c4e3f667e7c732808" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libdw1" version="0.196" release="2.2" arch="x86_64" hdrmd5="12f55f5cf67959a4ca178e615ba97b9d" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="elfutils" version="0.196" release="2.2" arch="x86_64" hdrmd5="c325e16e5fc72400d565b1f7425e814e" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="python313-packaging" version="26.3" release="1.1" arch="noarch" hdrmd5="26d7b9660d5a48615ecf0e52e92e1e93" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="python-rpm-macros" version="20260912.881b918" release="1.2" arch="noarch" hdrmd5="934680168a1af6848884d99afaec34e9" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="crypto-policies" version="20250714.cd6043a" release="10.1" arch="noarch" hdrmd5="f9cab33bb30464e6fe9a10ec130eeaf4" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="pkgconf" version="2.5.1" release="2.1" arch="x86_64" hdrmd5="fbdef71d1f404f66042b9b1ae46ef186" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="pkgconf-m4" version="2.5.1" release="2.1" arch="noarch" hdrmd5="0ebbd568c3c5a0c1297677ff49252c46" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="xkeyboard-config" version="2.48" release="3.1" arch="noarch" hdrmd5="37b3f1affecb6509e1cfb6db9272e39f" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libmpc3" version="1.4.1" release="1.5" arch="x86_64" hdrmd5="9da28133fed3e2851db3bd0f78380486" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libisl23" version="0.27" release="1.7" arch="x86_64" hdrmd5="0c26803f2f994333487cb657f2320dbe" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="cpp16" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="c37f8c60a76768f92a96afa64f29301e" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libasan8" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="590feb21633c6dfe3d034da56ec24571" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libatomic1" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="cb8b40d81d38717388bf4bb850e092de" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libgomp1" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="ba03e8411ce6f085332140d6e3ec2876" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libhwasan0" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="a94ac0569a7a30958558ecf97ae50c00" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libitm1" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="70a46d73df335b9d7d9e8cee0bd4ecdf" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="liblsan0" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="2c6363e4ef45c7bda72c0b93a47a2b85" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libtsan2" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="c2f3d33e9f587867c82bccfdcc2a29c3" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libubsan1" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="97dca7abbc2dd66b82ab3db5ad4100fd" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libalternatives1" version="2.0+0.4f22c01" release="2.1" arch="x86_64" hdrmd5="b34d1b26688441ce26c98c91f6c932d0" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="liblz1" version="1.16" release="2.2" arch="x86_64" hdrmd5="7907fbfe981912b973e0a921123d5d59" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="file-magic" version="5.48" release="3.1" arch="noarch" hdrmd5="c3d0495c6bc12b9e20baf7c7d25edf40" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libasm1" version="0.196" release="2.2" arch="x86_64" hdrmd5="ba2807868d5189ef9900c4dc7b26db9e" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libpkgconf7" version="2.5.1" release="2.1" arch="x86_64" hdrmd5="aee54b782bcdc00fb53081620abc85ee" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libglib-2_0-0" version="2.90.3" release="1.1" arch="x86_64" hdrmd5="6103a4ae90d6c1d935414d0898dd1aa1" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libgobject-2_0-0" version="2.90.3" release="1.1" arch="x86_64" hdrmd5="5a535e0ccd7d4e98f6a95222cbf49350" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libgmodule-2_0-0" version="2.90.3" release="1.1" arch="x86_64" hdrmd5="363c4e1eecbb743361e460933e717a8f" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="mate-desktop-gschemas-branding-upstream" version="1.28.2" release="1.11" arch="noarch" hdrmd5="c8c23528e1ad75ab84fe2e20d5b64729" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="gzip" version="1.15" release="1.2" arch="x86_64" hdrmd5="daf769688de8e39488874f852a42a8a7" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="gettext-tools-mini" version="1.0" release="5.2" arch="x86_64" hdrmd5="1e9dc089dbe7a37e88e3810d75f24131" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="gio-branding-upstream" version="2.90.3" release="1.1" arch="noarch" hdrmd5="ff3def658d5a40df5109872873cb1e56" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libstdc++6" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="6241e3fca6ad0d75063c8008dede9616" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="glibc-gconv-modules-extra" version="2.44" release="7.1" arch="x86_64" hdrmd5="f05eda29d76f1923e37d1cd2d1c1dd40" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="gettext-runtime-mini" version="1.0" release="5.2" arch="x86_64" hdrmd5="a3a3c581d18acbf13bdabdd6955a3ab1" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="envsubst-mini" version="1.0" release="5.2" arch="x86_64" hdrmd5="acd9f123d6bebe67b82d868873bb1e38" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="gcc-PIE" notmeta="1" version="16" release="1.2" arch="x86_64" hdrmd5="c36d4f5aa1b58cedde3807f397703538" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="perl" notmeta="1" version="5.44.0" release="1.3" arch="x86_64" hdrmd5="efd346de100ebad967adc1251995d159" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="build-mkbaselibs" notmeta="1" version="20261221" release="1.1" arch="noarch" hdrmd5="b4f4c8ca7c8791a1d3110788076fc636" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="compat-usrmerge-build" notmeta="1" version="84.87" release="6.2" arch="noarch" hdrmd5="a077b2705727e4a3f142f5b2363a1f3e" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="brp-check-suse" notmeta="1" version="84.87+git20260317.a0eb4ba" release="1.4" arch="x86_64" hdrmd5="03c73d4c3d889b4f721830088504e039" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="post-build-checks" notmeta="1" version="84.87+git20260421.8ed5e73" release="1.2" arch="noarch" hdrmd5="1d005bab008131f6f22a4823d5a7ac54" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="suse-reproducible-builds" notmeta="1" version="1.0" release="1.3" arch="noarch" hdrmd5="add935ec253f6d0da83bf9ed91a454bc" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="build-compare" notmeta="1" version="20261001T080039.deb96f7" release="1.2" arch="noarch" hdrmd5="1a5877f12c0423855f8ed50986cdebf1" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="rpmlint-mini" notmeta="1" version="2.10.0+git20261222.28905a97" release="21.81" arch="x86_64" hdrmd5="86c70a1538b5ff77a5e26f8a44dec86f" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="system-user-greeter" notmeta="1" version="1" release="3.5" arch="noarch" hdrmd5="17982868e8a97f28bb4e1311e4100974" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="gcc16-PIE" notmeta="1" version="16.2.1+git9901" release="1.2" arch="x86_64" hdrmd5="e8a7b96c6a900b6ae79ce7dc621e8e0f" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libgdbm6" notmeta="1" version="1.26" release="1.6" arch="x86_64" hdrmd5="a70dc8234717f9cdbdd7ba6026126ae1" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libgdbm_compat4" notmeta="1" version="1.26" release="1.6" arch="x86_64" hdrmd5="16fe1187b08b82f05f69d114a6e01b7b" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="aaa_base-malloccheck" notmeta="1" version="84.87+git20261216.dc344c1" release="1.1" arch="noarch" hdrmd5="48a46f1cb4208cb5927814c35286e64b" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="aaa_base" notmeta="1" version="84.87+git20261216.dc344c1" release="1.1" arch="x86_64" hdrmd5="411531d59e8b0ae3553dfd5a28ce3109" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="polkit-default-privs" notmeta="1" version="1550+20261222.d12494e" release="1.1" arch="noarch" hdrmd5="a07bbc2d1052b44a7f51bd20fbd2fb81" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="perl-rpm-packaging" notmeta="1" version="1.3" release="1.4" arch="noarch" hdrmd5="4e9e6529c07abc5a489197cd4403dbf3" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="system-group-hardware" notmeta="1" version="20250822" release="3.1" arch="noarch" hdrmd5="0fe7bfd8d175a1081620477f780252a1" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="sysuser-shadow" notmeta="1" version="3.3" release="12.4" arch="noarch" hdrmd5="2cd1aad8604f901aa8c891da75ba3cda" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="ncurses-utils" notmeta="1" version="6.6.20261212" release="121.1" arch="x86_64" hdrmd5="ba0746baccf9f7c23f47a9154b12101e" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="shadow" notmeta="1" version="4.20.5" release="1.1" arch="x86_64" hdrmd5="1794b0a758b1a30915c31ac2dceb8988" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libsemanage2" notmeta="1" version="3.12.1" release="1.1" arch="x86_64" hdrmd5="27609273f31bdb29ea79786fe7db5028" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libsubid6" notmeta="1" version="4.20.5" release="1.1" arch="x86_64" hdrmd5="19ed84706eef1e2961e19db866bfee6f" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="login_defs" notmeta="1" version="4.20.5" release="1.1" arch="noarch" hdrmd5="c5b42fc1f13edb708eb2aea98ee5187f" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libsepol2" notmeta="1" version="3.12.1" release="1.1" arch="x86_64" hdrmd5="f078a80bc498f39d4c789b8cdc06caf3" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="libsemanage-conf" notmeta="1" version="3.12.1" release="1.1" arch="x86_64" hdrmd5="63a0c2d6328f99671a18828d6531074b" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="shadow-pw-mgmt" notmeta="1" version="4.20.5" release="1.1" arch="x86_64" hdrmd5="a03b62234f577ec7ddcad5d83ce3d0c2" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="lua55" notmeta="1" version="5.5.0" release="2.1" arch="x86_64" hdrmd5="69b006b95160ae3ee594d35e5be2942f" project="openSUSE:Factory" repository="standard"/>
+  <bdep name="lua-interpreter" notmeta="1" version="5" release="4.1" arch="noarch" hdrmd5="665e450ec5bfb60a050e2891726f8586" project="openSUSE:Factory" repository="standard"/>
+  <path project="home:Boo15mario:AccessOS" repository="openSUSE_Tumbleweed" url="https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/"/>
+  <path project="openSUSE:Factory" repository="standard" url="https://download.opensuse.org/tumbleweed/repo/oss/"/>
+</buildinfo>

@@ -1,0 +1,14 @@
+[
+  {
+    "filename": "access-os-config-wm-0.1.0-11.1.noarch.rpm",
+    "sha256": "087432ddd27fe92cf7106da51845cf3c6a740fad116595da8b8a5d12726c701f",
+    "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/01d7587788154f7783f3d3862fb63edd-access-os-config-wm",
+    "installed_files_checked": 53
+  },
+  {
+    "filename": "access-os-config-wm-branding-access-os-0.1.0-11.1.noarch.rpm",
+    "sha256": "8a37f57d0feb2b012cdbad022988cfe59b7d01f7f033ddfc90d78481f1a28f86",
+    "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/01d7587788154f7783f3d3862fb63edd-access-os-config-wm",
+    "installed_files_checked": 3
+  }
+]

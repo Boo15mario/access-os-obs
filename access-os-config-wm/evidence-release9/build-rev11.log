@@ -1,0 +1,884 @@
+[    0s] Using BUILD_ROOT=/var/cache/obs/worker/root_23/.mount
+[    0s] Using BUILD_ARCH=x86_64:i686:i586:i486:i386
+[    0s] Doing kvm build in /var/cache/obs/worker/root_23/root
+[    0s] 
+[    1s] 
+[    1s] h02-ch2b started "build access-os-config-wm.spec" at Sun Dec 27 21:25:55 UTC 2026.
+[    1s] 
+[    1s] Building access-os-config-wm for project 'home:Boo15mario:AccessOS' repository 'openSUSE_Tumbleweed' arch 'x86_64' srcmd5 '01d7587788154f7783f3d3862fb63edd'
+[    1s] 
+[    1s] processing recipe /var/cache/obs/worker/root_23/.build-srcdir/access-os-config-wm.spec ...
+[    1s] running changelog2spec --target rpm --file /var/cache/obs/worker/root_23/.build-srcdir/access-os-config-wm.spec
+[    1s] init_buildsystem --configdir /var/run/obs/worker/23/build/configs --cachedir /var/cache/build --prepare --clean --rpmlist /var/cache/obs/worker/root_23/.build.rpmlist /var/cache/obs/worker/root_23/.build-srcdir/access-os-config-wm.spec build ...
+[    1s] cycle: libncurses6 -> terminfo-base
+[    1s]   breaking dependency terminfo-base -> libncurses6
+[    1s] [1/27] preinstalling compat-usrmerge-tools...
+[    1s] [2/27] preinstalling system-user-root...
+[    1s] [3/27] preinstalling filesystem...
+[    1s] [4/27] preinstalling glibc...
+[    2s] [5/27] preinstalling fillup...
+[    2s] [6/27] preinstalling libacl1...
+[    2s] [7/27] preinstalling libattr1...
+[    2s] [8/27] preinstalling libbz2-1...
+[    2s] [9/27] preinstalling libcap2...
+[    2s] [10/27] preinstalling libgmp10...
+[    2s] [11/27] preinstalling libgpg-error0...
+[    2s] [12/27] preinstalling libjitterentropy3...
+[    2s] [13/27] preinstalling liblua5_5-5...
+[    2s] [14/27] preinstalling liblzma5...
+[    2s] [15/27] preinstalling libpcre2-8-0...
+[    2s] [16/27] preinstalling libpopt0...
+[    2s] [17/27] preinstalling libz1...
+[    2s] [18/27] preinstalling libzstd1...
+[    2s] [19/27] preinstalling libselinux1...
+[    2s] [20/27] preinstalling libgcrypt20...
+[    2s] [21/27] preinstalling terminfo-base...
+[    2s] [22/27] preinstalling libncurses6...
+[    2s] [23/27] preinstalling libreadline8...
+[    2s] [24/27] preinstalling bash...
+[    2s] [25/27] preinstalling bash-sh...
+[    2s] [26/27] preinstalling coreutils...
+[    2s] [27/27] preinstalling rpm...
+[    2s] 
+[    2s] [1/18] preinstalling grep...
+[    2s] [2/18] preinstalling kernel-obs-build...
+[    2s] [3/18] preinstalling libaudit1...
+[    2s] [4/18] preinstalling libcap-ng0...
+[    2s] [5/18] preinstalling libcrypt1...
+[    2s] [6/18] preinstalling libeconf0...
+[    2s] [7/18] preinstalling libgcc_s1...
+[    2s] [8/18] preinstalling libsmartcols1...
+[    2s] [9/18] preinstalling libuuid1...
+[    2s] [10/18] preinstalling libblkid1...
+[    2s] [11/18] preinstalling perl-base...
+[    2s] [12/18] preinstalling permctl...
+[    2s] [13/18] preinstalling libmount1...
+[    2s] [14/18] preinstalling permissions-config...
+[    2s] [15/18] preinstalling libfdisk1...
+[    2s] [16/18] preinstalling permissions...
+[    2s] [17/18] preinstalling pam...
+[    2s] [18/18] preinstalling util-linux...
+[    2s] copying packages...
+[    3s] reordering...cycle: libncurses6 -> terminfo-base
+[    3s]   breaking dependency terminfo-base -> libncurses6
+[    3s] cycle: lua55 -> lua-interpreter
+[    3s]   breaking dependency lua55 -> lua-interpreter
+[    3s] cycle: binutils -> libctf0
+[    3s]   breaking dependency binutils -> libctf0
+[    3s] cycle: gio-branding-upstream -> libgio-2_0-0
+[    3s]   breaking dependency libgio-2_0-0 -> gio-branding-upstream
+[    3s] cycle: libgio-2_0-0 -> glib2-tools
+[    3s]   breaking dependency libgio-2_0-0 -> glib2-tools
+[    3s] cycle: mate-desktop-gschemas -> mate-desktop-gschemas-branding-upstream
+[    3s]   breaking dependency mate-desktop-gschemas-branding-upstream -> mate-desktop-gschemas
+[    3s] cycle: python313-base -> libpython3_13-1_0
+[    3s]   breaking dependency python313-base -> libpython3_13-1_0
+[    3s] cycle: rpm-config-SUSE -> rpm
+[    3s]   breaking dependency rpm -> rpm-config-SUSE
+[    3s] done
+[    3s] Detected virtio-serial support
+[    4s] booting kvm...
+[    4s] ### VM INTERACTION START ###
+[    4s] Using virtio-serial support and enabling console input
+[    4s] /usr/bin/qemu-kvm -nodefaults -no-reboot -nographic -vga none -cpu host -M pc,accel=kvm,usb=off,dump-guest-core=off,vmport=off -sandbox on -bios /usr/share/qemu/qboot.rom -object rng-random,filename=/dev/random,id=rng0 -device virtio-rng-pci,rng=rng0 -object iothread,id=io0 -run-with user=qemu -net none -kernel /var/cache/obs/worker/root_23/.mount/boot/kernel -initrd /var/cache/obs/worker/root_23/.mount/boot/initrd -append root=/dev/disk/by-id/virtio-0 rootfstype=ext4 rootflags=noatime elevator=noop nmi_watchdog=0 rw ia32_emulation=1 oops=panic panic=1 quiet console=hvc0 init=/.build/build -m 16384 -drive file=/var/cache/obs/worker/root_23/root,format=raw,if=none,id=disk,cache=unsafe,aio=io_uring -device virtio-blk-pci,iothread=io0,drive=disk,serial=0 -drive file=/var/cache/obs/worker/root_23/swap,format=raw,if=none,id=swap,cache=unsafe,aio=io_uring -device virtio-blk-pci,iothread=io0,drive=swap,serial=1 -device virtio-serial,max_ports=2 -device virtconsole,chardev=virtiocon0 -chardev stdio,mux=on,id=virtiocon0 -mon chardev=virtiocon0 -chardev socket,id=monitor,server=on,wait=off,path=/var/cache/obs/worker/root_23/root.qemu/monitor -mon chardev=monitor,mode=readline -smp 4
+[    8s] P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=ab5fb3862720479ab40738ccff89fee5;user=root;hostname=localhost;machineid=32011317a6e941c2be28aa6c77454931;bootid=d3c34aabe3fd4d29a2a5c5367d43b2de;pid=1;pidfdid=1;comm=systemd;type=boot\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J### VM INTERACTION END ###
+[    8s] 2nd stage started in virtual machine
+[    8s] ^[[24;80R^[[24;80Rmachine type: x86_64
+[    8s] Linux version: 7.3.10-1-default #1 SMP PREEMPT_DYNAMIC Sat Dec 19 18:24:56 UTC 2026 (00c0351)
+[    8s] Time: Sun Dec 27 21:26:01 UTC 2026
+[    8s] Increasing log level from now on...
+[    8s] [    3.564799][  T513] sysrq: Changing Loglevel
+[    8s] [    3.564868][  T513] sysrq: Loglevel set to 4
+[    8s] Enable sysrq operations
+[    8s] Setting up swapspace version 1, size = 4 GiB (4294963200 bytes)
+[    8s] no label, UUID=3fa41c9a-ee77-48d8-b5b1-89e8503fae0c
+[    8s] logging output to //.build.log...
+[    8s] processing recipe //.build-srcdir/access-os-config-wm.spec ...
+[    8s] init_buildsystem --configdir /.build/configs --cachedir /var/cache/build //.build-srcdir/access-os-config-wm.spec build ...
+[    8s] initializing rpm db...
+[    8s] querying package ids...
+[    8s] [1/163] cumulate caja-gschemas-1.28.0-1.12
+[    8s] [2/163] cumulate compat-usrmerge-tools-84.87-6.2
+[    8s] [3/163] cumulate crypto-policies-20250714.cd6043a-10.1
+[    8s] [4/163] cumulate file-magic-5.48-3.1
+[    8s] [5/163] cumulate kernel-obs-build-7.3.10-1.1
+[    8s] [6/163] cumulate libsemanage-conf-3.12.1-1.1
+[    8s] [7/163] cumulate pkgconf-m4-2.5.1-2.1
+[    8s] [8/163] cumulate python-rpm-macros-20260912.881b918-1.2
+[    8s] [9/163] cumulate suse-reproducible-builds-1.0-1.3
+[    8s] [10/163] cumulate system-user-root-20190513-2.21
+[    8s] [11/163] cumulate filesystem-84.87-21.3
+[    8s] [12/163] cumulate glibc-2.44-7.1
+[    8s] [13/163] cumulate diffutils-3.12-2.1
+[    8s] [14/163] cumulate envsubst-mini-1.0-5.2
+[    8s] [15/163] cumulate fillup-1.42-281.8
+[    8s] [16/163] cumulate glibc-gconv-modules-extra-2.44-7.1
+[    8s] [17/163] cumulate glibc-locale-base-2.44-7.1
+[    8s] [18/163] cumulate libacl1-2.4.0-1.3
+[    8s] [19/163] cumulate libalternatives1-2.0+0.4f22c01-2.1
+[    8s] [20/163] cumulate libatomic1-16.2.1+git9901-1.2
+[    8s] [21/163] cumulate libattr1-2.6.0-1.3
+[    8s] [22/163] cumulate libaudit1-4.0.2-4.1
+[    8s] [23/163] cumulate libbz2-1-1.0.8-7.2
+[    8s] [24/163] cumulate libcap-ng0-0.8.5-1.8
+[    8s] [25/163] cumulate libcap2-2.78-1.5
+[    8s] [26/163] cumulate libcrypt1-4.5.2-2.5
+[    8s] [27/163] cumulate libeconf0-0.8.8-1.1
+[    8s] [28/163] cumulate libexpat1-2.11.0-2.1
+[    8s] [29/163] cumulate libffi8-3.5.2-2.6
+[    8s] [30/163] cumulate libgcc_s1-16.2.1+git9901-1.2
+[    8s] [31/163] cumulate libgdbm6-1.26-1.6
+[    8s] [32/163] cumulate libgmp10-6.3.0-5.7
+[    8s] [33/163] cumulate libgomp1-16.2.1+git9901-1.2
+[    8s] [34/163] cumulate libgpg-error0-1.62-1.1
+[    8s] [35/163] cumulate libitm1-16.2.1+git9901-1.2
+[    8s] [36/163] cumulate libjitterentropy3-3.6.3-2.2
+[    8s] [37/163] cumulate liblua5_5-5-5.5.0-2.1
+[    8s] [38/163] cumulate liblz1-1.16-2.2
+[    8s] [39/163] cumulate liblz4-1-1.11.1-3.1
+[    8s] [40/163] cumulate liblzma5-5.8.4-1.2
+[    8s] [41/163] cumulate libmpdec4-4.0.1-2.6
+[    8s] [42/163] cumulate libpcre2-8-0-10.50-1.1
+[    8s] [43/163] cumulate libpkgconf7-2.5.1-2.1
+[    8s] [44/163] cumulate libpopt0-1.19-3.1
+[    8s] [45/163] cumulate libseccomp2-2.6.2-2.1
+[    8s] [46/163] cumulate libsepol2-3.12.1-1.1
+[    8s] [47/163] cumulate libsframe3-2.47-4.1
+[    8s] [48/163] cumulate libsmartcols1-2.42.4-2.2
+[    8s] [49/163] cumulate libuuid1-2.42.4-2.2
+[    8s] [50/163] cumulate libxml2-16-2.15.4-1.2
+[    8s] [51/163] cumulate libyaml-0-2-0.2.5-2.12
+[    8s] [52/163] cumulate libz1-1.3.1-3.4
+[    8s] [53/163] cumulate libzstd1-1.6.0-2.1
+[    8s] [54/163] cumulate patch-2.8.1-2.1
+[    8s] [55/163] cumulate which-2.25-1.4
+[    8s] [56/163] cumulate alts-2.0+0.4f22c01-2.1
+[    8s] [57/163] cumulate libblkid1-2.42.4-2.2
+[    8s] [58/163] cumulate libctf-nobfd0-2.47-4.1
+[    8s] [59/163] cumulate libgdbm_compat4-1.26-1.6
+[    8s] [60/163] cumulate libglib-2_0-0-2.90.3-1.1
+[    8s] [61/163] cumulate libisl23-0.27-1.7
+[    8s] [62/163] cumulate libmpfr6-4.2.2-1.6
+[    8s] [63/163] cumulate libselinux1-3.12.1-1.1
+[    8s] [64/163] cumulate libstdc++6-16.2.1+git9901-1.2
+[    8s] [65/163] cumulate perl-base-5.44.0-1.3
+[    8s] [66/163] cumulate pkgconf-2.5.1-2.1
+[    8s] [67/163] cumulate libelf1-0.196-2.2
+[    8s] [68/163] cumulate libgcrypt20-1.12.5-1.1
+[    8s] [69/163] cumulate permctl-1699_20260917-2.1
+[    8s] [70/163] cumulate libmagic1-5.48-3.1
+[    8s] [71/163] cumulate build-mkbaselibs-20261221-1.1
+[    8s] [72/163] cumulate dwz-0.17-1.2
+[    8s] [73/163] cumulate findutils-4.11.0-2.1
+[    8s] [74/163] cumulate libgmodule-2_0-0-2.90.3-1.1
+[    8s] [75/163] cumulate file-5.48-3.1
+[    8s] [76/163] cumulate libasan8-16.2.1+git9901-1.2
+[    8s] [77/163] cumulate libfdisk1-2.42.4-2.2
+[    8s] [78/163] cumulate libgobject-2_0-0-2.90.3-1.1
+[    8s] [79/163] cumulate libhwasan0-16.2.1+git9901-1.2
+[    8s] [80/163] cumulate liblsan0-16.2.1+git9901-1.2
+[    8s] [81/163] cumulate libmount1-2.42.4-2.2
+[    8s] [82/163] cumulate libmpc3-1.4.1-1.5
+[    8s] [83/163] cumulate libsubid6-4.20.5-1.1
+[    8s] [84/163] cumulate libtsan2-16.2.1+git9901-1.2
+[    8s] [85/163] cumulate libubsan1-16.2.1+git9901-1.2
+[    8s] [86/163] cumulate sed-4.10-1.5
+[    8s] [87/163] cumulate tar-1.35-10.2
+[    8s] [88/163] cumulate libdw1-0.196-2.2
+[    8s] [89/163] cumulate libsemanage2-3.12.1-1.1
+[    8s] [90/163] cumulate perl-5.44.0-1.3
+[    8s] [91/163] cumulate brp-check-suse-84.87+git20260317.a0eb4ba-1.4
+[    8s] [92/163] cumulate perl-rpm-packaging-1.3-1.4
+[    8s] [93/163] cumulate libasm1-0.196-2.2
+[    8s] [94/163] cumulate cpp16-16.2.1+git9901-1.2
+[    8s] [95/163] cumulate mate-desktop-gschemas-branding-upstream-1.28.2-1.11
+[    8s] [96/163] cumulate terminfo-base-6.6.20261212-121.1
+[    8s] [97/163] cumulate mate-desktop-gschemas-1.28.2-1.11
+[    8s] [98/163] cumulate libncurses6-6.6.20261212-121.1
+[    8s] [99/163] cumulate libreadline8-8.3.6-3.2
+[    8s] [100/163] cumulate ncurses-utils-6.6.20261212-121.1
+[    8s] [101/163] cumulate bash-5.3.20-11.1
+[    8s] [102/163] cumulate lua55-5.5.0-2.1
+[    8s] [103/163] cumulate bash-sh-5.3.20-11.1
+[    8s] [104/163] cumulate compat-usrmerge-build-84.87-6.2
+[    8s] [105/163] cumulate lua-interpreter-5-4.1
+[    8s] [106/163] cumulate login_defs-4.20.5-1.1
+[    8s] [107/163] cumulate sysuser-shadow-3.3-12.4
+[    8s] [108/163] cumulate cpio-2.15-11.1
+[    8s] [109/163] cumulate cpp-16-1.2
+[    8s] [110/163] cumulate gzip-1.15-1.2
+[    8s] [111/163] cumulate make-4.4.1-3.8
+[    8s] [112/163] cumulate bzip2-1.0.8-7.2
+[    8s] [113/163] cumulate grep-3.12-1.6
+[    8s] [114/163] cumulate pkgconf-pkg-config-2.5.1-2.1
+[    8s] [115/163] cumulate xz-5.8.4-1.2
+[    8s] [116/163] cumulate gettext-runtime-mini-1.0-5.2
+[    8s] [117/163] cumulate gawk-5.4.2-1.1
+[    8s] [118/163] cumulate shared-mime-info-2.5.1-1.2
+[    8s] [119/163] cumulate coreutils-9.12-1.2
+[    8s] [120/163] cumulate elfutils-0.196-2.2
+[    8s] [121/163] cumulate linux-glibc-devel-7.3-1.1
+[    8s] [122/163] cumulate systemd-rpm-macros-26-1.4
+[    8s] [123/163] cumulate libxcrypt-devel-4.5.2-2.5
+[    8s] [124/163] cumulate system-group-hardware-20250822-3.1
+[    8s] [125/163] cumulate xkeyboard-config-2.48-3.1
+[    8s] [126/163] cumulate permissions-config-1699_20260917-2.1
+[    8s] [127/163] cumulate polkit-default-privs-1550+20261222.d12494e-1.1
+[    8s] [128/163] cumulate libopenssl3-3.5.3-11.2
+[    8s] [129/163] cumulate aaa_base-84.87+git20261216.dc344c1-1.1
+[    8s] [130/163] cumulate binutils-2.47-4.1
+[    8s] [131/163] cumulate libgio-2_0-0-2.90.3-1.1
+[    8s] [132/163] cumulate rpm-4.20.1-12.2
+[    8s] [133/163] cumulate aaa_base-malloccheck-84.87+git20261216.dc344c1-1.1
+[    8s] [134/163] cumulate gio-branding-upstream-2.90.3-1.1
+[    8s] [135/163] cumulate libxkbcommon0-1.13.3-1.1
+[    8s] [136/163] cumulate permissions-1699_20260917-2.1
+[    8s] [137/163] cumulate rpm-config-SUSE-20250904-1.4
+[    8s] [138/163] cumulate glibc-devel-2.44-7.1
+[    8s] [139/163] cumulate libctf0-2.47-4.1
+[    8s] [140/163] cumulate system-user-greeter-1-3.5
+[    8s] [141/163] cumulate rpmlint-mini-2.10.0+git20261222.28905a97-21.81
+[    8s] [142/163] cumulate glib2-tools-2.90.3-1.1
+[    8s] [143/163] cumulate build-compare-20261001T080039.deb96f7-1.2
+[    8s] [144/163] cumulate libarchive13-3.8.10-1.2
+[    8s] [145/163] cumulate librpmbuild10-4.20.1-12.2
+[    8s] [146/163] cumulate python313-base-3.13.18-5.1
+[    8s] [147/163] cumulate debugedit-5.1-1.8
+[    8s] [148/163] cumulate python313-packaging-26.3-1.1
+[    8s] [149/163] cumulate libpython3_13-1_0-3.13.18-5.1
+[    8s] [150/163] cumulate libxkbcommon-devel-1.13.3-1.1
+[    8s] [151/163] cumulate python313-PyYAML-6.0.4-1.1
+[    8s] [152/163] cumulate pam-1.7.4+git1-1.1
+[    8s] [153/163] cumulate post-build-checks-84.87+git20260421.8ed5e73-1.2
+[    8s] [154/163] cumulate gettext-tools-mini-1.0-5.2
+[    8s] [155/163] cumulate gcc16-16.2.1+git9901-1.2
+[    8s] [156/163] cumulate gcc16-PIE-16.2.1+git9901-1.2
+[    8s] [157/163] cumulate gcc-16-1.2
+[    8s] [158/163] cumulate python-rpm-packaging-20210526+a18ca48-2.1
+[    8s] [159/163] cumulate shadow-4.20.5-1.1
+[    8s] [160/163] cumulate util-linux-2.42.4-2.2
+[    8s] [161/163] cumulate gcc-PIE-16-1.2
+[    8s] [162/163] cumulate shadow-pw-mgmt-4.20.5-1.1
+[    8s] [163/163] cumulate rpm-build-4.20.1-12.2
+[    8s] now installing cumulated packages
+[    8s] Preparing...                          ########################################
+[    8s] Updating / installing...
+[    8s] system-user-root-20190513-2.21        ########################################
+[    8s] mate-desktop-gschemas-1.28.2-1.11     ########################################
+[    8s] mate-desktop-gschemas-branding-upstrea########################################
+[    8s] python-rpm-macros-20260912.881b918-1.2########################################
+[    8s] pkgconf-m4-2.5.1-2.1                  ########################################
+[    8s] libsemanage-conf-3.12.1-1.1           ########################################
+[    8s] file-magic-5.48-3.1                   ########################################
+[    8s] crypto-policies-20250714.cd6043a-10.1 ########################################
+[    8s] compat-usrmerge-tools-84.87-6.2       ########################################
+[    8s] filesystem-84.87-21.3                 ########################################
+[    8s] glibc-2.44-7.1                        ########################################
+[    8s] libz1-1.3.1-3.4                       ########################################
+[    8s] libgcc_s1-16.2.1+git9901-1.2          ########################################
+[    8s] libstdc++6-16.2.1+git9901-1.2         ########################################
+[    8s] libbz2-1-1.0.8-7.2                    ########################################
+[    9s] libzstd1-1.6.0-2.1                    ########################################
+[    9s] libelf1-0.196-2.2                     ########################################
+[    9s] libacl1-2.4.0-1.3                     ########################################
+[    9s] libcrypt1-4.5.2-2.5                   ########################################
+[    9s] libgmp10-6.3.0-5.7                    ########################################
+[    9s] perl-base-5.44.0-1.3                  ########################################
+[    9s] libaudit1-4.0.2-4.1                   ########################################
+[    9s] liblzma5-5.8.4-1.2                    ########################################
+[    9s] libeconf0-0.8.8-1.1                   ########################################
+[    9s] libdw1-0.196-2.2                      ########################################
+[    9s] libmpfr6-4.2.2-1.6                    ########################################
+[    9s] fillup-1.42-281.8                     ########################################
+[    9s] libcap2-2.78-1.5                      ########################################
+[    9s] libblkid1-2.42.4-2.2                  ########################################
+[    9s] diffutils-3.12-2.1                    ########################################
+[    9s] libgomp1-16.2.1+git9901-1.2           ########################################
+[    9s] liblua5_5-5-5.5.0-2.1                 ########################################
+[    9s] libpcre2-8-0-10.50-1.1                ########################################
+[    9s] libselinux1-3.12.1-1.1                ########################################
+[    9s] sed-4.10-1.5                          ########################################
+[    9s] libglib-2_0-0-2.90.3-1.1              ########################################
+[    9s] findutils-4.11.0-2.1                  ########################################
+[    9s] libpopt0-1.19-3.1                     ########################################
+[    9s] libuuid1-2.42.4-2.2                   ########################################
+[    9s] libgmodule-2_0-0-2.90.3-1.1           ########################################
+[    9s] libmount1-2.42.4-2.2                  ########################################
+[    9s] permctl-1699_20260917-2.1             ########################################
+[    9s] libmpc3-1.4.1-1.5                     ########################################
+[    9s] libisl23-0.27-1.7                     ########################################
+[    9s] cpp16-16.2.1+git9901-1.2              ########################################
+[    9s] dwz-0.17-1.2                          ########################################
+[    9s] libffi8-3.5.2-2.6                     ########################################
+[    9s] libgobject-2_0-0-2.90.3-1.1           ########################################
+[    9s] libgdbm6-1.26-1.6                     ########################################
+[    9s] libjitterentropy3-3.6.3-2.2           ########################################
+[    9s] libxml2-16-2.15.4-1.2                 ########################################
+[    9s] libgdbm_compat4-1.26-1.6              ########################################
+[    9s] perl-5.44.0-1.3                       ########################################
+[    9s] perl-rpm-packaging-1.3-1.4            ########################################
+[    9s] libfdisk1-2.42.4-2.2                  ########################################
+[    9s] libsubid6-4.20.5-1.1                  ########################################
+[    9s] tar-1.35-10.2                         ########################################
+[    9s] libasm1-0.196-2.2                     ########################################
+[    9s] libasan8-16.2.1+git9901-1.2           ########################################
+[    9s] libhwasan0-16.2.1+git9901-1.2         ########################################
+[    9s] liblsan0-16.2.1+git9901-1.2           ########################################
+[    9s] libtsan2-16.2.1+git9901-1.2           ########################################
+[    9s] libubsan1-16.2.1+git9901-1.2          ########################################
+[    9s] libctf-nobfd0-2.47-4.1                ########################################
+[    9s] envsubst-mini-1.0-5.2                 ########################################
+[    9s] glibc-gconv-modules-extra-2.44-7.1    ########################################
+[    9s] glibc-locale-base-2.44-7.1            ########################################
+[    9s] libalternatives1-2.0+0.4f22c01-2.1    ########################################
+[    9s] alts-2.0+0.4f22c01-2.1                ########################################
+[    9s] libatomic1-16.2.1+git9901-1.2         ########################################
+[    9s] libattr1-2.6.0-1.3                    ########################################
+[    9s] libcap-ng0-0.8.5-1.8                  ########################################
+[    9s] libexpat1-2.11.0-2.1                  ########################################
+[    9s] libgpg-error0-1.62-1.1                ########################################
+[    9s] libgcrypt20-1.12.5-1.1                ########################################
+[    9s] libitm1-16.2.1+git9901-1.2            ########################################
+[    9s] liblz1-1.16-2.2                       ########################################
+[    9s] libmagic1-5.48-3.1                    ########################################
+[    9s] liblz4-1-1.11.1-3.1                   ########################################
+[    9s] libmpdec4-4.0.1-2.6                   ########################################
+[    9s] libpkgconf7-2.5.1-2.1                 ########################################
+[    9s] pkgconf-2.5.1-2.1                     ########################################
+[    9s] libseccomp2-2.6.2-2.1                 ########################################
+[    9s] file-5.48-3.1                         ########################################
+[    9s] libsepol2-3.12.1-1.1                  ########################################
+[    9s] libsemanage2-3.12.1-1.1               ########################################
+[    9s] libsframe3-2.47-4.1                   ########################################
+[    9s] libsmartcols1-2.42.4-2.2              ########################################
+[    9s] libyaml-0-2-0.2.5-2.12                ########################################
+[    9s] patch-2.8.1-2.1                       ########################################
+[    9s] which-2.25-1.4                        ########################################
+[    9s] terminfo-base-6.6.20261212-121.1      ########################################
+[    9s] libncurses6-6.6.20261212-121.1        ########################################
+[    9s] libreadline8-8.3.6-3.2                ########################################
+[   10s] bash-5.3.20-11.1                      ########################################
+[   10s] bash-sh-5.3.20-11.1                   ########################################
+[   10s] coreutils-9.12-1.2                    ########################################
+[   10s] binutils-2.47-4.1                     ########################################
+[   10s] libctf0-2.47-4.1                      ########################################
+[   10s] rpm-config-SUSE-20250904-1.4          ########################################
+[   10s] rpm-4.20.1-12.2                       ########################################
+[   10s] Updating /etc/sysconfig/services ...
+[   10s] grep-3.12-1.6                         ########################################
+[   10s] xz-5.8.4-1.2                          ########################################
+[   10s] gawk-5.4.2-1.1                        ########################################
+[   10s] cpio-2.15-11.1                        ########################################
+[   10s] pkgconf-pkg-config-2.5.1-2.1          ########################################
+[   10s] libopenssl3-3.5.3-11.2                ########################################
+[   11s] python313-base-3.13.18-5.1            ########################################
+[   11s] libpython3_13-1_0-3.13.18-5.1         ########################################
+[   11s] lua-interpreter-5-4.1                 ########################################
+[   11s] lua55-5.5.0-2.1                       ########################################
+[   11s] python313-packaging-26.3-1.1          ########################################
+[   11s] python-rpm-packaging-20210526+a18ca48-########################################
+[   11s] libarchive13-3.8.10-1.2               ########################################
+[   11s] libxcrypt-devel-4.5.2-2.5             ########################################
+[   11s] xkeyboard-config-2.48-3.1             ########################################
+[   11s] libxkbcommon0-1.13.3-1.1              ########################################
+[   11s] librpmbuild10-4.20.1-12.2             ########################################
+[   11s] linux-glibc-devel-7.3-1.1             ########################################
+[   11s] glibc-devel-2.44-7.1                  ########################################
+[   11s] gcc16-16.2.1+git9901-1.2              ########################################
+[   11s] gcc16-PIE-16.2.1+git9901-1.2          ########################################
+[   11s] systemd-rpm-macros-26-1.4             ########################################
+[   11s] permissions-config-1699_20260917-2.1  ########################################
+[   11s] Updating /etc/sysconfig/security ...
+[   11s] Checking permissions and ownerships - using the permissions files
+[   11s] 	/usr/share/permissions/permissions
+[   11s] 	/usr/share/permissions/permissions.easy
+[   11s] 	/etc/permissions.local
+[   11s] permissions-1699_20260917-2.1         ########################################
+[   11s] pam-1.7.4+git1-1.1                    ########################################
+[   11s] util-linux-2.42.4-2.2                 ########################################
+[   11s] polkit-default-privs-1550+20261222.d12########################################
+[   11s] Updating /etc/sysconfig/security ...
+[   11s] can't open /etc/polkit-1/rules.d/90-default-privs.rules.new: No such file or directory
+[   11s] warning: %post(polkit-default-privs-1550+20261222.d12494e-1.1.noarch) scriptlet failed, exit status 2
+[   11s] login_defs-4.20.5-1.1                 ########################################
+[   12s] shadow-4.20.5-1.1                     ########################################
+[   12s] shadow-pw-mgmt-4.20.5-1.1             ########################################
+[   12s] /usr/bin/newgidmap: setting to root:root 0755 "cap_setgid=ep". (missing capabilities)
+[   12s] /usr/bin/newuidmap: setting to root:root 0755 "cap_setuid=ep". (missing capabilities)
+[   12s] sysuser-shadow-3.3-12.4               ########################################
+[   12s] /usr/sbin/groupadd -r kmem
+[   12s] /usr/sbin/groupadd -r lock
+[   12s] /usr/sbin/groupadd -r -g 5 tty
+[   12s] /usr/sbin/groupadd -r utmp
+[   12s] /usr/sbin/groupadd -r audio
+[   12s] /usr/sbin/groupadd -r cdrom
+[   12s] /usr/sbin/groupadd -r clock
+[   12s] /usr/sbin/groupadd -r dialout
+[   12s] /usr/sbin/groupadd -r disk
+[   12s] /usr/sbin/groupadd -r input
+[   12s] /usr/sbin/groupadd -r render
+[   12s] /usr/sbin/groupadd -r sgx
+[   12s] /usr/sbin/groupadd -r tape
+[   12s] /usr/sbin/groupadd -r video
+[   12s] system-group-hardware-20250822-3.1    ########################################
+[   12s] cpp-16-1.2                            ########################################
+[   12s] gcc-16-1.2                            ########################################
+[   12s] gzip-1.15-1.2                         ########################################
+[   12s] make-4.4.1-3.8                        ########################################
+[   12s] bzip2-1.0.8-7.2                       ########################################
+[   12s] gettext-runtime-mini-1.0-5.2          ########################################
+[   12s] gettext-tools-mini-1.0-5.2            ########################################
+[   12s] shared-mime-info-2.5.1-1.2            ########################################
+[   12s] gio-branding-upstream-2.90.3-1.1      ########################################
+[   12s] libgio-2_0-0-2.90.3-1.1               ########################################
+[   12s] glib2-tools-2.90.3-1.1                ########################################
+[   12s] elfutils-0.196-2.2                    ########################################
+[   12s] debugedit-5.1-1.8                     ########################################
+[   12s] ncurses-utils-6.6.20261212-121.1      ########################################
+[   12s] aaa_base-84.87+git20261216.dc344c1-1.1########################################
+[   12s] Updating /etc/sysconfig/proxy ...
+[   12s] aaa_base-malloccheck-84.87+git20261216########################################
+[   12s] post-build-checks-84.87+git20260421.8e########################################
+[   13s] rpm-build-4.20.1-12.2                 ########################################
+[   13s] /usr/sbin/useradd -r -c - -d /var/lib/greetd -U greeter -s /usr/sbin/nologin
+[   13s] /usr/sbin/usermod -a -G video greeter
+[   13s] system-user-greeter-1-3.5             ########################################
+[   13s] rpmlint-mini-2.10.0+git20261222.28905a########################################
+[   13s] gcc-PIE-16-1.2                        ########################################
+[   13s] libxkbcommon-devel-1.13.3-1.1         ########################################
+[   13s] compat-usrmerge-build-84.87-6.2       ########################################
+[   13s] python313-PyYAML-6.0.4-1.1            ########################################
+[   13s] build-compare-20261001T080039.deb96f7-########################################
+[   13s] brp-check-suse-84.87+git20260317.a0eb4########################################
+[   13s] build-mkbaselibs-20261221-1.1         ########################################
+[   13s] suse-reproducible-builds-1.0-1.3      ########################################
+[   13s] kernel-obs-build-7.3.10-1.1           ########################################
+[   13s] caja-gschemas-1.28.0-1.12             ########################################
+[   13s] now finalizing build dir...
+[   13s] ... running 01-add_abuild_user_to_trusted_group
+[   13s] ... running 02-set_timezone_to_utc
+[   13s] ... running 03-set-permissions-secure
+[   13s] ... running 11-hack_uname_version_to_kernel_version
+[   14s] setting SOURCE_DATE_EPOCH_MTIME to 1798372801
+[   14s] -----------------------------------------------------------------
+[   14s] I have the following modifications for access-os-config-wm.spec:
+[   14s] 6c6
+[   14s] < Release:        9
+[   14s] ---
+[   14s] > Release:        11.1
+[   15s] -----------------------------------------------------------------
+[   15s] ----- building access-os-config-wm.spec (user abuild)
+[   15s] -----------------------------------------------------------------
+[   15s] -----------------------------------------------------------------
+[   15s] setting SOURCE_DATE_EPOCH_MTIME to 1798372801
+[   15s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --undefine _enable_debug_packages --define 'disturl obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/01d7587788154f7783f3d3862fb63edd-access-os-config-wm' /home/abuild/rpmbuild/SOURCES/access-os-config-wm.spec
+[   15s] Building target platforms: noarch
+[   15s] Building for target noarch
+[   15s] using SOURCE_DATE_EPOCH with value 1798372800 as build time
+[   15s] Executing(%mkbuilddir): /usr/bin/bash -e /var/tmp/rpm-tmp.jAJ3Ay
+[   15s] Executing(%prep): /usr/bin/bash -e /var/tmp/rpm-tmp.L2Fa73
+[   15s] + umask 022
+[   15s] + cd /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   15s] + cd /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   15s] + rm -rf access-os-config-wm-0.1.0
+[   15s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/access-os-config-wm-0.1.0.tar.gz
+[   15s] + STATUS=0
+[   15s] + '[' 0 -ne 0 ']'
+[   15s] + cd access-os-config-wm-0.1.0
+[   15s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/access-os-config-release9-9e868a0.tar.gz
+[   15s] + STATUS=0
+[   15s] + '[' 0 -ne 0 ']'
+[   15s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[   15s] + /usr/lib/rpm/rpmuncompress /home/abuild/rpmbuild/SOURCES/access-os-config-wm-suse.patch
+[   15s] + /usr/bin/patch -p1 -s --fuzz=0 --no-backup-if-mismatch -f
+[   15s] + /usr/lib/rpm/rpmuncompress /home/abuild/rpmbuild/SOURCES/access-os-config-wm-session.patch
+[   15s] + /usr/bin/patch -p1 -s --fuzz=0 --no-backup-if-mismatch -f
+[   15s] + /usr/lib/rpm/rpmuncompress /home/abuild/rpmbuild/SOURCES/access-os-config-wm-runtime.patch
+[   15s] + /usr/bin/patch -p1 -s --fuzz=0 --no-backup-if-mismatch -f
+[   15s] + /usr/lib/rpm/rpmuncompress /home/abuild/rpmbuild/SOURCES/access-os-config-wm-release9-suse.patch
+[   15s] + /usr/bin/patch -p1 -s --fuzz=0 --no-backup-if-mismatch -f
+[   15s] + RPM_EC=0
+[   15s] ++ jobs -p
+[   15s] + exit 0
+[   15s] Executing(%build): /usr/bin/bash -e /var/tmp/rpm-tmp.ZVGZZ3
+[   15s] + umask 022
+[   15s] + cd /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   15s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT
+[   15s] ++ dirname /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT
+[   15s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   15s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT
+[   15s] + cd access-os-config-wm-0.1.0
+[   15s] + RPM_EC=0
+[   15s] ++ jobs -p
+[   15s] + exit 0
+[   15s] Executing(%install): /usr/bin/bash -e /var/tmp/rpm-tmp.n05mG8
+[   15s] + umask 022
+[   15s] + cd /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   15s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT
+[   15s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   15s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT
+[   15s] + cd access-os-config-wm-0.1.0
+[   15s] + install -Dm0644 wm/etc/greetd/config.toml /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/etc/greetd/access-os-wm.toml
+[   15s] + install -Dm0644 wm/etc/greetd/waygreet.toml /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/etc/greetd/waygreet.toml
+[   15s] + install -Dm0644 wm/etc/skel/.config/miracle-wm/config.yaml /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/etc/skel/.config/miracle-wm/config.yaml
+[   15s] + for helper in access-os-sound-play access-os-greeter-session access-os-logoff access-os-wm-session
+[   15s] + install -Dm0755 wm/usr/libexec/access-os-sound-play /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/libexec/access-os-sound-play
+[   15s] + for helper in access-os-sound-play access-os-greeter-session access-os-logoff access-os-wm-session
+[   15s] + install -Dm0755 wm/usr/libexec/access-os-greeter-session /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/libexec/access-os-greeter-session
+[   15s] + for helper in access-os-sound-play access-os-greeter-session access-os-logoff access-os-wm-session
+[   15s] + install -Dm0755 wm/usr/libexec/access-os-logoff /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/libexec/access-os-logoff
+[   15s] + for helper in access-os-sound-play access-os-greeter-session access-os-logoff access-os-wm-session
+[   15s] + install -Dm0755 wm/usr/libexec/access-os-wm-session /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/libexec/access-os-wm-session
+[   15s] + install -Dm0644 wm/usr/lib/systemd/system/access-os-shutdown-sound.service /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/lib/systemd/system/access-os-shutdown-sound.service
+[   15s] + install -d /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/lib/systemd/user
+[   15s] + install -m0644 wm/usr/lib/systemd/user/access-os-wm-orca.service wm/usr/lib/systemd/user/access-os-wm-procwatch.service wm/usr/lib/systemd/user/access-os-wm-session.target wm/usr/lib/systemd/user/access-os-wm-wayclip-daemon.service wm/usr/lib/systemd/user/access-os-wm-waynotify.service wm/usr/lib/systemd/user/access-os-wm-wayshell-panel.service wm/usr/lib/systemd/user/access-os-wm-waysounds.service wm/usr/lib/systemd/user/access-os-wm-waytray-daemon.service wm/usr/lib/systemd/user/access-os-wm-wayvol.service wm/usr/lib/systemd/user/access-os-wm-xdg-chooser.service /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/lib/systemd/user/
+[   15s] + install -Dm0644 wm/usr/lib/systemd/system/greetd.service.d/50-access-os-wm.conf /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/lib/systemd/system/greetd.service.d/50-access-os-wm.conf
+[   15s] + install -d /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/sounds/access-os
+[   15s] + install -m0644 wm/usr/share/sounds/access-os/system-boot.oga wm/usr/share/sounds/access-os/system-shutdown.oga wm/usr/share/sounds/access-os/login.wav wm/usr/share/sounds/access-os/README.md /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/sounds/access-os/
+[   15s] + install -Dm0755 release9/wm/usr/bin/access-os /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/bin/access-os
+[   15s] + for helper in access-os-hotkeys access-os-wm-migrate
+[   15s] + install -Dm0755 release9/wm/usr/libexec/access-os-hotkeys /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/libexec/access-os-hotkeys
+[   15s] + for helper in access-os-hotkeys access-os-wm-migrate
+[   15s] + install -Dm0755 release9/wm/usr/libexec/access-os-wm-migrate /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/libexec/access-os-wm-migrate
+[   15s] + install -d /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/access-os
+[   15s] + cp -a release9/wm/usr/share/access-os/wm /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/access-os/
+[   15s] + cp -a release9/wm-hyprland/usr/share/access-os/wm-hyprland /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/access-os/
+[   15s] + install -Dm0644 release9/wm/usr/share/applications/mimeapps.list /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/applications/mimeapps.list
+[   15s] + install -Dm0644 release9/wm/usr/share/glib-2.0/schemas/60-access-os-caja.gschema.override /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/glib-2.0/schemas/60-access-os-caja.gschema.override
+[   15s] + install -Dm0644 release9/wm/usr/lib/systemd/system-preset/99-access-os.preset /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/lib/systemd/system-preset/99-access-os.preset
+[   15s] + install -d /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/etc/skel/.config
+[   15s] + cp -a release9/wm-hyprland/etc/skel/.config/hypr /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/etc/skel/.config/
+[   15s] + install -Dm0755 release9/wm-hyprland/usr/bin/access-os-hyprland-session /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/bin/access-os-hyprland-session
+[   15s] + install -Dm0755 release9/wm-hyprland/usr/libexec/access-os-hyprland-seed /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/libexec/access-os-hyprland-seed
+[   15s] + install -Dm0644 release9/wm-hyprland/usr/share/wayland-sessions/accessos-hyprland.desktop /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/wayland-sessions/accessos-hyprland.desktop
+[   15s] + /usr/lib/rpm/brp-compress
+[   15s] + /usr/lib/rpm/brp-suse
+[   15s] calling /usr/lib/rpm/brp-suse.d/brp-05-permissions
+[   15s] calling /usr/lib/rpm/brp-suse.d/brp-15-strip-debug
+[   15s] calling /usr/lib/rpm/brp-suse.d/brp-25-symlink
+[   15s] calling /usr/lib/rpm/brp-suse.d/brp-50-generate-fips-hmac
+[   15s] calling /usr/lib/rpm/brp-suse.d/brp-75-ar
+[   15s] Executing(%check): /usr/bin/bash -e /var/tmp/rpm-tmp.vAlWXW
+[   15s] + umask 022
+[   15s] + cd /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   15s] + cd access-os-config-wm-0.1.0
+[   15s] + ACCESS_OS_WM_SOURCE=/home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/access-os-config-wm-0.1.0
+[   15s] + ACCESS_OS_BUILDROOT=/home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT
+[   15s] + python3 /home/abuild/rpmbuild/SOURCES/test-release9.py
+[   15s] test_caja_schema_override_strict (__main__.Release9.test_caja_schema_override_strict) ... ok
+[   15s] test_migration_missing_modified_idempotent (__main__.Release9.test_migration_missing_modified_idempotent) ... ok
+[   15s] test_payload_parity_and_modes (__main__.Release9.test_payload_parity_and_modes) ... ok
+[   15s] test_restore_default_suse_integration (__main__.Release9.test_restore_default_suse_integration) ... ok
+[   15s] test_seed_missing_only (__main__.Release9.test_seed_missing_only) ... ok
+[   15s] test_session_and_release9_autostart (__main__.Release9.test_session_and_release9_autostart) ... ok
+[   15s] test_syntax (__main__.Release9.test_syntax) ... ok
+[   15s] 
+[   15s] ----------------------------------------------------------------------
+[   15s] Ran 7 tests in 0.114s
+[   15s] 
+[   15s] OK
+[   15s] + ACCESS_OS_WM_SOURCE=/home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/access-os-config-wm-0.1.0
+[   15s] + ACCESS_OS_BUILDROOT=/home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT
+[   15s] + python3 /home/abuild/rpmbuild/SOURCES/test-release89.py
+[   15s] test_cli_hotkeys_tree_detection_precedence_and_gui_path (__main__.Release89.test_cli_hotkeys_tree_detection_precedence_and_gui_path) ... ok
+[   15s] test_cli_migrate_explicit_tree_wins_and_invalid_rejected (__main__.Release89.test_cli_migrate_explicit_tree_wins_and_invalid_rejected) ... ok
+[   15s] test_daemon_order_and_real_bindings_both_copies (__main__.Release89.test_daemon_order_and_real_bindings_both_copies) ... ok
+[   16s] test_migration_missing_seeds_all_and_custom_without_dead_untouched (__main__.Release89.test_migration_missing_seeds_all_and_custom_without_dead_untouched) ... ok
+[   16s] test_migration_modified_only_two_rewrites (__main__.Release89.test_migration_modified_only_two_rewrites) ... ok
+[   16s] test_migration_pristine_backup_and_idempotence (__main__.Release89.test_migration_pristine_backup_and_idempotence) ... ok
+[   16s] test_restore_backup_unchanged_files_and_reload_guidance (__main__.Release89.test_restore_backup_unchanged_files_and_reload_guidance) ... ok
+[   16s] test_runner_tree_state_default_and_once_only (__main__.Release89.test_runner_tree_state_default_and_once_only) ... ok
+[   16s] test_seed_preserves_custom_then_executes_pending_migration (__main__.Release89.test_seed_preserves_custom_then_executes_pending_migration) ... ok
+[   16s] 
+[   16s] ----------------------------------------------------------------------
+[   16s] Ran 9 tests in 0.524s
+[   16s] 
+[   16s] OK
+[   16s] + ACCESS_OS_WM_SOURCE=/home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/access-os-config-wm-0.1.0
+[   16s] + python3 /home/abuild/rpmbuild/SOURCES/test-integration.py
+[   16s] test_binding_names_are_valid_xkb_keysyms (__main__.Integration.test_binding_names_are_valid_xkb_keysyms) ... ok
+[   16s] test_first_login_does_not_reset_unloaded_units (__main__.Integration.test_first_login_does_not_reset_unloaded_units) ... ok
+[   16s] test_identity_detects_current_process (__main__.Integration.test_identity_detects_current_process) ... ok
+[   16s] test_lifecycle_stops_stale_target_then_imports_and_starts (__main__.Integration.test_lifecycle_stops_stale_target_then_imports_and_starts) ... ok
+[   16s] test_only_loaded_failed_components_are_reset (__main__.Integration.test_only_loaded_failed_components_are_reset) ... ok
+[   16s] test_refuses_non_compositor_parent (__main__.Integration.test_refuses_non_compositor_parent) ... ok
+[   16s] test_target_and_units (__main__.Integration.test_target_and_units) ... ok
+[   16s] 
+[   16s] ----------------------------------------------------------------------
+[   16s] Ran 7 tests in 0.030s
+[   16s] 
+[   16s] OK
+[   16s] + for helper in access-os-sound-play access-os-greeter-session access-os-logoff
+[   16s] + sh -n wm/usr/libexec/access-os-sound-play
+[   16s] + for helper in access-os-sound-play access-os-greeter-session access-os-logoff
+[   16s] + sh -n wm/usr/libexec/access-os-greeter-session
+[   16s] + for helper in access-os-sound-play access-os-greeter-session access-os-logoff
+[   16s] + sh -n wm/usr/libexec/access-os-logoff
+[   16s] + python3 -m py_compile wm/usr/libexec/access-os-wm-session
+[   16s] + python3 -
+[   16s] + RPM_EC=0
+[   16s] ++ jobs -p
+[   16s] + exit 0
+[   16s] Processing files: access-os-config-wm-0.1.0-11.1.noarch
+[   16s] Executing(%doc): /usr/bin/bash -e /var/tmp/rpm-tmp.v8Wy2m
+[   16s] + umask 022
+[   16s] + cd /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   16s] + cd access-os-config-wm-0.1.0
+[   16s] + DOCDIR=/home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/doc/packages/access-os-config-wm
+[   16s] + export LC_ALL=C.UTF-8
+[   16s] + LC_ALL=C.UTF-8
+[   16s] + export DOCDIR
+[   16s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/doc/packages/access-os-config-wm
+[   16s] + cp -pr /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/access-os-config-wm-0.1.0/wm/usr/share/sounds/access-os/licenses/freedesktop-0.8-CREDITS /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/doc/packages/access-os-config-wm
+[   16s] + cp -pr /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/access-os-config-wm-0.1.0/README.md /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/doc/packages/access-os-config-wm
+[   16s] + cp -pr /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/access-os-config-wm-0.1.0/WM-INTEGRATION.md /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/doc/packages/access-os-config-wm
+[   16s] + RPM_EC=0
+[   16s] ++ jobs -p
+[   16s] + exit 0
+[   16s] Executing(%license): /usr/bin/bash -e /var/tmp/rpm-tmp.M8OAmI
+[   16s] + umask 022
+[   16s] + cd /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   16s] + cd access-os-config-wm-0.1.0
+[   16s] + LICENSEDIR=/home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/licenses/access-os-config-wm
+[   16s] + export LC_ALL=C.UTF-8
+[   16s] + LC_ALL=C.UTF-8
+[   16s] + export LICENSEDIR
+[   16s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/licenses/access-os-config-wm
+[   16s] + cp -pr /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/access-os-config-wm-0.1.0/wm/usr/share/sounds/access-os/licenses/login.wav-MIT.txt /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/licenses/access-os-config-wm
+[   16s] + cp -pr /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/access-os-config-wm-0.1.0/wm/usr/share/sounds/access-os/licenses/GPL-2.0-only.txt /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/licenses/access-os-config-wm
+[   16s] + RPM_EC=0
+[   16s] ++ jobs -p
+[   16s] + exit 0
+[   16s] Provides: access-os-config-wm = 0.1.0-11.1
+[   16s] Requires(interp): /bin/sh /bin/sh /bin/sh /bin/sh
+[   16s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[   16s] Requires(pre): /bin/sh group(greeter) user(greeter)
+[   16s] Requires(post): /bin/sh
+[   16s] Requires(preun): /bin/sh
+[   16s] Requires(postun): /bin/sh
+[   16s] Requires: /bin/bash /bin/sh /usr/bin/python3
+[   16s] Processing files: access-os-config-wm-branding-access-os-0.1.0-11.1.noarch
+[   16s] Executing(%license): /usr/bin/bash -e /var/tmp/rpm-tmp.sASt3j
+[   16s] + umask 022
+[   16s] + cd /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   16s] + cd access-os-config-wm-0.1.0
+[   16s] + LICENSEDIR=/home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/licenses/access-os-config-wm-branding-access-os
+[   16s] + export LC_ALL=C.UTF-8
+[   16s] + LC_ALL=C.UTF-8
+[   16s] + export LICENSEDIR
+[   16s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/licenses/access-os-config-wm-branding-access-os
+[   16s] + cp -pr /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/access-os-config-wm-0.1.0/wm/usr/share/sounds/access-os/licenses/login.wav-MIT.txt /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT/usr/share/licenses/access-os-config-wm-branding-access-os
+[   16s] + RPM_EC=0
+[   16s] ++ jobs -p
+[   16s] + exit 0
+[   16s] Provides: access-os-config-wm-branding = 1.0 access-os-config-wm-branding-access-os = 0.1.0-11.1 config(access-os-config-wm-branding-access-os) = 0.1.0-11.1
+[   16s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[   16s] Requires(pre): group(greeter) user(greeter)
+[   16s] Requires(postun): group(greeter) user(greeter)
+[   16s] Conflicts: access-os-config-wm-branding
+[   16s] Supplements: (access-os-config-wm and branding-access-os)
+[   16s] Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build/BUILDROOT
+[   17s] Wrote: /home/abuild/rpmbuild/SRPMS/access-os-config-wm-0.1.0-11.1.src.rpm
+[   17s] Wrote: /home/abuild/rpmbuild/RPMS/noarch/access-os-config-wm-branding-access-os-0.1.0-11.1.noarch.rpm
+[   17s] Wrote: /home/abuild/rpmbuild/RPMS/noarch/access-os-config-wm-0.1.0-11.1.noarch.rpm
+[   17s] Executing(rmbuild): /usr/bin/bash -e /var/tmp/rpm-tmp.b0JuCc
+[   17s] + umask 022
+[   17s] + cd /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   17s] + test -d /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   17s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   17s] + rm -rf /home/abuild/rpmbuild/BUILD/access-os-config-wm-0.1.0-build
+[   17s] + RPM_EC=0
+[   17s] ++ jobs -p
+[   17s] + exit 0
+[   17s] ... checking for files with abuild user/group
+[   17s] ... running 00-check-install-rpms
+[   17s] ... installing all built rpms
+[   17s] Verifying packages...
+[   17s] Preparing packages...
+[   17s] access-os-config-wm-branding-access-os-0.1.0-11.1.noarch
+[   17s] access-os-config-wm-0.1.0-11.1.noarch
+[   17s] ... running 50-check-binary-kernel-log
+[   17s] ... running 50-check-core-files
+[   17s] ... checking for core files
+[   17s] ... running 50-check-debuginfo
+[   17s] ... testing for empty debuginfo packages
+[   17s] ... running 50-check-filelist
+[   17s] ... checking filelist
+[   17s] ... running 50-check-gconf-scriptlets
+[   17s] ... testing GConf scriptlet presence
+[   17s] ... running 50-check-installtest
+[   17s] ... testing for pre/postinstall scripts that are not idempotent
+[   17s] ... running 50-check-invalid-provides
+[   17s] ... running 50-check-invalid-requires
+[   17s] ... running 50-check-kernel-build-id
+[   17s] ... running 50-check-lanana
+[   17s] ... running 50-check-libtool-deps
+[   17s] ... testing devel dependencies required by libtool .la files
+[   17s]     (can be skipped by "skip-check-libtool-deps" anywhere in spec)
+[   17s] ... running 50-check-packaged-twice
+[   17s] ... running 50-check-permissions
+[   17s] ... testing for modified permissions
+[   18s] ... running 98-revert-uname-hack
+[   18s] ... running 99-check-remove-rpms
+[   18s] ... removing all built rpms
+[   18s]     (order: reverse access-os-config-wm access-os-config-wm-branding-access-os)
+[   18s] 
+[   18s] RPMLINT report:
+[   18s] ===============
+[   19s] ============================ rpmlint session starts ============================
+[   19s] rpmlint: 2.10.0
+[   19s] configuration:
+[   19s]     /opt/testing/lib64/python3.13/rpmlint/configdefaults.toml
+[   19s]     /opt/testing/share/rpmlint/cron-whitelist.toml
+[   19s]     /opt/testing/share/rpmlint/dbus-services.toml
+[   19s]     /opt/testing/share/rpmlint/device-files-whitelist.toml
+[   19s]     /opt/testing/share/rpmlint/licenses.toml
+[   19s]     /opt/testing/share/rpmlint/opensuse.toml
+[   19s]     /opt/testing/share/rpmlint/pam-modules.toml
+[   19s]     /opt/testing/share/rpmlint/permissions-whitelist.toml
+[   19s]     /opt/testing/share/rpmlint/pie-executables.toml
+[   19s]     /opt/testing/share/rpmlint/polkit-rules-whitelist.toml
+[   19s]     /opt/testing/share/rpmlint/scoring.toml
+[   19s]     /opt/testing/share/rpmlint/security.toml
+[   19s]     /opt/testing/share/rpmlint/sudoers-whitelist.toml
+[   19s]     /opt/testing/share/rpmlint/sysctl-whitelist.toml
+[   19s]     /opt/testing/share/rpmlint/systemd-tmpfiles.toml
+[   19s]     /opt/testing/share/rpmlint/users-groups.toml
+[   19s]     /opt/testing/share/rpmlint/varlink-whitelist.toml
+[   19s]     /opt/testing/share/rpmlint/world-writable-whitelist.toml
+[   19s]     /opt/testing/share/rpmlint/zypper-plugins.toml
+[   19s] checks: 43, packages: 3
+[   19s] 
+[   19s] Check time report (>1% & >0.1s):
+[   19s]     Check                            Duration (in s)   Fraction (in %)  Checked files
+[   19s]     BashismsCheck                                0.3              45.4               
+[   19s]     ExtractRpm                                   0.2              38.2               
+[   19s]     TOTAL                                        0.6             100.0               
+[   19s] 
+[   19s]  3 packages and 0 specfiles checked; 0 errors, 0 warnings, 20 filtered, 0 badness; has taken 0.6 s 
+[   19s] 
+[   19s] ... creating baselibs
+[   19s] setting SOURCE_DATE_EPOCH_MTIME to 1798372801
+[   19s] ... running 01-delete-x86_64-subarches
+[   19s] ... comparing built packages with the former built
+[   19s] /usr/lib/build/pkg-diff.sh
+[   19s] compare /.build.oldpackages/access-os-config-wm-0.1.0-10.1.src.rpm /home/abuild/rpmbuild/SRPMS/access-os-config-wm-0.1.0-11.1.src.rpm
+[   19s] comparing the rpm tags of access-os-config-wm
+[   19s] --- old-rpm-tags
+[   19s] +++ new-rpm-tags
+[   19s] @@ -19 +19 @@
+[   19s] -Includes Fedora Releases 5/6/7 CLI, restore/migration sources, Caja defaults
+[   19s] +Includes Fedora Releases 5/6/7/8/9 CLI, restore/migration sources, Caja defaults
+[   19s] @@ -24,2 +24,3 @@
+[   19s] -namespaced service supervision. Release 8 changes are not included.
+[   19s] -obs://build.opensuse.org/home:Boo15mario home:Boo15mario:AccessOS / openSUSE_Tumbleweed obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/da4be68bf14de6b3c80f9ea61009b18d-access-os-config-wm
+[   19s] +namespaced service supervision. Release 8 daemon-first autostart and Hyprland restore, and Release 9
+[   19s] +client bindings, tree-aware CLI, migrations and seed integration are included.
+[   19s] +obs://build.opensuse.org/home:Boo15mario home:Boo15mario:AccessOS / openSUSE_Tumbleweed obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/01d7587788154f7783f3d3862fb63edd-access-os-config-wm
+[   19s] @@ -30,13 +31,7 @@
+[   19s] -1798372800 Boo15mario <Boo15mario@users.noreply.github.com> - Add parity through Fedora Release 7 only, pinned to 8bad01794a40152a317c4e3443a064106f99d24c
+[   19s] -  (83983f6 plus systemd-rpm-macros fix); deliberately exclude Release 8.
+[   19s] -- Ship Release 5 CLI/hotkey reference, restore defaults and migrations;
+[   19s] -  retain SUSE access-os-waylock naming and adapt the added restore
+[   19s] -  default to valid XKB keysyms and namespaced service supervision.
+[   19s] -- Ship Release 6 Caja MIME/GSettings defaults, compile schemas and
+[   19s] -  validate the override strictly against actual Factory schemas.
+[   19s] -- Ship Release 7 Hyprland defaults, SUSE vendor skeleton, session
+[   19s] -  launcher, missing-only seed helper and named Wayland session entry.
+[   19s] -- Preserve existing MiracleWM skeleton/runtime, branding split, greeter
+[   19s] -  account, all three prior SUSE patches and original sound bytes.
+[   19s] -- Add payload, syntax, seed, migration, session, restore and Caja checks.
+[   19s] -- Own wayland-sessions parent for the minimal SUSE install/filelist check.
+[   19s] +1798372800 Boo15mario <Boo15mario@users.noreply.github.com> - Port Fedora Releases 8 and 9, pinned to 9e868a0de5a4bc71ef073d7d7c59ffa63af57f7e.
+[   19s] +- Start waytray/wayclip daemons before their clients in both Hyprland copies.
+[   19s] +- Restore Hyprland defaults with backups and hyprctl reload guidance.
+[   19s] +- Bind real panel clients; ship pristine/modified binding migration.
+[   19s] +- Generalize hotkeys/CLI/migration runner by tree; migrate after seeding.
+[   19s] +- Preserve SUSE integration, greeter/branding and MiracleWM runtime.
+[   19s] +- Extend real build-time tests for restore, migration, tree selection and seed.
+[   19s] @@ -104 +99 @@
+[   19s] -access-os-config-release7-8bad017.tar.gz 0 (none) 100644 root root 0 4294967295 
+[   19s] +access-os-config-release9-9e868a0.tar.gz 0 (none) 100644 root root 0 4294967295 
+[   19s] @@ -106 +101 @@
+[   19s] -access-os-config-wm-release7-suse.patch 0 (none) 100644 root root 0 4294967295 
+[   19s] +access-os-config-wm-release9-suse.patch 0 (none) 100644 root root 0 4294967295 
+[   19s] @@ -112 +107,2 @@
+[   19s] -test-release7.py 0 (none) 100644 root root 0 4294967295 
+[   19s] +test-release89.py 0 (none) 100644 root root 0 4294967295 
+[   19s] +test-release9.py 0 (none) 100644 root root 0 4294967295 
+[   19s] @@ -118 +114 @@
+[   19s] -access-os-config-release7-8bad017.tar.gz 719953c436841f8cc5ccea87858a23bda72ce043fc97da84f03a54e1328dcddf 0
+[   19s] +access-os-config-release9-9e868a0.tar.gz 2dc8524bd1cbb4b8ac71d547767bfe0976ae307956a9cb9ded6bbfcef9ec8e14 0
+[   19s] @@ -120 +116 @@
+[   19s] -access-os-config-wm-release7-suse.patch 80c8cda3c0d80246e0ccb0fa22740a19a25e1b4409182ffb5245716d6cab41c8 0
+[   19s] +access-os-config-wm-release9-suse.patch 98b23101d12e04737953b01d2dbac3deaf7e0552687f1d3fe797f451ee94521f 0
+[   19s] @@ -124 +120 @@
+[   19s] -access-os-config-wm.spec 6050ba4457a8713e8bed427a0601257def3f10cf053555302c52e7b14c2d94dc 32
+[   19s] +access-os-config-wm.spec 7f21443eee5e030939f1432de6b165ba38726012fef9fac80b3f01b1c660832f 32
+[   19s] @@ -126 +122,2 @@
+[   19s] -test-release7.py 45af14e11e7bd8b798b3c7650d9d0e90a22a6180d53c5143d60ab694ad14e4ea 0
+[   19s] +test-release89.py 35e91f192ec17bd2856489fa45a9e1e300394171c61c0026862e0f022252437f 0
+[   19s] +test-release9.py 2f9f211cf098c7a53faa01fae7b8c3cf9009455f3346ce78b06b0aecdfed8bf1 0
+[   19s] comparing rpmtags
+[   19s] --- old-rpmtags
+[   19s] +++ new-rpmtags
+[   19s] @@ -10,28 +10,23 @@
+[   19s]  Nine packaged user services are started from the compositor configuration
+[   19s]  through a session-lifetime helper, with display/IPC environment import.
+[   19s]  
+[   19s] -Includes Fedora Releases 5/6/7 CLI, restore/migration sources, Caja defaults
+[   19s] +Includes Fedora Releases 5/6/7/8/9 CLI, restore/migration sources, Caja defaults
+[   19s]  and Hyprland configuration, seed helper and named Wayland session. Hyprland
+[   19s]  vendor skeleton files use /usr/etc/skel on SUSE; /etc/skel stays local.
+[   19s]  The previous MiracleWM skeleton and runtime remain unchanged. The added
+[   19s]  MiracleWM restore default keeps SUSE lock naming, valid XKB keysyms and
+[   19s] -namespaced service supervision. Release 8 changes are not included.
+[   19s] -obs://build.opensuse.org/home:Boo15mario home:Boo15mario:AccessOS / openSUSE_Tumbleweed obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/da4be68bf14de6b3c80f9ea61009b18d-access-os-config-wm
+[   19s] +namespaced service supervision. Release 8 daemon-first autostart and Hyprland restore, and Release 9
+[   19s] +client bindings, tree-aware CLI, migrations and seed integration are included.
+[   19s] +obs://build.opensuse.org/home:Boo15mario home:Boo15mario:AccessOS / openSUSE_Tumbleweed obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/01d7587788154f7783f3d3862fb63edd-access-os-config-wm
+[   19s]  MIT AND GPL-2.0-only
+[   19s]  Unspecified https://github.com/Boo15mario/access-os-config (none) (none) (none)
+[   19s]  (none) 4.20.1 (none)
+[   19s]  cpio gzip 9
+[   19s] -1798372800 Boo15mario <Boo15mario@users.noreply.github.com> - Add parity through Fedora Release 7 only, pinned to 8bad01794a40152a317c4e3443a064106f99d24c
+[   19s] -  (83983f6 plus systemd-rpm-macros fix); deliberately exclude Release 8.
+[   19s] -- Ship Release 5 CLI/hotkey reference, restore defaults and migrations;
+[   19s] -  retain SUSE access-os-waylock naming and adapt the added restore
+[   19s] -  default to valid XKB keysyms and namespaced service supervision.
+[   19s] -- Ship Release 6 Caja MIME/GSettings defaults, compile schemas and
+[   19s] -  validate the override strictly against actual Factory schemas.
+[   19s] -- Ship Release 7 Hyprland defaults, SUSE vendor skeleton, session
+[   19s] -  launcher, missing-only seed helper and named Wayland session entry.
+[   19s] -- Preserve existing MiracleWM skeleton/runtime, branding split, greeter
+[   19s] -  account, all three prior SUSE patches and original sound bytes.
+[   19s] -- Add payload, syntax, seed, migration, session, restore and Caja checks.
+[   19s] -- Own wayland-sessions parent for the minimal SUSE install/filelist check.
+[   19s] +1798372800 Boo15mario <Boo15mario@users.noreply.github.com> - Port Fedora Releases 8 and 9, pinned to 9e868a0de5a4bc71ef073d7d7c59ffa63af57f7e.
+[   19s] +- Start waytray/wayclip daemons before their clients in both Hyprland copies.
+[   19s] +- Restore Hyprland defaults with backups and hyprctl reload guidance.
+[   19s] +- Bind real panel clients; ship pristine/modified binding migration.
+[   19s] +- Generalize hotkeys/CLI/migration runner by tree; migrate after seeding.
+[   19s] +- Preserve SUSE integration, greeter/branding and MiracleWM runtime.
+[   19s] +- Extend real build-time tests for restore, migration, tree selection and seed.
+[   19s]  
+[   19s] RPM meta information is different
+[   19s] ... saving statistics
+[   19s] ... saving built packages
+[   19s] RPMS/noarch/access-os-config-wm-0.1.0-11.1.noarch.rpm
+[   19s] RPMS/noarch/access-os-config-wm-branding-access-os-0.1.0-11.1.noarch.rpm
+[   19s] SRPMS/access-os-config-wm-0.1.0-11.1.src.rpm
+[   19s] OTHER/_statistics
+[   19s] OTHER/rpmlint.log
+[   19s] 
+[   19s] h02-ch2b finished "build access-os-config-wm.spec" at Sun Dec 27 21:26:13 UTC 2026.
+[   19s] 
+[   19s] ### VM INTERACTION START ###
+[   19s] [   15.003418][    T1] sysrq: Power Off
+[   19s] ### VM INTERACTION END ###
+[   19s] build: extracting built packages...
+[   19s] RPMS/noarch/access-os-config-wm-0.1.0-11.1.noarch.rpm
+[   19s] RPMS/noarch/access-os-config-wm-branding-access-os-0.1.0-11.1.noarch.rpm
+[   19s] SRPMS/access-os-config-wm-0.1.0-11.1.src.rpm
+[   19s] OTHER/_statistics
+[   19s] OTHER/rpmlint.log

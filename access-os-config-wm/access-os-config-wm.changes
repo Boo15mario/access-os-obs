@@ -1,4 +1,15 @@
 -------------------------------------------------------------------
+Sun Dec 27 12:00:00 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
+
+- Port Fedora Releases 8 and 9, pinned to 9e868a0de5a4bc71ef073d7d7c59ffa63af57f7e.
+- Start waytray/wayclip daemons before their clients in both Hyprland copies.
+- Restore Hyprland defaults with backups and hyprctl reload guidance.
+- Bind real panel clients; ship pristine/modified binding migration.
+- Generalize hotkeys/CLI/migration runner by tree; migrate after seeding.
+- Preserve SUSE integration, greeter/branding and MiracleWM runtime.
+- Extend real build-time tests for restore, migration, tree selection and seed.
+
+-------------------------------------------------------------------
 Sun Dec 27 10:03:15 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
 
 - Add parity through Fedora Release 7 only, pinned to 8bad01794a40152a317c4e3443a064106f99d24c

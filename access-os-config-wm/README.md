@@ -1,64 +1,69 @@
-# access-os-config-wm — SUSE integration + Fedora Release 7 parity
+# access-os-config-wm — SUSE integration + Fedora Releases 8 and 9 parity
 
 OBS: `home:Boo15mario:AccessOS/access-os-config-wm`, Tumbleweed x86_64 builder,
-noarch main and `-branding-access-os` binary packages. The recipe Release field
-is 7 to describe the Fedora target; OBS independently generates RPM release
-10.1 for the verified revision 10.
+noarch main and `-branding-access-os` binary packages. Recipe Release 9 describes
+the Fedora parity target; OBS generates RPM release 11.1 for revision 11,
+source MD5 `01d7587788154f7783f3d3862fb63edd`.
 
-## Pinned inputs and SUSE differences
+## Pinned inputs and preservation
 
-* Existing Source0 is retained byte-for-byte, pinned to access-os-config
-  `0b85b0e30103d67ba32b7eb08625e5c7f11e3f12`. Its three original SUSE
-  patches and tests are unchanged: greeter account, branding split/drop-in,
-  namespaced services, valid XKB keysyms, first-login lifecycle fix.
-* Source2 is an exact `git archive --format=tar.gz --prefix=release7/`
-  of `8bad01794a40152a317c4e3443a064106f99d24c`: Fedora Release 7
-  (`83983f6`) plus the systemd-rpm-macros BuildRequires fix. Every archive
-  file was compared with that git tree (`archive-proof.json`). Release 8
-  is deliberately excluded. No moving source service is used.
-* Release 5 adds CLI, hotkey reference, restore defaults and migration
-  machinery. The additive restore default preserves the new keybinding
-  planes while applying existing SUSE executable/keysyms/session rules.
-  Existing MiracleWM skeleton/runtime are unchanged; no new migration
-  startup is injected into the previous edition. The runner is callable
-  through the CLI or added restore default.
-* Release 6 adds Caja MIME defaults and GSettings override; build checks
-  validate the override strictly against the Factory schema closure.
-* Release 7 adds the complete Hyprland defaults, seed helper, launcher,
-  named desktop entry and vendor skeleton. All these installed bytes match
-  Source2 exactly. SUSE uses `/usr/etc/skel/.config/hypr` (`USRSKEL`),
-  reserving `/etc/skel` for administrator overrides. No Fedora placement,
-  backup, ownership-conflicting greetd or enabling-symlink scriptlets are
-  copied. Systemd RPM macros and GSettings regeneration are retained.
-* `access-os lock` calls `access-os-waylock`, not Factory's unrelated
-  `waylock`. Python GTK introspection and the explicit GTK4 typelib are
-  required for the added hotkey viewer.
-* Original authorized sound recordings, license evidence and all previous
-  MiracleWM runtime content are unchanged. No music was fetched externally.
+* Source0 remains byte-identical, pinned to access-os-config
+  `0b85b0e30103d67ba32b7eb08625e5c7f11e3f12`. Its three original SUSE patches
+  and integration tests are unchanged: greeter account, branding split/drop-in,
+  namespaced services, valid XKB keysyms and first-login lifecycle fix.
+* Source2 is exact `git archive --format=tar.gz --prefix=release9/` at
+  `9e868a0de5a4bc71ef073d7d7c59ffa63af57f7e`. All 297 archive files were
+  independently byte-compared with the pinned tree. The actual R8/R9 diff and
+  Fedora Release 9 spec are recorded under `evidence-release9/`.
+* Existing MiracleWM skeleton/runtime, sound bytes and branding/greeter files
+  remain unchanged. The previously added MiracleWM restore default retains its
+  SUSE lock name, valid XKB keysyms and namespaced supervision. No startup change
+  is injected into the old MiracleWM runtime. SUSE vendor defaults remain under
+  `/usr/etc/skel`, not administrator `/etc/skel`.
+* The additive SUSE patch retains `access-os-waylock` rather than Factory's
+  unrelated `waylock`. No moving source service or Fedora placement scriptlets.
+
+## R8/R9 changes
+
+* Both Hyprland autostart copies start waytray-daemon before waytray and
+  wayclip-daemon before wayclip.
+* `access-os config restore` restores the Hyprland tree with timestamped backups;
+  help and reload guidance are updated. Exact upstream behavior prints
+  `hyprctl reload` guidance; it does not execute a reload automatically.
+* Super+Ctrl+V runs wayclip and Super+Ctrl+N runs waynotify-client.
+* Migration 2026122701 seeds missing files, replaces pristine old defaults with
+  backups, and rewrites only the two dead names in user-modified bindings.
+* Hotkeys select the session tree (including ACCESS_OS_WM override); CLI migration
+  supports explicit hyprland/miraclewm selection. Shared runner defaults to
+  MiracleWM for old callers and keeps independent state. Hyprland seed invokes
+  pending Hyprland migrations after missing-only seeding.
 
 ## Verification
 
-`SOURCE-RECORD.json` records exact OBS revision/source identity and all
-source checksums; all remote files were read back at that revision and
-compared byte-for-byte. Both archives are included here for reproducibility.
+Actual OBS `%check` passed all 23 tests: seven previous parity tests including
+strict Caja schema validation, nine added R8/R9 behavioral tests, and seven
+unchanged SUSE integration tests. Shell/Python/static checks and actual OBS
+install/remove, idempotence and filelist checks passed. Full build/rpmlint logs:
+**0 errors, 0 warnings, 20 distribution-default filtered findings across three
+RPMs**; no package lint filter. The unrelated Factory polkit-default-privs
+buildroot `%post` still reports exit 2 for a missing generated rules file.
 
-Revision 9 passed all fourteen tests but failed the minimal install/filelist
-check because `/usr/share/wayland-sessions` had no owner. Revision 10 adds
-that directory ownership and passed build, all fourteen tests (seven prior
-integration + seven release-parity tests), install/remove checks and rpmlint:
-**0 errors, 0 warnings, 16 distribution-default filtered findings** across
-three RPMs. No package rpmlint suppression is added. The unrelated Factory
-polkit-default-privs buildroot scriptlet reports exit 2; see full build log.
+`SOURCE-RECORD.json` records all eleven exact-revision source readbacks and
+checksums. `evidence-release9/` contains the exact verifier scripts, logs,
+source comparison and publication evidence for this upgrade. Historical R7
+evidence remains under `evidence/`; it is not evidence of the current version.
 
-`PUBLICATION.json` proves public repodata checksums and downloaded main AND
-branding binary checksums, version/header/DISTURL against current srcmd5,
-payload parity and dependency/scriptlet checks. It does not rely on OBS
-build success or `getbinaries`. Exact log, rpmlint and result evidence are
-under `evidence/`.
+At this checkpoint the current source is built and byte-verified, but public
+metadata still serves R7 while unrelated repository builds finish. The top-level
+PUBLICATION.json explicitly records pending status, not a publication claim.
 
-The upstream Release 7 autostart still invokes wayclip/waytray clients, and
-CLI help/Hyprland restore and idle-warning gaps remain. They are not silently
-fixed by importing Release 8. The generic session desktop includes the
-session-specific DesktopNames key; application desktop-file validation is
-not applied. No image build, real user skeleton inheritance, session login,
-AT-SPI/Orca/audio, idle/lock, or compositor runtime acceptance was attempted.
+Public verification requires both public RPMs, repomd-to-primary and
+primary-to-RPM checksums, current DISTURL, header file digests, exact prepared
+payload, every unpatched Hyprland archive byte, and comparison with old public
+RPMs. All old file modes, owners and config flags must remain unchanged; only
+ten named R8/R9 files may change and one migration file may be added.
+
+This is packaging/publication proof only. No host installation, image build,
+new-user inheritance, installed compositor/login/AT-SPI/Orca/audio/idle/lock
+acceptance was performed. Actual GUI path propagation is tested with a fixture,
+not a GTK display session.

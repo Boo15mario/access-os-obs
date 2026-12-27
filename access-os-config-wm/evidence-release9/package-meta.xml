@@ -1,0 +1,5 @@
+<package name="access-os-config-wm" project="home:Boo15mario:AccessOS">
+  <title>Access OS WM session defaults and integration</title>
+  <description>Licensed Access OS MiracleWM configuration, greetd integration, session services and original authorized sound assets.</description>
+  <person userid="Boo15mario" role="maintainer"/>
+</package>

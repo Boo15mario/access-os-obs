@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Release 5/6/7 package checks; no compositor or audio is started."""
+"""Release 5/6/7/8/9 package checks; no compositor or audio is started."""
 import ast
 import configparser
 import ctypes
@@ -12,10 +12,10 @@ import unittest
 import yaml
 
 SRC = Path(os.environ.get('ACCESS_OS_WM_SOURCE', '.')).resolve()
-REL = SRC / 'release7'
+REL = SRC / 'release9'
 ROOT = Path(os.environ.get('ACCESS_OS_BUILDROOT', str(SRC / 'buildroot')))
 
-class Release7(unittest.TestCase):
+class Release9(unittest.TestCase):
     def test_payload_parity_and_modes(self):
         pairs = [
             ('wm/usr/bin/access-os', 'usr/bin/access-os'),
@@ -46,15 +46,15 @@ class Release7(unittest.TestCase):
         ast.parse((REL/'wm/usr/libexec/access-os-hotkeys').read_text())
         cli=(REL/'wm/usr/bin/access-os').read_text()
         self.assertIn('exec access-os-waylock', cli)
-        self.assertNotIn('restore-hyprland', cli)  # Do not import Release 8.
+        self.assertNotIn('restore-hyprland', cli)
 
-    def test_session_and_release7_autostart(self):
+    def test_session_and_release9_autostart(self):
         cfg=configparser.ConfigParser()
         cfg.read(REL/'wm-hyprland/usr/share/wayland-sessions/accessos-hyprland.desktop')
         self.assertEqual(cfg['Desktop Entry']['Exec'], '/usr/bin/access-os-hyprland-session')
         text=(REL/'wm-hyprland/etc/skel/.config/hypr/accessos/autostart.lua').read_text()
-        self.assertIn('hl.exec_cmd("wayclip")', text)  # Release 7, not Release 8.
-        self.assertNotIn('hl.exec_cmd("wayclip-daemon")', text)
+        self.assertIn('hl.exec_cmd("wayclip")', text)
+        self.assertIn('hl.exec_cmd("wayclip-daemon")', text)
         for p in (REL/'wm-hyprland/etc/skel/.config/hypr').rglob('*'):
             if p.is_file():
                 self.assertEqual(p.read_bytes(), (REL/'wm-hyprland/usr/share/access-os/wm-hyprland/defaults/hypr'/p.relative_to(REL/'wm-hyprland/etc/skel/.config/hypr')).read_bytes())
@@ -63,7 +63,7 @@ class Release7(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=SRC) as tmp:
             home=Path(tmp)
             source=REL/'wm-hyprland/usr/share/access-os/wm-hyprland/defaults/hypr'
-            code=(REL/'wm-hyprland/usr/libexec/access-os-hyprland-seed').read_text().replace('SRC=/usr/share/access-os/wm-hyprland/defaults/hypr', 'SRC="'+str(source)+'"')
+            code=(REL/'wm-hyprland/usr/libexec/access-os-hyprland-seed').read_text().replace('/usr/libexec/access-os-wm-migrate hyprland', 'true hyprland').replace('SRC=/usr/share/access-os/wm-hyprland/defaults/hypr', 'SRC="'+str(source)+'"')
             env=dict(os.environ, HOME=str(home))
             subprocess.run(['sh','-c',code],env=env,check=True)
             dest=home/'.config/hypr'
