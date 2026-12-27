@@ -1,0 +1,21 @@
+From: Sarah <packaging@access-os.invalid>
+Subject: [PATCH] Do not install absent shaders from the 0.13.0 archive
+
+The release ships embedded C++ shaders, but no shaders/ directory.
+Remove the stale directory install rule; no rendering code is changed.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -386,12 +386,6 @@
+   install(PROGRAMS src/miracle-wm-unsnap DESTINATION ${CMAKE_INSTALL_BINDIR})
+ endif()
+ 
+-install(
+-    DIRECTORY shaders/
+-    DESTINATION ${CMAKE_INSTALL_DATADIR}/miracle-wm/shaders
+-    FILES_MATCHING PATTERN "*.frag"
+-)
+-
+ # ----------------------------------------
+ # Subdirectories
+ # ----------------------------------------

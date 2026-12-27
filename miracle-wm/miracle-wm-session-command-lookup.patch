@@ -1,0 +1,44 @@
+From: Sarah <packaging@access-os.invalid>
+Subject: [PATCH] Use portable command lookup in session helper
+
+Use command -v instead of hash to probe commands without modifying the
+shell command cache, and avoid checkbashisms warnings.
+
+--- a/session/usr/bin/libexec/miracle-wm-session-setup.in
++++ b/session/usr/bin/libexec/miracle-wm-session-setup.in
+@@ -132,7 +132,7 @@
+ # Succeeds if a compositor is still listening on the given IPC socket.
+ session_is_alive() {
+     [ -n "$1" ] && [ -S "$1" ] || return 1
+-    if hash miraclemsg 2>/dev/null; then
++    if command -v miraclemsg >/dev/null 2>&1; then
+         timeout 2 miraclemsg -q -s "$1" -t get_version >/dev/null 2>&1
+     fi
+ }
+@@ -208,7 +208,7 @@
+ # dbus-activated services are already using `SystemdService` directive, some
+ # still don't and thus we should set the dbus environment with a separate
+ # command.
+-if hash dbus-update-activation-environment 2>/dev/null; then
++if command -v dbus-update-activation-environment >/dev/null 2>&1; then
+     # shellcheck disable=SC2086
+     dbus-update-activation-environment --systemd ${VARIABLES:- --all}
+ fi
+@@ -236,7 +236,7 @@
+ # Optionally, wait until the compositor exits and cleanup variables and services.
+ if [ -z "$WITH_CLEANUP" ] ||
+     [ -z "$OWN_SOCKET" ] ||
+-    ! hash miraclemsg 2>/dev/null
++    ! command -v miraclemsg >/dev/null 2>&1
+ then
+     exit 0;
+ fi
+@@ -247,7 +247,7 @@
+ # process in the scope, including any `systemctl` spawned by a cleanup trap, so
+ # the cleanup would never land and the session target would stay active
+ # forever.
+-if hash systemd-run 2>/dev/null &&
++if command -v systemd-run >/dev/null 2>&1 &&
+     systemd-run --user --quiet --collect \
+         --unit="miracle-wm-session-cleanup-$$" \
+         --description="Clean up miracle-wm session on compositor exit" \

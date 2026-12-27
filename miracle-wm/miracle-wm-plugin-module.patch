@@ -1,0 +1,19 @@
+From: Sarah <packaging@access-os.invalid>
+Subject: [PATCH] Build dlopen plugin as a CMake MODULE
+
+The plugin deliberately imports host executable symbols. SUSE's shared
+library flags include --no-undefined, appropriate for shared libraries
+but not this dlopen-only module. MODULE retains the installed filename
+while selecting the distribution's module linker flags instead.
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -318,7 +318,7 @@
+ # its LLVM never enter the global scope. The module resolves host symbols against
+ # the main executable at load time (hence ENABLE_EXPORTS on miracle-wm below).
+ if (FEATURE_PLUGIN_SYSTEM)
+-  add_library(miracle-wm-plugins SHARED src/plugin_manager_impl.cpp)
++  add_library(miracle-wm-plugins MODULE src/plugin_manager_impl.cpp)
+ 
+   target_compile_definitions(miracle-wm-plugins PRIVATE
+           COMPILING_AGAINST_DEV=${COMPILING_AGAINST_DEV}

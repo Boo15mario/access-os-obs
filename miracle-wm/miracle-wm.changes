@@ -1,0 +1,34 @@
+-------------------------------------------------------------------
+Sun Dec 27 23:05:56 UTC 2026 - Boo15mario <bala.alek@gmail.com>
+
+- Update to 0.13.1, pinned to upstream tag commit
+  d9af3ef2f0697c74f5ad3a3d03947645c54ee7c2.
+- Keep fullscreen windows fullscreen after workspace switching.
+- Preserve existing dependencies, build options, patches and checks.
+
+-------------------------------------------------------------------
+Wed Dec 23 23:15:10 UTC 2026 - Sarah <packaging@access-os.invalid>
+
+- Require Python dbus_next and tenacity for the installed SNI helper,
+  and D-Bus/systemd commands used by session integration.
+- Add miracle-wm-session-command-lookup.patch to use command -v for
+  portable command probes instead of hash (rpmlint bashisms warning).
+- Enable OBS package debuginfo to split symbols and strip binaries.
+- Do not apply application desktop-file validation to the display
+  manager session entry: DesktopNames is a session-specific key.
+  Preserve upstream session metadata unchanged.
+- Add libboost_filesystem-devel for mirtest linkage; boost-devel
+  alone does not supply SUSE component library development symlinks.
+- Add pkgconfig(gl) for Mir texture.h GL/gl.h requirement.
+- Add Mesa-libGLESv3-devel for GLES3/gl32.h; use SUSE CMake build
+  directory macro and run both compositor and configuration API tests.
+- Add miracle-wm-plugin-module.patch: build the dlopen-only plugin as
+  MODULE so host imports are not rejected by shared-library policy.
+- Initial native openSUSE package of miracle-wm 0.13.0, pinned to
+  upstream tag commit e01c7c9b2e4b5d8d608663b8f3ccde647fa30872.
+- Build against Factory Mir 2.32 / MirAL 6.2, enable WasmEdge plugins
+  and upstream unit tests; require the xwayland server.
+- Split libmiracle-wm-c0 and configuration development files using
+  SUSE library naming; package systemd user targets without enabling.
+- Add miracle-wm-no-missing-shaders.patch: remove a stale install
+  rule referencing the shaders directory absent from the release.
