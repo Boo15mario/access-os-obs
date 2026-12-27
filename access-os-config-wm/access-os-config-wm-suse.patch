@@ -1,0 +1,24 @@
+--- a/wm/etc/greetd/config.toml
++++ b/wm/etc/greetd/config.toml
+@@ -17,7 +17,7 @@
+ # and plays the system boot sound -- and then execs waygreet, so the
+ # greeter itself is unchanged and never delayed by the sound.
+ command = "dbus-run-session cage -s -- /usr/libexec/access-os-greeter-session"
+-user = "greetd"
++user = "greeter"
+ 
+ # NOTE: no [initial_session] here on purpose. This packaged config is
+ # for installed systems, where an initial session would pre-empt the
+--- a/wm/etc/skel/.config/miracle-wm/config.yaml
++++ b/wm/etc/skel/.config/miracle-wm/config.yaml
+@@ -66,8 +66,8 @@
+     modifiers:
+       - primary
+     key: KEY_ENTER
+-  # Lock the session (waylock).
+-  - command: waylock
++  # Lock the session (access-os-waylock).
++  - command: access-os-waylock
+     action: down
+     modifiers:
+       - primary

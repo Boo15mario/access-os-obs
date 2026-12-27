@@ -1,0 +1,228 @@
+--- a/release7/wm/usr/bin/access-os
++++ b/release7/wm/usr/bin/access-os
+@@ -114,7 +114,7 @@
+ # ------------------------------------------------------------------
+ # lock
+ cmd_lock() {
+-    exec waylock
++    exec access-os-waylock
+ }
+ 
+ # ------------------------------------------------------------------
+--- a/release7/wm/usr/share/access-os/wm/defaults/miracle-wm/config.yaml
++++ b/release7/wm/usr/share/access-os/wm/defaults/miracle-wm/config.yaml
+@@ -77,7 +77,7 @@
+     modifiers:
+       - primary
+       - shift
+-    key: KEY_SPACE
++    key: space
+ 
+ custom_actions:
+   # --- Super plane: the system -------------------------------------
+@@ -88,19 +88,19 @@
+     action: down
+     modifiers:
+       - primary
+-    key: KEY_A
++    key: a
+   # Terminal.
+   - command: miracle-wm-sensible-terminal
+     action: down
+     modifiers:
+       - primary
+-    key: KEY_ENTER
++    key: Return
+   # Hotkey reference (access-os CLI -> GTK list Orca can read).
+   - command: access-os hotkeys
+     action: down
+     modifiers:
+       - primary
+-    key: KEY_K
++    key: k
+ 
+   # --- Super+Shift plane: applications ------------------------------
+   # Volume mixer window (wayvol).
+@@ -109,14 +109,14 @@
+     modifiers:
+       - primary
+       - shift
+-    key: KEY_V
++    key: v
+   # Tray / status window (waytray client; the daemon autostarts).
+   - command: waytray
+     action: down
+     modifiers:
+       - primary
+       - shift
+-    key: KEY_T
++    key: t
+   # Process viewer (procwatch). Super+Shift+M (monitor):
+   # Super+Shift+P is MiracleWM's built-in pin-to-workspace toggle
+   # and existing keys are never moved or shadowed.
+@@ -125,15 +125,15 @@
+     modifiers:
+       - primary
+       - shift
+-    key: KEY_M
++    key: m
+   # Lock the session (waylock). Grandfathered bind from before the
+   # planes; the canonical lock bind is Super+Ctrl+L below. Both work.
+-  - command: waylock
+-    action: down
+-    modifiers:
+-      - primary
+-      - shift
+-    key: KEY_L
++  - command: access-os-waylock
++    action: down
++    modifiers:
++      - primary
++      - shift
++    key: l
+   # Log off (access-os-logoff). Super+Shift+E was the stock DMS
+   # powermenu bind, freed when DMS went away. The action plays the
+   # shutdown sound (the same sound as system shutdown), then ends
+@@ -143,7 +143,7 @@
+     modifiers:
+       - primary
+       - shift
+-    key: KEY_E
++    key: e
+ 
+   # --- Super+Ctrl plane: panels and session actions -----------------
+   # Lock the session, via the access-os CLI (the same path the menu
+@@ -153,21 +153,21 @@
+     modifiers:
+       - primary
+       - ctrl
+-    key: KEY_L
++    key: l
+   # Clipboard history panel (wayclip client).
+   - command: wayclip
+     action: down
+     modifiers:
+       - primary
+       - ctrl
+-    key: KEY_V
++    key: v
+   # Notification panel / history (waynotify client).
+   - command: waynotify-client
+     action: down
+     modifiers:
+       - primary
+       - ctrl
+-    key: KEY_N
++    key: n
+ 
+   # --- Super+Ctrl+Alt plane: notices and toggles --------------------
+   # Spoken notices (access-os CLI; printed and spoken).
+@@ -177,14 +177,14 @@
+       - primary
+       - ctrl
+       - alt
+-    key: KEY_T
++    key: t
+   - command: access-os notice battery
+     action: down
+     modifiers:
+       - primary
+       - ctrl
+       - alt
+-    key: KEY_B
++    key: b
+   # Mode toggles (access-os CLI; flag-file state, spoken result).
+   - command: access-os toggle do-not-disturb
+     action: down
+@@ -192,45 +192,45 @@
+       - primary
+       - ctrl
+       - alt
+-    key: KEY_D
++    key: d
+   - command: access-os toggle stay-awake
+     action: down
+     modifiers:
+       - primary
+       - ctrl
+       - alt
+-    key: KEY_A
++    key: a
+   - command: access-os toggle night-light
+     action: down
+     modifiers:
+       - primary
+       - ctrl
+       - alt
+-    key: KEY_N
++    key: n
+ 
+   # --- No-modifier device keys --------------------------------------
+   # Volume up / down / mute, announced by wayosd.
+   - command: sh -c 'wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+; wayosd volume $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk "{printf \"%d\", \$2*100}")'
+     action: down
+     modifiers: []
+-    key: KEY_VOLUMEUP
++    key: XF86AudioRaiseVolume
+   - command: sh -c 'wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; wayosd volume $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk "{printf \"%d\", \$2*100}")'
+     action: down
+     modifiers: []
+-    key: KEY_VOLUMEDOWN
++    key: XF86AudioLowerVolume
+   - command: sh -c 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; wayosd volume $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk "{printf \"%d\", \$2*100}")'
+     action: down
+     modifiers: []
+-    key: KEY_MUTE
++    key: XF86AudioMute
+   # Brightness up / down, announced by wayosd.
+   - command: sh -c 'brightnessctl set 5%+ >/dev/null; wayosd brightness $(brightnessctl -m | awk -F, "{gsub(/%/,\"\",\$4); print \$4}")'
+     action: down
+     modifiers: []
+-    key: KEY_BRIGHTNESSUP
++    key: XF86MonBrightnessUp
+   - command: sh -c 'brightnessctl set 5%- >/dev/null; wayosd brightness $(brightnessctl -m | awk -F, "{gsub(/%/,\"\",\$4); print \$4}")'
+     action: down
+     modifiers: []
+-    key: KEY_BRIGHTNESSDOWN
++    key: XF86MonBrightnessDown
+ 
+ startup_apps:
+   # Config migrations (access-os-wm-migrate): applies any pending
+@@ -239,35 +239,9 @@
+   # it must not restart.
+   - command: /usr/libexec/access-os-wm-migrate
+     restart_on_death: false
+-  # Access OS panel (wayshell). The LD_PRELOAD form is required for
+-  # gtk4-layer-shell to initialise from Python; without it the panel
+-  # silently degrades to a plain tiled window (prototype finding).
+-  - command: env LD_PRELOAD=/usr/lib64/libgtk4-layer-shell.so.0 wayshell-panel
+-    restart_on_death: true
+-  # System tray and status modules (waytray daemon; the client window
+-  # is opened on demand and is fully Orca-readable).
+-  - command: waytray-daemon
+-    restart_on_death: true
+-  # Notification daemon (freedesktop Notifications spec, AT-SPI
+-  # integrated popups and history).
+-  - command: waynotify
+-    restart_on_death: true
+-  # Sound events for window/workspace changes (MiracleWM IPC).
+-  - command: waysounds
+-    restart_on_death: true
+-  # Login sound, played once when the session starts: Alek's
+-  # login.wav from access-os-config, installed as
+-  # /usr/share/sounds/access-os/login.wav by access-os-config-wm.
+-  # The helper waits briefly for the session's PipeWire socket.
+-  # restart_on_death stays false -- it is a one-shot sound, not a
+-  # daemon, and must not replay.
+-  - command: /usr/libexec/access-os-sound-play --wait-for-audio 15 login
++  # Preserve SUSE namespaced service supervision and environment lifetime.
++  - command: /usr/libexec/access-os-wm-session
+     restart_on_death: false
+-  # Screen reader. Orca also has its own xdg autostart entry gated on
+-  # the GNOME screen-reader setting; listing it here makes the WM
+-  # session start it unconditionally.
+-  - command: orca
+-    restart_on_death: true
+ 
+ border:
+   size: 2

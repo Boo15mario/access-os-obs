@@ -1,0 +1,81 @@
+{
+  "obs_project": "home:Boo15mario:AccessOS",
+  "obs_package": "access-os-config-wm",
+  "obs_revision": "10",
+  "obs_srcmd5": "da4be68bf14de6b3c80f9ea61009b18d",
+  "fedora_commit": "8bad01794a40152a317c4e3443a064106f99d24c",
+  "fedora_release": "7 (83983f6 plus systemd-rpm-macros fix)",
+  "excluded": "Release 8",
+  "source_files": [
+    {
+      "name": "access-os-config-release7-8bad017.tar.gz",
+      "size": 2891095,
+      "md5": "46bebf28a3ba1dc48b607072d9b89144",
+      "sha256": "719953c436841f8cc5ccea87858a23bda72ce043fc97da84f03a54e1328dcddf",
+      "remote_bytes_equal": true
+    },
+    {
+      "name": "access-os-config-wm-0.1.0.tar.gz",
+      "size": 1052288,
+      "md5": "ac2f8488d9569db11bff282af4343cba",
+      "sha256": "7af9cdee2f42c98d8a90cdc2b96167203610c52c9bc2c72958385091136b4fe2",
+      "remote_bytes_equal": true
+    },
+    {
+      "name": "access-os-config-wm-release7-suse.patch",
+      "size": 7009,
+      "md5": "38722a6b1356db821d14e5a982d51166",
+      "sha256": "80c8cda3c0d80246e0ccb0fa22740a19a25e1b4409182ffb5245716d6cab41c8",
+      "remote_bytes_equal": true
+    },
+    {
+      "name": "access-os-config-wm-runtime.patch",
+      "size": 4318,
+      "md5": "3e925e1ae283a7e13699ce13d959a9c7",
+      "sha256": "b2c410c75b20ed30d13e101392145bb45841e312e07f05b5e5e3158bae4a452f",
+      "remote_bytes_equal": true
+    },
+    {
+      "name": "access-os-config-wm-session.patch",
+      "size": 11889,
+      "md5": "bafa5e350578dbf73d9a117a7f2bb4e5",
+      "sha256": "fd8d5dfb6eb64899a96e5ac24d833e158ec1d7dc633dca7cf01915645ee02e35",
+      "remote_bytes_equal": true
+    },
+    {
+      "name": "access-os-config-wm-suse.patch",
+      "size": 823,
+      "md5": "5b21390d86088dd3a18958303a8b9a40",
+      "sha256": "fa97439038374411ed61c15d7687b4b4363c59cc448a61144b987fb4ff243837",
+      "remote_bytes_equal": true
+    },
+    {
+      "name": "access-os-config-wm.changes",
+      "size": 2764,
+      "md5": "a925bac18999a4661202270152f3c0b6",
+      "sha256": "103354a7e2964098ab4831e743afc93eff07484e8ca3a03a3cb5fce999ac472d",
+      "remote_bytes_equal": true
+    },
+    {
+      "name": "access-os-config-wm.spec",
+      "size": 12320,
+      "md5": "d1e85231be2d3ab48ae879ec4ff1ec1c",
+      "sha256": "8eac48ec318784be5697ab491872b0478e4a4f0b902aeb5e6e1ad163e1deb8a4",
+      "remote_bytes_equal": true
+    },
+    {
+      "name": "test-integration.py",
+      "size": 5108,
+      "md5": "2aa4480efbb0e45304554388fdc2cbf8",
+      "sha256": "f92f9f78efe8cf9c0068bfcf664b6a09ba5f8833b69fbb04fcc39a5025b0f21b",
+      "remote_bytes_equal": true
+    },
+    {
+      "name": "test-release7.py",
+      "size": 7469,
+      "md5": "5da5a438082937a7234005367d7a100f",
+      "sha256": "45af14e11e7bd8b798b3c7650d9d0e90a22a6180d53c5143d60ab694ad14e4ea",
+      "remote_bytes_equal": true
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+-------------------------------------------------------------------
+Sun Dec 27 10:03:15 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
+
+- Add parity through Fedora Release 7 only, pinned to 8bad01794a40152a317c4e3443a064106f99d24c
+  (83983f6 plus systemd-rpm-macros fix); deliberately exclude Release 8.
+- Ship Release 5 CLI/hotkey reference, restore defaults and migrations;
+  retain SUSE access-os-waylock naming and adapt the added restore
+  default to valid XKB keysyms and namespaced service supervision.
+- Ship Release 6 Caja MIME/GSettings defaults, compile schemas and
+  validate the override strictly against actual Factory schemas.
+- Ship Release 7 Hyprland defaults, SUSE vendor skeleton, session
+  launcher, missing-only seed helper and named Wayland session entry.
+- Preserve existing MiracleWM skeleton/runtime, branding split, greeter
+  account, all three prior SUSE patches and original sound bytes.
+- Add payload, syntax, seed, migration, session, restore and Caja checks.
+- Own wayland-sessions parent for the minimal SUSE install/filelist check.
+
+-------------------------------------------------------------------
+Thu Dec 24 07:06:11 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
+
+- Fix first-login autostart failure: reset only loaded failed WM units,
+  not nine unloaded names; add first-login and failed-unit regressions.
+- Migrate obsolete KEY_* binding names to valid XKB keysyms for 0.13,
+  checked against libxkbcommon; preserve commands and all sound bytes.
+
+-------------------------------------------------------------------
+Thu Dec 24 06:05:45 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
+
+- Publish licensed WM defaults after both acceptance gates passed.
+- Co-install greetd-branding-access-os; select access-os-wm.toml via
+  a greetd daemon drop-in rather than owning branding's config.toml.
+- Namespace the nine user services to avoid Factory Orca unit ownership
+  collision; prevent simultaneous stock/WM Orca readers.
+- Package nine user services and access-os-wm-session.target, launched
+  by the seeded compositor configuration through a lifetime helper.
+- Import display/IPC variables to systemd and D-Bus, stop stale units,
+  supervise compositor identity, and preload panel layer-shell.
+- Preserve original sound bytes, MIT/GPL license files and CREDITS.
+- Use the preloaded library SONAME requirement, remove unused external
+  sound-theme dependency, and use SUSE vendor skeleton /usr/etc/skel
+  (useradd USRSKEL); keep /etc/skel for administrator overrides.
+- Separate genuine greetd branding integration into branding-access-os
+  subpackage with SUSE's generic branding interface and flavor supplement;
+  that flavor requires greetd-branding-access-os without replacing files.

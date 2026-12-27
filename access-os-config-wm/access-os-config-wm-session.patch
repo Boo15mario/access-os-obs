@@ -1,0 +1,318 @@
+--- /dev/null
++++ b/wm/usr/libexec/access-os-wm-session
+@@ -0,0 +1,89 @@
++#!/usr/bin/python3
++"""Own the single Access OS WM user target for this compositor lifetime.
++
++One graphical Access OS session per UID is supported. Never attach a new
++compositor to stale services or retain old display/IPC values.
++"""
++import fcntl
++import os
++from pathlib import Path
++import signal
++import subprocess
++import sys
++import time
++
++TARGET = 'access-os-wm-session.target'
++VARIABLES = ('DISPLAY', 'WAYLAND_DISPLAY', 'MIRACLESOCK', 'SWAYSOCK',
++             'I3SOCK', 'XDG_CURRENT_DESKTOP', 'XDG_SESSION_TYPE')
++
++
++def run(*args):
++    subprocess.run(args, check=True)
++
++
++def compositor_identity():
++    pid = os.getppid()
++    while pid > 1:
++        text = Path(f'/proc/{pid}/stat').read_text()
++        tail = text[text.rfind(')') + 2:].split()
++        if Path(f'/proc/{pid}/comm').read_text().strip() == 'miracle-wm':
++            return pid, tail[19]
++        pid = int(tail[1])
++    raise RuntimeError('session helper must be launched by miracle-wm startup_apps')
++
++
++def alive(identity):
++    pid, started = identity
++    try:
++        text = Path(f'/proc/{pid}/stat').read_text()
++        tail = text[text.rfind(')') + 2:].split()
++        return tail[19] == started and tail[0] not in ('Z', 'X')
++    except (FileNotFoundError, ProcessLookupError):
++        return False
++
++
++def main():
++    identity = compositor_identity()
++    runtime = Path(os.environ['XDG_RUNTIME_DIR'])
++    with (runtime / 'access-os-wm-session.lock').open('w') as lock:
++        try:
++            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
++        except BlockingIOError:
++            raise RuntimeError('an Access OS WM session is already running for this UID')
++        # Synchronous stop prevents reuse of old IPC connections or environment.
++        run('systemctl', '--user', 'stop', TARGET)
++        run('systemctl', '--user', 'reset-failed',
++            'access-os-wm-wayshell-panel.service', 'access-os-wm-waytray-daemon.service', 'access-os-wm-waynotify.service', 'access-os-wm-waysounds.service', 'access-os-wm-orca.service', 'access-os-wm-wayclip-daemon.service', 'access-os-wm-wayvol.service', 'access-os-wm-procwatch.service', 'access-os-wm-xdg-chooser.service')
++        os.environ.setdefault('XDG_CURRENT_DESKTOP', 'mir:miracle-wm')
++        os.environ.setdefault('XDG_SESSION_TYPE', 'wayland')
++        for name in VARIABLES:
++            os.environ.setdefault(name, '')
++        run('systemctl', '--user', 'import-environment', *VARIABLES)
++        run('dbus-update-activation-environment', '--systemd', *VARIABLES)
++        def end_session(_signum, _frame):
++            raise SystemExit(0)
++        signal.signal(signal.SIGTERM, end_session)
++        signal.signal(signal.SIGINT, end_session)
++        signal.signal(signal.SIGHUP, end_session)
++        try:
++            run('systemctl', '--user', 'start', TARGET)
++            # Existing authorized recording only; do not delay target activation.
++            sound = subprocess.Popen(['/usr/libexec/access-os-sound-play',
++                                      '--wait-for-audio', '15', 'login'])
++            while alive(identity):
++                time.sleep(1)
++        finally:
++            run('systemctl', '--user', 'stop', TARGET)
++            # D-Bus activation environment cannot unset; empty values invalidate
++            # old display/socket names without polluting another live session.
++            for name in VARIABLES:
++                os.environ[name] = ''
++            run('dbus-update-activation-environment', '--systemd', *VARIABLES)
++            run('systemctl', '--user', 'unset-environment', *VARIABLES)
++
++
++if __name__ == '__main__':
++    try:
++        main()
++    except (OSError, RuntimeError, subprocess.CalledProcessError) as error:
++        sys.exit(f'access-os-wm-session: {error}')
+--- /dev/null
++++ b/wm/usr/lib/systemd/system/greetd.service.d/50-access-os-wm.conf
+@@ -0,0 +1,3 @@
++[Service]
++ExecStart=
++ExecStart=/usr/bin/greetd --config /etc/greetd/access-os-wm.toml
+--- /dev/null
++++ b/wm/usr/lib/systemd/user/access-os-wm-session.target
+@@ -0,0 +1,4 @@
++[Unit]
++Description=Access OS MiracleWM session components
++PartOf=miracle-wm-session.target
++Wants=access-os-wm-wayshell-panel.service access-os-wm-waytray-daemon.service access-os-wm-waynotify.service access-os-wm-waysounds.service access-os-wm-orca.service access-os-wm-wayclip-daemon.service access-os-wm-wayvol.service access-os-wm-procwatch.service access-os-wm-xdg-chooser.service
+--- a/wm/etc/skel/.config/miracle-wm/config.yaml
++++ b/wm/etc/skel/.config/miracle-wm/config.yaml
+@@ -107,35 +107,10 @@
+     key: KEY_BRIGHTNESSDOWN
+ 
+ startup_apps:
+-  # Access OS panel (wayshell). The LD_PRELOAD form is required for
+-  # gtk4-layer-shell to initialise from Python; without it the panel
+-  # silently degrades to a plain tiled window (prototype finding).
+-  - command: env LD_PRELOAD=/usr/lib64/libgtk4-layer-shell.so.0 wayshell-panel
+-    restart_on_death: true
+-  # System tray and status modules (waytray daemon; the client window
+-  # is opened on demand and is fully Orca-readable).
+-  - command: waytray-daemon
+-    restart_on_death: true
+-  # Notification daemon (freedesktop Notifications spec, AT-SPI
+-  # integrated popups and history).
+-  - command: waynotify
+-    restart_on_death: true
+-  # Sound events for window/workspace changes (MiracleWM IPC).
+-  - command: waysounds
+-    restart_on_death: true
+-  # Login sound, played once when the session starts: Alek's
+-  # login.wav from access-os-config, installed as
+-  # /usr/share/sounds/access-os/login.wav by access-os-config-wm.
+-  # The helper waits briefly for the session's PipeWire socket.
+-  # restart_on_death stays false -- it is a one-shot sound, not a
+-  # daemon, and must not replay.
+-  - command: /usr/libexec/access-os-sound-play --wait-for-audio 15 login
++  # The packaged supervisor imports this compositor's display and IPC values,
++  # starts all nine user units and stops them when this compositor exits.
++  - command: /usr/libexec/access-os-wm-session
+     restart_on_death: false
+-  # Screen reader. Orca also has its own xdg autostart entry gated on
+-  # the GNOME screen-reader setting; listing it here makes the WM
+-  # session start it unconditionally.
+-  - command: orca
+-    restart_on_death: true
+ 
+ border:
+   size: 2
+--- /dev/null
++++ b/WM-INTEGRATION.md
+@@ -0,0 +1,40 @@
++# Access OS WM packaged session integration
++
++The greetd branding package retains /etc/greetd/config.toml. Our daemon
++50-access-os-wm.conf drop-in selects /etc/greetd/access-os-wm.toml instead.
++The administrator must enable greetd for the image; this package creates
++no enabling symlinks and performs no automatic login.
++
++New users inherit the MiracleWM vendor skeleton configuration from
++/usr/etc/skel/.config/miracle-wm/config.yaml (SUSE useradd USRSKEL).
++Local /etc/skel overrides remain administrator-controlled. Existing users
++must merge the new startup_apps manually; existing homes are untouched.
++The sole startup command is /usr/libexec/access-os-wm-session. It imports
++DISPLAY, WAYLAND_DISPLAY, MIRACLESOCK, SWAYSOCK, I3SOCK,
++XDG_CURRENT_DESKTOP and XDG_SESSION_TYPE into systemd and D-Bus,
++including empty values for absent variables to invalidate stale values.
++It first stops the old target, then starts access-os-wm-session.target.
++All nine services are ordinary files with PartOf= target; no raw enabling
++symlinks or transient units are used. The panel preloads gtk4-layer-shell.
++
++The supervisor follows the miracle-wm ancestor PID plus its /proc start
++identity, avoiding PID reuse, and stops the target on compositor exit or
++TERM/HUP/INT. A per-UID runtime lock rejects simultaneous Access OS WM
++sessions: one graphical Access OS WM session per UID is supported.
++Services use Restart=on-failure, not compositor-driven relaunches.
++SIGKILL of the supervisor itself cannot trigger cleanup; the next session
++stops stale services before importing its environment. A hard compositor
++crash is detected by polling within approximately one second.
++
++The target deliberately does not enable itself under default.target: it
++requires the live compositor's environment, not an early user manager.
++Orca/speech verification remains process/AT-SPI-level, not ear-verifiable.
++
++The target is PartOf=miracle-wm-session.target so the compositor package's
++existing out-of-scope cleanup also stops it during logind session teardown.
++
++All nine component units are named access-os-wm-<executable>.service to
++avoid owning files already shipped by component packages. Factory Orca
++already owns orca.service; access-os-wm-orca.service conflicts with that
++unit while active and uses orca --replace, preventing duplicate readers.
++This does not modify the component-owned unit or its persistent enablement.
+--- /dev/null
++++ b/wm/usr/lib/systemd/user/access-os-wm-wayshell-panel.service
+@@ -0,0 +1,12 @@
++[Unit]
++Description=Access OS WM wayshell-panel
++PartOf=access-os-wm-session.target
++After=graphical-session-pre.target
++
++[Service]
++Type=simple
++ExecStart=/usr/bin/wayshell-panel
++Restart=on-failure
++RestartSec=2
++TimeoutStopSec=5
++Environment=LD_PRELOAD=/usr/lib64/libgtk4-layer-shell.so.0
+--- /dev/null
++++ b/wm/usr/lib/systemd/user/access-os-wm-waytray-daemon.service
+@@ -0,0 +1,11 @@
++[Unit]
++Description=Access OS WM waytray-daemon
++PartOf=access-os-wm-session.target
++After=graphical-session-pre.target
++
++[Service]
++Type=simple
++ExecStart=/usr/bin/waytray-daemon
++Restart=on-failure
++RestartSec=2
++TimeoutStopSec=5
+--- /dev/null
++++ b/wm/usr/lib/systemd/user/access-os-wm-waynotify.service
+@@ -0,0 +1,11 @@
++[Unit]
++Description=Access OS WM waynotify
++PartOf=access-os-wm-session.target
++After=graphical-session-pre.target
++
++[Service]
++Type=simple
++ExecStart=/usr/bin/waynotify
++Restart=on-failure
++RestartSec=2
++TimeoutStopSec=5
+--- /dev/null
++++ b/wm/usr/lib/systemd/user/access-os-wm-waysounds.service
+@@ -0,0 +1,11 @@
++[Unit]
++Description=Access OS WM waysounds
++PartOf=access-os-wm-session.target
++After=graphical-session-pre.target
++
++[Service]
++Type=simple
++ExecStart=/usr/bin/waysounds
++Restart=on-failure
++RestartSec=2
++TimeoutStopSec=5
+--- /dev/null
++++ b/wm/usr/lib/systemd/user/access-os-wm-orca.service
+@@ -0,0 +1,13 @@
++[Unit]
++Description=Access OS WM orca
++PartOf=access-os-wm-session.target
++After=graphical-session-pre.target orca.service
++Conflicts=orca.service
++Wants=at-spi-dbus-bus.service speech-dispatcher.socket
++
++[Service]
++Type=simple
++ExecStart=/usr/bin/orca --replace
++Restart=on-failure
++RestartSec=2
++TimeoutStopSec=5
+--- /dev/null
++++ b/wm/usr/lib/systemd/user/access-os-wm-wayclip-daemon.service
+@@ -0,0 +1,11 @@
++[Unit]
++Description=Access OS WM wayclip-daemon
++PartOf=access-os-wm-session.target
++After=graphical-session-pre.target
++
++[Service]
++Type=simple
++ExecStart=/usr/bin/wayclip-daemon
++Restart=on-failure
++RestartSec=2
++TimeoutStopSec=5
+--- /dev/null
++++ b/wm/usr/lib/systemd/user/access-os-wm-wayvol.service
+@@ -0,0 +1,11 @@
++[Unit]
++Description=Access OS WM wayvol
++PartOf=access-os-wm-session.target
++After=graphical-session-pre.target
++
++[Service]
++Type=simple
++ExecStart=/usr/bin/wayvol
++Restart=on-failure
++RestartSec=2
++TimeoutStopSec=5
+--- /dev/null
++++ b/wm/usr/lib/systemd/user/access-os-wm-procwatch.service
+@@ -0,0 +1,11 @@
++[Unit]
++Description=Access OS WM procwatch
++PartOf=access-os-wm-session.target
++After=graphical-session-pre.target
++
++[Service]
++Type=simple
++ExecStart=/usr/bin/procwatch
++Restart=on-failure
++RestartSec=2
++TimeoutStopSec=5
+--- /dev/null
++++ b/wm/usr/lib/systemd/user/access-os-wm-xdg-chooser.service
+@@ -0,0 +1,11 @@
++[Unit]
++Description=Access OS WM xdg-chooser
++PartOf=access-os-wm-session.target
++After=graphical-session-pre.target
++
++[Service]
++Type=simple
++ExecStart=/usr/bin/xdg-chooser
++Restart=on-failure
++RestartSec=2
++TimeoutStopSec=5

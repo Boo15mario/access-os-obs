@@ -1,0 +1,110 @@
+--- a/wm/usr/libexec/access-os-wm-session
++++ b/wm/usr/libexec/access-os-wm-session
+@@ -42,6 +42,17 @@
+         return False
+ 
+ 
++def reset_failed_components():
++    # First login has installed unit files but no loaded component units.
++    # reset-failed on those names fails; query only currently failed WM units.
++    failed = subprocess.check_output([
++        'systemctl', '--user', 'list-units', '--failed', '--plain',
++        '--no-legend', 'access-os-wm-*.service'], text=True)
++    names = [line.split()[0] for line in failed.splitlines() if line.strip()]
++    if names:
++        run('systemctl', '--user', 'reset-failed', *names)
++
++
+ def main():
+     identity = compositor_identity()
+     runtime = Path(os.environ['XDG_RUNTIME_DIR'])
+@@ -52,8 +63,7 @@
+             raise RuntimeError('an Access OS WM session is already running for this UID')
+         # Synchronous stop prevents reuse of old IPC connections or environment.
+         run('systemctl', '--user', 'stop', TARGET)
+-        run('systemctl', '--user', 'reset-failed',
+-            'access-os-wm-wayshell-panel.service', 'access-os-wm-waytray-daemon.service', 'access-os-wm-waynotify.service', 'access-os-wm-waysounds.service', 'access-os-wm-orca.service', 'access-os-wm-wayclip-daemon.service', 'access-os-wm-wayvol.service', 'access-os-wm-procwatch.service', 'access-os-wm-xdg-chooser.service')
++        reset_failed_components()
+         os.environ.setdefault('XDG_CURRENT_DESKTOP', 'mir:miracle-wm')
+         os.environ.setdefault('XDG_SESSION_TYPE', 'wayland')
+         for name in VARIABLES:
+--- a/wm/etc/skel/.config/miracle-wm/config.yaml
++++ b/wm/etc/skel/.config/miracle-wm/config.yaml
+@@ -32,7 +32,7 @@
+ #     forms are the ones documented in wayosd's README.
+ #
+ # custom_actions entries: {command, action: down, modifiers:
+-# [primary|shift|alt|ctrl...], key: KEY_<evdev name>} -- "primary"
++# [primary|shift|alt|ctrl...], key: <XKB keysym name>} -- "primary"
+ # is Super/Logo. startup_apps entries: {command, restart_on_death}.
+ 
+ inner_gaps:
+@@ -49,7 +49,7 @@
+     modifiers:
+       - primary
+       - shift
+-    key: KEY_SPACE
++    key: space
+ 
+ custom_actions:
+   # Access OS launcher (wayshell). Super+A -- Super+D was the silent
+@@ -59,20 +59,20 @@
+     action: down
+     modifiers:
+       - primary
+-    key: KEY_A
++    key: a
+   # Terminal.
+   - command: miracle-wm-sensible-terminal
+     action: down
+     modifiers:
+       - primary
+-    key: KEY_ENTER
++    key: Return
+   # Lock the session (access-os-waylock).
+   - command: access-os-waylock
+     action: down
+     modifiers:
+       - primary
+       - shift
+-    key: KEY_L
++    key: l
+   # Log off (access-os-logoff). Super+Shift+E was the stock DMS
+   # powermenu bind, freed when DMS went away. The action plays the
+   # shutdown sound (the same sound as system shutdown), then ends
+@@ -82,29 +82,29 @@
+     modifiers:
+       - primary
+       - shift
+-    key: KEY_E
++    key: e
+   # Volume up / down / mute, announced by wayosd.
+   - command: sh -c 'wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+; wayosd volume $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk "{printf \"%d\", \$2*100}")'
+     action: down
+     modifiers: []
+-    key: KEY_VOLUMEUP
++    key: XF86AudioRaiseVolume
+   - command: sh -c 'wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-; wayosd volume $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk "{printf \"%d\", \$2*100}")'
+     action: down
+     modifiers: []
+-    key: KEY_VOLUMEDOWN
++    key: XF86AudioLowerVolume
+   - command: sh -c 'wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle; wayosd volume $(wpctl get-volume @DEFAULT_AUDIO_SINK@ | awk "{printf \"%d\", \$2*100}")'
+     action: down
+     modifiers: []
+-    key: KEY_MUTE
++    key: XF86AudioMute
+   # Brightness up / down, announced by wayosd.
+   - command: sh -c 'brightnessctl set 5%+ >/dev/null; wayosd brightness $(brightnessctl -m | awk -F, "{gsub(/%/,\"\",\$4); print \$4}")'
+     action: down
+     modifiers: []
+-    key: KEY_BRIGHTNESSUP
++    key: XF86MonBrightnessUp
+   - command: sh -c 'brightnessctl set 5%- >/dev/null; wayosd brightness $(brightnessctl -m | awk -F, "{gsub(/%/,\"\",\$4); print \$4}")'
+     action: down
+     modifiers: []
+-    key: KEY_BRIGHTNESSDOWN
++    key: XF86MonBrightnessDown
+ 
+ startup_apps:
+   # The packaged supervisor imports this compositor's display and IPC values,
