@@ -28,3 +28,10 @@ idle-inhibit, lock/unlock and accessibility acceptance testing.
 
 PUBLICATION.json records the downloaded public binary, checksum, RPM header
 version/DISTURL, and build/lint results after publication verification.
+
+Final rpmlint: 0 errors, 1 warning (`no-%check-section`); no added filters.
+Buildroot setup has a nonfatal Factory polkit-default-privs %post diagnostic:
+missing `/etc/polkit-1/rules.d/90-default-privs.rules.new` (exit 2).
+Package compilation and OBS install/remove checks passed. Upstream CMake
+also reports deprecated make_directory and unused generic macro variables.
+These are reported, not hidden or patched outside hypridle's scope.

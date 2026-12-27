@@ -1,0 +1,40 @@
+{
+  "verified_at": "2026-12-27T09:57:50.523931+00:00",
+  "obs_rev": "3",
+  "obs_srcmd5": "6a0c06707c29e48538e7144c926e5bb0",
+  "public_repo": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/",
+  "repomd_revision": "1798365356",
+  "primary_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/repodata/1849e438a03be7c6c5abc8734e8ce3a66267afe4fc1f26e51d76d46746873d5162df7ca60a873c333eb18153a3d12f7b3e217235b537d1f60a537fa8fef4de2d-primary.xml.gz",
+  "primary_checksum_verified": true,
+  "public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/x86_64/hypridle-0.1.8-3.1.x86_64.rpm",
+  "final_download_url": "https://downloadcontentcdn.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/x86_64/hypridle-0.1.8-3.1.x86_64.rpm",
+  "rpm_size": 135447,
+  "rpm_sha256": "41ed69b8d00b9663b74caa9a4dcb475c57d271de38869e81f31b2042a96f1cf1",
+  "repo_rpm_checksum_type": "sha512",
+  "repo_rpm_checksum": "f2c07b8e85fd60d9fd84069f586581d0f180d52063a1a3c10cfbf898f7273a76316f310958ff4130453e88ab685684d57cf9c3323f1a3ea291de56e6aa227c7d",
+  "repo_rpm_checksum_verified": true,
+  "rpm_headers": {
+    "name": "hypridle",
+    "version": "0.1.8",
+    "release": "3.1",
+    "arch": "x86_64",
+    "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/6a0c06707c29e48538e7144c926e5bb0-hypridle"
+  },
+  "payload": [
+    "./usr/bin/hypridle",
+    "./usr/lib/systemd/user/hypridle.service",
+    "./usr/share/doc/packages/hypridle/README.md",
+    "./usr/share/doc/packages/hypridle/hypridle.conf.example",
+    "./usr/share/hypr/hypridle.conf",
+    "./usr/share/licenses/hypridle/LICENSE"
+  ],
+  "executable_is_elf": true,
+  "example_matches_source": true,
+  "systemd_user_unit": "[Unit]\nDescription=Hyprland's idle daemon\nDocumentation=https://wiki.hyprland.org/Hypr-Ecosystem/hypridle\nPartOf=graphical-session.target\nAfter=graphical-session.target\nConditionEnvironment=WAYLAND_DISPLAY\n\n[Service]\nType=simple\nExecStart=/usr/bin/hypridle\nRestart=on-failure\n\n[Install]\nWantedBy=graphical-session.target\n",
+  "build_status": "succeeded",
+  "rpmlint_errors": 0,
+  "rpmlint_warnings": 1,
+  "rpmlint_warning": "no-%check-section",
+  "notes": "No added rpmlint filters. No installed-session/idle/lock/accessibility acceptance test.",
+  "build_environment_note": "Factory polkit-default-privs %post could not open /etc/polkit-1/rules.d/90-default-privs.rules.new during buildroot setup (exit 2); build continued and package install/remove checks passed. CMake also reports deprecated make_directory and unused macro variables."
+}
