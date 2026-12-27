@@ -8,4 +8,4 @@ Source SHA256: ad6006a95b13cb29929d247a1c4104557af442279a74cc949cf67ba05cb96a95
 
 Mirrors the existing OBS recipe and patches with a version-only upstream update.
 No build options, dependencies, patches or checks changed.
-Fedora consumes its base miracle-wm package; access-copr has no miracle-wm recipe.
+Fedora recipe of record: access-copr branch miracle-wm-0.13-stage (not main).
