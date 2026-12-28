@@ -1,0 +1,31 @@
+============================ rpmlint session starts ============================
+rpmlint: 2.10.0
+configuration:
+    /opt/testing/lib64/python3.13/rpmlint/configdefaults.toml
+    /opt/testing/share/rpmlint/cron-whitelist.toml
+    /opt/testing/share/rpmlint/dbus-services.toml
+    /opt/testing/share/rpmlint/device-files-whitelist.toml
+    /opt/testing/share/rpmlint/licenses.toml
+    /opt/testing/share/rpmlint/opensuse.toml
+    /opt/testing/share/rpmlint/pam-modules.toml
+    /opt/testing/share/rpmlint/permissions-whitelist.toml
+    /opt/testing/share/rpmlint/pie-executables.toml
+    /opt/testing/share/rpmlint/polkit-rules-whitelist.toml
+    /opt/testing/share/rpmlint/scoring.toml
+    /opt/testing/share/rpmlint/security.toml
+    /opt/testing/share/rpmlint/sudoers-whitelist.toml
+    /opt/testing/share/rpmlint/sysctl-whitelist.toml
+    /opt/testing/share/rpmlint/systemd-tmpfiles.toml
+    /opt/testing/share/rpmlint/users-groups.toml
+    /opt/testing/share/rpmlint/varlink-whitelist.toml
+    /opt/testing/share/rpmlint/world-writable-whitelist.toml
+    /opt/testing/share/rpmlint/zypper-plugins.toml
+checks: 43, packages: 3
+
+Check time report (>1% & >0.1s):
+    Check                            Duration (in s)   Fraction (in %)  Checked files
+    BashismsCheck                                0.2              45.3               
+    ExtractRpm                                   0.2              38.2               
+    TOTAL                                        0.5             100.0               
+
+ 3 packages and 0 specfiles checked; 0 errors, 0 warnings, 20 filtered, 0 badness; has taken 0.5 s 

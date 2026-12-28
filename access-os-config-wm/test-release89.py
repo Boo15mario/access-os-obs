@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 SRC = Path(os.environ.get('ACCESS_OS_WM_SOURCE', '.')).resolve()
-REL = SRC / 'release9'
+REL = SRC / 'release10'
 ROOT = Path(os.environ.get('ACCESS_OS_BUILDROOT', str(SRC / 'buildroot')))
 MIG = '2026122701-fix-panel-bindings.sh'
 
@@ -33,8 +33,14 @@ class Release89(unittest.TestCase):
         self.env = {k:v for k,v in os.environ.items() if k not in
                     ['ACCESS_OS_WM', 'HYPRLAND_INSTANCE_SIGNATURE', 'WAYLAND_DISPLAY',
                      'XDG_CONFIG_HOME', 'XDG_STATE_HOME']}
+        mockbin = self.base / 'bin'
+        mockbin.mkdir()
+        gs = mockbin / 'gsettings'
+        gs.write_text('#!/bin/sh\n[ "$1" != get ] || printf "ocean\\n"\nexit 0\n')
+        gs.chmod(0o755)
         self.env.update(HOME=str(self.home), XDG_CONFIG_HOME=str(self.home/'cfg'),
-                        XDG_STATE_HOME=str(self.home/'state'))
+                        XDG_STATE_HOME=str(self.home/'state'),
+                        PATH=str(mockbin)+':'+os.environ['PATH'])
         self.default = self.share / 'wm-hyprland/defaults/hypr'
         self.dest = self.home / 'cfg/hypr'
         self.binding = self.dest / 'accessos/bindings.lua'
@@ -174,9 +180,9 @@ class Release89(unittest.TestCase):
         self.assertEqual(self.binding.read_bytes(),modified.replace(b'waynotify-panel',b'waynotify-client').replace(b'wayclip-panel',b'wayclip'))
         self.assertEqual(self.backups()[0].read_bytes(),modified)
         done=self.home/'state/access-os/wm-hyprland/migrations.done'
-        self.assertEqual(done.read_text(),MIG+'\n')
+        self.assertEqual(done.read_text(),MIG+'\n2026122801-ocean-sound-theme.sh\n')
         self.run_script(self.lib/'access-os-hyprland-seed')
-        self.assertEqual(done.read_text(),MIG+'\n')
+        self.assertEqual(done.read_text(),MIG+'\n2026122801-ocean-sound-theme.sh\n')
         self.assertEqual(len(self.backups()),1)
         self.assertTrue((self.dest/'hyprland.lua').is_file())
         self.assertFalse((self.home/'state/access-os/wm').exists())

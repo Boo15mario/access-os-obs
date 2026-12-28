@@ -1,0 +1,101 @@
+patching file wm/etc/greetd/config.toml
+patching file wm/etc/skel/.config/miracle-wm/config.yaml
+patching file wm/usr/libexec/access-os-wm-session
+patching file wm/usr/lib/systemd/system/greetd.service.d/50-access-os-wm.conf
+patching file wm/usr/lib/systemd/user/access-os-wm-session.target
+patching file wm/etc/skel/.config/miracle-wm/config.yaml
+patching file WM-INTEGRATION.md
+patching file wm/usr/lib/systemd/user/access-os-wm-wayshell-panel.service
+patching file wm/usr/lib/systemd/user/access-os-wm-waytray-daemon.service
+patching file wm/usr/lib/systemd/user/access-os-wm-waynotify.service
+patching file wm/usr/lib/systemd/user/access-os-wm-waysounds.service
+patching file wm/usr/lib/systemd/user/access-os-wm-orca.service
+patching file wm/usr/lib/systemd/user/access-os-wm-wayclip-daemon.service
+patching file wm/usr/lib/systemd/user/access-os-wm-wayvol.service
+patching file wm/usr/lib/systemd/user/access-os-wm-procwatch.service
+patching file wm/usr/lib/systemd/user/access-os-wm-xdg-chooser.service
+patching file wm/usr/libexec/access-os-wm-session
+patching file wm/etc/skel/.config/miracle-wm/config.yaml
+patching file release10/wm/usr/bin/access-os
+patching file release10/wm/usr/share/access-os/wm/defaults/miracle-wm/config.yaml
++ install -Dm0644 wm/etc/greetd/config.toml /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/etc/greetd/access-os-wm.toml
++ install -Dm0644 wm/etc/greetd/waygreet.toml /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/etc/greetd/waygreet.toml
++ install -Dm0644 wm/etc/skel/.config/miracle-wm/config.yaml /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/etc/skel/.config/miracle-wm/config.yaml
++ for helper in access-os-sound-play access-os-greeter-session access-os-logoff access-os-wm-session
++ install -Dm0755 wm/usr/libexec/access-os-sound-play /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/libexec/access-os-sound-play
++ for helper in access-os-sound-play access-os-greeter-session access-os-logoff access-os-wm-session
++ install -Dm0755 wm/usr/libexec/access-os-greeter-session /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/libexec/access-os-greeter-session
++ for helper in access-os-sound-play access-os-greeter-session access-os-logoff access-os-wm-session
++ install -Dm0755 wm/usr/libexec/access-os-logoff /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/libexec/access-os-logoff
++ for helper in access-os-sound-play access-os-greeter-session access-os-logoff access-os-wm-session
++ install -Dm0755 wm/usr/libexec/access-os-wm-session /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/libexec/access-os-wm-session
++ install -Dm0644 wm/usr/lib/systemd/system/access-os-shutdown-sound.service /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/lib/systemd/system/access-os-shutdown-sound.service
++ install -d /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/lib/systemd/user
++ install -m0644 wm/usr/lib/systemd/user/access-os-wm-orca.service wm/usr/lib/systemd/user/access-os-wm-procwatch.service wm/usr/lib/systemd/user/access-os-wm-session.target wm/usr/lib/systemd/user/access-os-wm-wayclip-daemon.service wm/usr/lib/systemd/user/access-os-wm-waynotify.service wm/usr/lib/systemd/user/access-os-wm-wayshell-panel.service wm/usr/lib/systemd/user/access-os-wm-waysounds.service wm/usr/lib/systemd/user/access-os-wm-waytray-daemon.service wm/usr/lib/systemd/user/access-os-wm-wayvol.service wm/usr/lib/systemd/user/access-os-wm-xdg-chooser.service /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/lib/systemd/user/
++ install -Dm0644 wm/usr/lib/systemd/system/greetd.service.d/50-access-os-wm.conf /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/lib/systemd/system/greetd.service.d/50-access-os-wm.conf
++ install -d /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/share/sounds/access-os
++ install -m0644 wm/usr/share/sounds/access-os/system-boot.oga wm/usr/share/sounds/access-os/system-shutdown.oga wm/usr/share/sounds/access-os/login.wav wm/usr/share/sounds/access-os/README.md /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/share/sounds/access-os/
++ install -Dm0755 release10/wm/usr/bin/access-os /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/bin/access-os
++ for helper in access-os-hotkeys access-os-wm-migrate
++ install -Dm0755 release10/wm/usr/libexec/access-os-hotkeys /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/libexec/access-os-hotkeys
++ for helper in access-os-hotkeys access-os-wm-migrate
++ install -Dm0755 release10/wm/usr/libexec/access-os-wm-migrate /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/libexec/access-os-wm-migrate
++ install -d /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/share/access-os
++ cp -a release10/wm/usr/share/access-os/wm /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/share/access-os/
++ cp -a release10/wm-hyprland/usr/share/access-os/wm-hyprland /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/share/access-os/
++ install -Dm0644 release10/wm/usr/share/applications/mimeapps.list /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/share/applications/mimeapps.list
++ install -Dm0644 release10/wm/usr/share/glib-2.0/schemas/60-access-os-caja.gschema.override /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/share/glib-2.0/schemas/60-access-os-caja.gschema.override
++ install -Dm0644 release10/wm/usr/lib/systemd/system-preset/99-access-os.preset /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/lib/systemd/system-preset/99-access-os.preset
++ install -d /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/etc/skel/.config
++ cp -a release10/wm-hyprland/etc/skel/.config/hypr /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/etc/skel/.config/
++ install -Dm0755 release10/wm-hyprland/usr/bin/access-os-hyprland-session /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/bin/access-os-hyprland-session
++ install -Dm0755 release10/wm-hyprland/usr/libexec/access-os-hyprland-seed /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/libexec/access-os-hyprland-seed
++ install -Dm0644 release10/wm-hyprland/usr/share/wayland-sessions/accessos-hyprland.desktop /home/hermes/ocean-wm-work/local-check/access-os-config-wm-0.1.0/buildroot/usr/share/wayland-sessions/accessos-hyprland.desktop
+test_binding_names_are_valid_xkb_keysyms (__main__.Integration.test_binding_names_are_valid_xkb_keysyms) ... ok
+test_first_login_does_not_reset_unloaded_units (__main__.Integration.test_first_login_does_not_reset_unloaded_units) ... ok
+test_identity_detects_current_process (__main__.Integration.test_identity_detects_current_process) ... ok
+test_lifecycle_stops_stale_target_then_imports_and_starts (__main__.Integration.test_lifecycle_stops_stale_target_then_imports_and_starts) ... ok
+test_only_loaded_failed_components_are_reset (__main__.Integration.test_only_loaded_failed_components_are_reset) ... ok
+test_refuses_non_compositor_parent (__main__.Integration.test_refuses_non_compositor_parent) ... ok
+test_target_and_units (__main__.Integration.test_target_and_units) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.077s
+
+OK
+test_cli_hotkeys_tree_detection_precedence_and_gui_path (__main__.Release89.test_cli_hotkeys_tree_detection_precedence_and_gui_path) ... ok
+test_cli_migrate_explicit_tree_wins_and_invalid_rejected (__main__.Release89.test_cli_migrate_explicit_tree_wins_and_invalid_rejected) ... ok
+test_daemon_order_and_real_bindings_both_copies (__main__.Release89.test_daemon_order_and_real_bindings_both_copies) ... ok
+test_migration_missing_seeds_all_and_custom_without_dead_untouched (__main__.Release89.test_migration_missing_seeds_all_and_custom_without_dead_untouched) ... ok
+test_migration_modified_only_two_rewrites (__main__.Release89.test_migration_modified_only_two_rewrites) ... ok
+test_migration_pristine_backup_and_idempotence (__main__.Release89.test_migration_pristine_backup_and_idempotence) ... ok
+test_restore_backup_unchanged_files_and_reload_guidance (__main__.Release89.test_restore_backup_unchanged_files_and_reload_guidance) ... ok
+test_runner_tree_state_default_and_once_only (__main__.Release89.test_runner_tree_state_default_and_once_only) ... ok
+test_seed_preserves_custom_then_executes_pending_migration (__main__.Release89.test_seed_preserves_custom_then_executes_pending_migration) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.372s
+
+OK
+test_already_ocean (__main__.Ocean.test_already_ocean) ... ok
+test_existing_explicit_freedesktop_ini_preserved (__main__.Ocean.test_existing_explicit_freedesktop_ini_preserved) ... ok
+test_merge_existing (__main__.Ocean.test_merge_existing) ... ok
+test_missing (__main__.Ocean.test_missing) ... ok
+test_user_theme_preserved (__main__.Ocean.test_user_theme_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.286s
+
+OK
+test_migration_missing_modified_idempotent (release10.Release9.test_migration_missing_modified_idempotent) ... ok
+test_payload_parity_and_modes (release10.Release9.test_payload_parity_and_modes) ... ok
+test_restore_default_suse_integration (release10.Release9.test_restore_default_suse_integration) ... ok
+test_seed_missing_only (release10.Release9.test_seed_missing_only) ... ok
+test_session_and_release10_autostart (release10.Release9.test_session_and_release10_autostart) ... ok
+test_syntax (release10.Release9.test_syntax) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.069s
+
+OK
+Archive proof: 299 files match pinned git

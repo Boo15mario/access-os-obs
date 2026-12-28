@@ -12,7 +12,7 @@ import unittest
 import yaml
 
 SRC = Path(os.environ.get('ACCESS_OS_WM_SOURCE', '.')).resolve()
-REL = SRC / 'release9'
+REL = SRC / 'release10'
 ROOT = Path(os.environ.get('ACCESS_OS_BUILDROOT', str(SRC / 'buildroot')))
 
 class Release9(unittest.TestCase):
@@ -48,7 +48,7 @@ class Release9(unittest.TestCase):
         self.assertIn('exec access-os-waylock', cli)
         self.assertNotIn('restore-hyprland', cli)
 
-    def test_session_and_release9_autostart(self):
+    def test_session_and_release10_autostart(self):
         cfg=configparser.ConfigParser()
         cfg.read(REL/'wm-hyprland/usr/share/wayland-sessions/accessos-hyprland.desktop')
         self.assertEqual(cfg['Desktop Entry']['Exec'], '/usr/bin/access-os-hyprland-session')

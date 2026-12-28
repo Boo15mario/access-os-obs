@@ -1,0 +1,17 @@
+{
+  "obs_revision": "12",
+  "obs_srcmd5": "36b86ecb107185c4d395c72c631dc737",
+  "repository": "openSUSE_Tumbleweed",
+  "builder_arch": "x86_64",
+  "status": "succeeded",
+  "rpm_release": "12.1",
+  "tests_passed": 28,
+  "rpmlint": {
+    "errors": 0,
+    "warnings": 0,
+    "distribution_default_filtered": 20,
+    "packages": 3
+  },
+  "install_remove_checks_passed": true,
+  "public_provenance_verified": true
+}

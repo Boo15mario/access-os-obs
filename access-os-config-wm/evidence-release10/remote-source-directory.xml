@@ -1,0 +1,14 @@
+<directory name="access-os-config-wm" rev="12" vrev="12" srcmd5="36b86ecb107185c4d395c72c631dc737">
+  <entry name="access-os-config-release10-732567e.tar.gz" md5="78251e69c8d4e2c800b2d850e6ff74cf" size="2897430" mtime="1798496260"/>
+  <entry name="access-os-config-wm-0.1.0.tar.gz" md5="ac2f8488d9569db11bff282af4343cba" size="1052288" mtime="1798092463"/>
+  <entry name="access-os-config-wm-release10-suse.patch" md5="c521b9960fed18386f86620ad2fb4932" size="7013" mtime="1798496260"/>
+  <entry name="access-os-config-wm-runtime.patch" md5="3e925e1ae283a7e13699ce13d959a9c7" size="4318" mtime="1798096021"/>
+  <entry name="access-os-config-wm-session.patch" md5="bafa5e350578dbf73d9a117a7f2bb4e5" size="11889" mtime="1798092872"/>
+  <entry name="access-os-config-wm-suse.patch" md5="5b21390d86088dd3a18958303a8b9a40" size="823" mtime="1798092464"/>
+  <entry name="access-os-config-wm.changes" md5="e585f14e66bada6dcbb805a4a6e898b6" size="3884" mtime="1798496261"/>
+  <entry name="access-os-config-wm.spec" md5="91aa794b5afc2756b834f49a89bc5806" size="12827" mtime="1798496261"/>
+  <entry name="test-integration.py" md5="2aa4480efbb0e45304554388fdc2cbf8" size="5108" mtime="1798096022"/>
+  <entry name="test-release10.py" md5="1f631456ec33ef7c668c68b5751ae9b9" size="3873" mtime="1798496262"/>
+  <entry name="test-release89.py" md5="8d9159f7f3c7b318fc657f1f035dcf66" size="10883" mtime="1798496262"/>
+  <entry name="test-release9.py" md5="33fa4ba68882cd68db28c9eee0d7c3b0" size="7485" mtime="1798496263"/>
+</directory>

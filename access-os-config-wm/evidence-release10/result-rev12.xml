@@ -1,0 +1,5 @@
+<resultlist state="5090e3b68c7fe8e324641547e30d224f">
+  <result project="home:Boo15mario:AccessOS" repository="openSUSE_Tumbleweed" arch="x86_64" code="published" state="published">
+    <status package="access-os-config-wm" code="succeeded"/>
+  </result>
+</resultlist>

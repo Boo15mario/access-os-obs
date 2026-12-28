@@ -1,5 +1,5 @@
---- a/release9/wm/usr/bin/access-os
-+++ b/release9/wm/usr/bin/access-os
+--- a/release10/wm/usr/bin/access-os
++++ b/release10/wm/usr/bin/access-os
 @@ -155,7 +155,7 @@
  # ------------------------------------------------------------------
  # lock
@@ -9,8 +9,8 @@
  }
  
  # ------------------------------------------------------------------
---- a/release9/wm/usr/share/access-os/wm/defaults/miracle-wm/config.yaml
-+++ b/release9/wm/usr/share/access-os/wm/defaults/miracle-wm/config.yaml
+--- a/release10/wm/usr/share/access-os/wm/defaults/miracle-wm/config.yaml
++++ b/release10/wm/usr/share/access-os/wm/defaults/miracle-wm/config.yaml
 @@ -77,7 +77,7 @@
      modifiers:
        - primary

@@ -1,0 +1,43 @@
+<ns0:package xmlns:ns0="http://linux.duke.edu/metadata/common" xmlns:ns1="http://linux.duke.edu/metadata/rpm" type="rpm">
+  <ns0:name>access-os-config-wm-branding-access-os</ns0:name>
+  <ns0:arch>noarch</ns0:arch>
+  <ns0:version epoch="0" ver="0.1.0" rel="12.1" />
+  <ns0:checksum type="sha512" pkgid="YES">414a6df30bf4b47469245b9104d04b896f006defa9ca3830e1671171c325cb98b5cec5ec9da3ce8a532e5efc28632a4da7b9a5f601a7c478dfac69e891f027f7</ns0:checksum>
+  <ns0:summary>Access OS greetd integration for the WM session</ns0:summary>
+  <ns0:description>Access OS branding integration for the WM edition. Co-installs the exact
+Access OS greetd branding package without replacing its configuration.
+A greetd daemon drop-in selects our separately owned WM greeter config.</ns0:description>
+  <ns0:packager />
+  <ns0:url>https://github.com/Boo15mario/access-os-config</ns0:url>
+  <ns0:time file="1798496298" build="1798459200" />
+  <ns0:size package="13409" installed="3008" archive="4236" />
+  <ns0:location href="noarch/access-os-config-wm-branding-access-os-0.1.0-12.1.noarch.rpm" />
+  <ns0:format>
+    <ns1:license>MIT</ns1:license>
+    <ns1:vendor>obs://build.opensuse.org/home:Boo15mario</ns1:vendor>
+    <ns1:group>Unspecified</ns1:group>
+    <ns1:buildhost>reproducible</ns1:buildhost>
+    <ns1:sourcerpm>access-os-config-wm-0.1.0-12.1.src.rpm</ns1:sourcerpm>
+    <ns1:header-range start="4504" end="11605" />
+    <ns1:provides>
+      <ns1:entry name="access-os-config-wm-branding" flags="EQ" epoch="0" ver="1.0" />
+      <ns1:entry name="access-os-config-wm-branding-access-os" flags="EQ" epoch="0" ver="0.1.0" rel="12.1" />
+      <ns1:entry name="config(access-os-config-wm-branding-access-os)" flags="EQ" epoch="0" ver="0.1.0" rel="12.1" />
+    </ns1:provides>
+    <ns1:requires>
+      <ns1:entry name="access-os-config-wm" flags="EQ" epoch="0" ver="0.1.0" rel="12.1" />
+      <ns1:entry name="greetd-branding-access-os" />
+      <ns1:entry name="group(greeter)" pre="1" />
+      <ns1:entry name="user(greeter)" pre="1" />
+    </ns1:requires>
+    <ns1:conflicts>
+      <ns1:entry name="access-os-config-wm-branding" />
+    </ns1:conflicts>
+    <ns1:supplements>
+      <ns1:entry name="(access-os-config-wm and branding-access-os)" />
+    </ns1:supplements>
+    <ns0:file type="dir">/etc/greetd</ns0:file>
+    <ns0:file>/etc/greetd/access-os-wm.toml</ns0:file>
+    <ns0:file>/etc/greetd/waygreet.toml</ns0:file>
+  </ns0:format>
+</ns0:package>

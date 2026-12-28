@@ -1,0 +1,9 @@
+<project name="home:Boo15mario:AccessOS">
+  <title>Access OS — Based on openSUSE</title>
+  <description>Access OS is an accessible Linux distribution based on openSUSE Tumbleweed. This is an independent project by Alek Balaberda (Boo15mario), not affiliated with SUSE or the openSUSE project beyond being based on openSUSE Tumbleweed.</description>
+  <person userid="Boo15mario" role="maintainer"/>
+  <repository name="openSUSE_Tumbleweed">
+    <path project="openSUSE:Factory" repository="standard"/>
+    <arch>x86_64</arch>
+  </repository>
+</project>

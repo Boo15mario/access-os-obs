@@ -1,0 +1,9 @@
+{
+  "source_files_checked": 12,
+  "all_staged_source_bytes_match_obs": true,
+  "original_sources_and_patches_preserved": true,
+  "regenerated_patch_equals_r9_except_prefix": true,
+  "all_changes_limited_to_package_dir": true,
+  "obs_revision": "12",
+  "obs_srcmd5": "36b86ecb107185c4d395c72c631dc737"
+}

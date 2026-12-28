@@ -1,73 +1,70 @@
-# access-os-config-wm — SUSE integration + Fedora Releases 8 and 9 parity
+# access-os-config-wm — Release 10 Ocean migration parity
 
-OBS: `home:Boo15mario:AccessOS/access-os-config-wm`, Tumbleweed x86_64 builder,
-noarch main and `-branding-access-os` binary packages. Recipe Release 9 describes
-the Fedora parity target; OBS generates RPM release 11.1 for revision 11,
-source MD5 `01d7587788154f7783f3d3862fb63edd`.
+OBS: home:Boo15mario:AccessOS/access-os-config-wm, openSUSE_Tumbleweed,
+x86_64 builder. Revision 12, source MD5 36b86ecb107185c4d395c72c631dc737.
+Recipe Release 10 denotes upstream parity; OBS generates RPM release 12.1.
 
-## Pinned inputs and preservation
+## Pinned sources and SUSE preservation
 
-* Source0 remains byte-identical, pinned to access-os-config
-  `0b85b0e30103d67ba32b7eb08625e5c7f11e3f12`. Its three original SUSE patches
-  and integration tests are unchanged: greeter account, branding split/drop-in,
-  namespaced services, valid XKB keysyms and first-login lifecycle fix.
-* Source2 is exact `git archive --format=tar.gz --prefix=release9/` at
-  `9e868a0de5a4bc71ef073d7d7c59ffa63af57f7e`. All 297 archive files were
-  independently byte-compared with the pinned tree. The actual R8/R9 diff and
-  Fedora Release 9 spec are recorded under `evidence-release9/`.
-* Existing MiracleWM skeleton/runtime, sound bytes and branding/greeter files
-  remain unchanged. The previously added MiracleWM restore default retains its
-  SUSE lock name, valid XKB keysyms and namespaced supervision. No startup change
-  is injected into the old MiracleWM runtime. SUSE vendor defaults remain under
-  `/usr/etc/skel`, not administrator `/etc/skel`.
-* The additive SUSE patch retains `access-os-waylock` rather than Factory's
-  unrelated `waylock`. No moving source service or Fedora placement scriptlets.
+Source0 remains byte-identical at the original SUSE integration baseline,
+0b85b0e30103d67ba32b7eb08625e5c7f11e3f12. The original SUSE/session/runtime
+patches and test-integration.py are unchanged.
 
-## R8/R9 changes
+Source2 is git archive --format=tar.gz --prefix=release10/ at
+732567e79b4cd4802ced030aa16f2c913bd763c1. All 299 archived files were
+independently compared with the pinned Git tree. The release10 SUSE patch
+is regenerated with the Release 9 algorithm: access-os-waylock, valid XKB
+keysyms and namespaced service supervision in the restore default.
 
-* Both Hyprland autostart copies start waytray-daemon before waytray and
-  wayclip-daemon before wayclip.
-* `access-os config restore` restores the Hyprland tree with timestamped backups;
-  help and reload guidance are updated. Exact upstream behavior prints
-  `hyprctl reload` guidance; it does not execute a reload automatically.
-* Super+Ctrl+V runs wayclip and Super+Ctrl+N runs waynotify-client.
-* Migration 2026122701 seeds missing files, replaces pristine old defaults with
-  backups, and rewrites only the two dead names in user-modified bindings.
-* Hotkeys select the session tree (including ACCESS_OS_WM override); CLI migration
-  supports explicit hyprland/miraclewm selection. Shared runner defaults to
-  MiracleWM for old callers and keeps independent state. Hyprland seed invokes
-  pending Hyprland migrations after missing-only seeding.
+All prior Release 5–9 parity remains. Existing MiracleWM runtime/skeleton,
+Hyprland defaults, startup, user services, branding, greeter and session
+sounds are unchanged. Vendor skeleton remains /usr/etc/skel. No Fedora
+copy/removal scriptlets were imported: owned migration trees are installed
+and listed recursively, exactly as in Release 9.
 
-## Verification
+## Release 10
 
-Actual OBS `%check` passed all 23 tests: seven previous parity tests including
-strict Caja schema validation, nine added R8/R9 behavioral tests, and seven
-unchanged SUSE integration tests. Shell/Python/static checks and actual OBS
-install/remove, idempotence and filelist checks passed. Full build/rpmlint logs:
-**0 errors, 0 warnings, 20 distribution-default filtered findings across three
-RPMs**; no package lint filter. The unrelated Factory polkit-default-privs
-buildroot `%post` still reports exit 2 for a missing generated rules file.
+Only two new payload files, identical to pinned upstream, are added:
 
-`SOURCE-RECORD.json` records all eleven exact-revision source readbacks and
-checksums. `evidence-release9/` contains the exact verifier scripts, logs,
-source comparison and publication evidence for this upgrade. Historical R7
-evidence remains under `evidence/`; it is not evidence of the current version.
+* /usr/share/access-os/wm/migrations/2026122801-ocean-sound-theme.sh
+* /usr/share/access-os/wm-hyprland/migrations/2026122801-ocean-sound-theme.sh
 
-Both current public RPMs are now downloaded and verified at 0.1.0-11.1.
-PUBLICATION.json records the exact public URLs/checksums, current source DISTURL,
-payload and preservation checks. The public main payload has 47 old files byte-
-identical, ten intended changed files and one added migration; all four branding
-files are byte-identical. All old header attributes and scriptlets are preserved.
-Repository publication was awaited while unrelated builds completed; old R7
-public RPMs were rejected rather than accepted as current proof.
+They are executable data for the existing migration runner. They select
+Ocean for the old/default GSettings theme and merge a missing GTK 3/4 sound
+theme key, backing up existing INI files. Any explicit INI theme, including
+freedesktop, is preserved; a custom GSettings theme is also preserved.
+Ocean sound assets are supplied separately by the distro ocean-sound-theme
+package; this config-only port does not add assets or rebuild images.
+The old MiracleWM startup is deliberately not changed to inject a runner.
 
-Public verification requires both public RPMs, repomd-to-primary and
-primary-to-RPM checksums, current DISTURL, header file digests, exact prepared
-payload, every unpatched Hyprland archive byte, and comparison with old public
-RPMs. All old file modes, owners and config flags must remain unchanged; only
-ten named R8/R9 files may change and one migration file may be added.
+## Build and publication evidence
 
-This is packaging/publication proof only. No host installation, image build,
-new-user inheritance, installed compositor/login/AT-SPI/Orca/audio/idle/lock
-acceptance was performed. Actual GUI path propagation is tested with a fixture,
-not a GTK display session.
+The real OBS build passed 28 tests: seven previous parity/schema tests,
+nine R8/R9 behavioral tests, five new Ocean tests and seven unchanged SUSE
+integration tests. New tests exercise both migration trees with isolated
+HOME/XDG paths and mock GSettings. Existing seed integration now checks both
+migration IDs and uses a mock to avoid modifying host GSettings.
+
+OBS shell/Python/static checks and install/remove, idempotence and filelist
+checks passed. rpmlint: 0 errors, 0 warnings, 20 distribution-default filtered
+findings across three RPMs; no package-specific lint filter. The pre-existing
+Factory polkit-default-privs buildroot postinstall warning (exit 2 for a
+missing generated rules file) is still present and did not fail the build.
+
+Both public RPMs were discovered in the download.opensuse.org noarch listing
+and independently downloaded at 0.1.0-12.1. Repomd-to-primary, open-primary,
+primary-to-RPM and header file checksums passed, and DISTURL matches revision
+12's source MD5. Both migrations match the pinned archive and are mode 0755.
+All 58 prior main-package files and all four branding payload files remain
+byte-identical; every old mode/owner/config flag and all scriptlets match
+Release 9. Exactly two main payload files are added, with none removed.
+
+SOURCE-RECORD.json records twelve exact-revision source readbacks.
+PUBLICATION.json records public URLs, hashes, headers and migration paths.
+evidence-release10/ contains logs, metadata, source diff and verifier scripts.
+Historical evidence/ and evidence-release9/ remain historical, not current proof.
+Verifier scripts retain their original local work-directory paths; run them
+from /home/hermes/ocean-wm-work or adapt those paths.
+
+No Fedora/COPR changes, image builds, host install, or installed compositor,
+login, Orca, accessibility or audio runtime acceptance testing was performed.

@@ -1,0 +1,96 @@
+<ns0:package xmlns:ns0="http://linux.duke.edu/metadata/common" xmlns:ns1="http://linux.duke.edu/metadata/rpm" type="rpm">
+  <ns0:name>access-os-config-wm</ns0:name>
+  <ns0:arch>noarch</ns0:arch>
+  <ns0:version epoch="0" ver="0.1.0" rel="12.1" />
+  <ns0:checksum type="sha512" pkgid="YES">287cca92a6e58c96388c1fb28abc95382e17605e376761c0b5fe09030bee1244e829455ae2bfb0c0317be6634b89afd0343b278d70eeec7de9d935844a817ad6</ns0:checksum>
+  <ns0:summary>Access OS WM session defaults and integration</ns0:summary>
+  <ns0:description>Owned configuration and helpers for the Access OS WM edition, acting as
+a co-installable addition to greetd-branding-access-os. The daemon remains
+Factory greetd; its drop-in selects our separately owned configuration.
+No file-copy/backup scriptlets, raw enablement symlinks or autologin.
+Admin configuration uses RPM noreplace semantics; new users receive the
+vendor skeleton config from /usr/etc/skel. Administrators can override it
+in /etc/skel; existing home directories are never rewritten.
+Nine packaged user services are started from the compositor configuration
+through a session-lifetime helper, with display/IPC environment import.
+
+Includes Fedora Releases 5/6/7/8/9/10 CLI, restore/migration sources, Caja defaults
+and Hyprland configuration, seed helper and named Wayland session. Hyprland
+vendor skeleton files use /usr/etc/skel on SUSE; /etc/skel stays local.
+The previous MiracleWM skeleton and runtime remain unchanged. The added
+MiracleWM restore default keeps SUSE lock naming, valid XKB keysyms and
+namespaced service supervision. Release 8 daemon-first autostart and Hyprland restore, and Release 9
+client bindings, tree-aware CLI, migrations and seed integration are included.
+Release 10 adds Ocean GTK/GSettings sound-theme migrations for both WM trees.
+User-selected themes and existing session sound files are preserved.</ns0:description>
+  <ns0:packager />
+  <ns0:url>https://github.com/Boo15mario/access-os-config</ns0:url>
+  <ns0:time file="1798496297" build="1798459200" />
+  <ns0:size package="1086474" installed="2093841" archive="2106428" />
+  <ns0:location href="noarch/access-os-config-wm-0.1.0-12.1.noarch.rpm" />
+  <ns0:format>
+    <ns1:license>MIT AND GPL-2.0-only</ns1:license>
+    <ns1:vendor>obs://build.opensuse.org/home:Boo15mario</ns1:vendor>
+    <ns1:group>Unspecified</ns1:group>
+    <ns1:buildhost>reproducible</ns1:buildhost>
+    <ns1:sourcerpm>access-os-config-wm-0.1.0-12.1.src.rpm</ns1:sourcerpm>
+    <ns1:header-range start="4504" end="25249" />
+    <ns1:provides>
+      <ns1:entry name="access-os-config-wm" flags="EQ" epoch="0" ver="0.1.0" rel="12.1" />
+    </ns1:provides>
+    <ns1:requires>
+      <ns1:entry name="/bin/bash" />
+      <ns1:entry name="/bin/sh" pre="1" />
+      <ns1:entry name="/bin/sh" />
+      <ns1:entry name="/usr/bin/python3" />
+      <ns1:entry name="access-os-config-wm-branding" flags="EQ" epoch="0" ver="1.0" />
+      <ns1:entry name="access-os-waylock" />
+      <ns1:entry name="alsa-utils" />
+      <ns1:entry name="at-spi2-core" />
+      <ns1:entry name="bash" />
+      <ns1:entry name="brightnessctl" />
+      <ns1:entry name="cage" />
+      <ns1:entry name="caja" />
+      <ns1:entry name="caja-gschemas" />
+      <ns1:entry name="coreutils" />
+      <ns1:entry name="dbus-1-daemon" />
+      <ns1:entry name="dbus-1-tools" />
+      <ns1:entry name="foot" />
+      <ns1:entry name="gawk" />
+      <ns1:entry name="glib2-tools" />
+      <ns1:entry name="greetd" />
+      <ns1:entry name="group(greeter)" pre="1" />
+      <ns1:entry name="hypridle" />
+      <ns1:entry name="hyprland" />
+      <ns1:entry name="libgtk4-layer-shell.so.0()(64bit)" />
+      <ns1:entry name="mate-desktop-gschemas" />
+      <ns1:entry name="miracle-wm" flags="GE" epoch="0" ver="0.13.0" />
+      <ns1:entry name="orca" />
+      <ns1:entry name="pipewire" />
+      <ns1:entry name="pipewire-pulseaudio" />
+      <ns1:entry name="pipewire-tools" />
+      <ns1:entry name="procwatch" />
+      <ns1:entry name="pulseaudio-utils" />
+      <ns1:entry name="python3-base" />
+      <ns1:entry name="python3-gobject" />
+      <ns1:entry name="sox" />
+      <ns1:entry name="speech-dispatcher" />
+      <ns1:entry name="systemd" />
+      <ns1:entry name="typelib-1_0-Gtk-4_0" />
+      <ns1:entry name="user(greeter)" pre="1" />
+      <ns1:entry name="util-linux" />
+      <ns1:entry name="wayclip" />
+      <ns1:entry name="waygreet" />
+      <ns1:entry name="waynotify" />
+      <ns1:entry name="wayosd" />
+      <ns1:entry name="wayshell" />
+      <ns1:entry name="waysounds" />
+      <ns1:entry name="waytray" />
+      <ns1:entry name="wayvol" />
+      <ns1:entry name="wireplumber" />
+      <ns1:entry name="xdg-chooser" />
+    </ns1:requires>
+    <ns0:file>/usr/bin/access-os</ns0:file>
+    <ns0:file>/usr/bin/access-os-hyprland-session</ns0:file>
+  </ns0:format>
+</ns0:package>

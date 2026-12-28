@@ -1,4 +1,12 @@
 -------------------------------------------------------------------
+Mon Dec 28 12:00:00 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
+
+- Port Release 10, pinned to 732567e79b4cd4802ced030aa16f2c913bd763c1.
+- Package both 2026122801 Ocean sound-theme migrations as upstream data.
+- Preserve user themes, session sounds, SUSE integration and runtime patches.
+- Regenerate the additive SUSE patch and extend isolated migration checks.
+
+-------------------------------------------------------------------
 Sun Dec 27 12:00:00 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
 
 - Port Fedora Releases 8 and 9, pinned to 9e868a0de5a4bc71ef073d7d7c59ffa63af57f7e.
