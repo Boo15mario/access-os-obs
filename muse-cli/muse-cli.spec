@@ -1,13 +1,13 @@
 Name:           muse-cli
 Version:        0.3.39
-Release:        1
+Release:        2
 Summary:        Command-line client for your personal muse.ai AI agent
 
 # muse-cli itself is MIT (upstream LICENSE). This package bundles its
 # full Python dependency closure as upstream wheels under a private
 # directory, so the bundled projects' licences apply too:
 #   muse-cli 0.3.39        MIT
-#   curl_cffi 0.17.1       MIT
+#   curl_cffi 0.18.0       MIT
 #   noiseprotocol 0.3.1    MIT
 #   cffi 2.1.1             MIT-0
 #   protobuf 7.37.0        BSD-3-Clause
@@ -23,8 +23,8 @@ URL:            https://github.com/nikships/muse-cli
 # by PyPI and verified locally:
 #   muse_cli-0.3.39-py3-none-any.whl
 #     a7f1f012469b4cb40680054c5a903161bd06139395d5e7cd55e8dafb7aedc517
-#   curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-#     1772943383feef3e9d3234c0f7955a7a03de8ccf4b9d765a61d03fa3918bd232
+#   curl_cffi-0.18.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+#     bda5a6b4c6f78a877ae9642556f506f8d88cbf073c58eb8b471891a35406f236
 #   noiseprotocol-0.3.1-py3-none-any.whl
 #     2e1a603a38439636cf0ffd8b3e8b12cee27d368a28b41be7dbe568b2abb23111
 #   protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl
@@ -38,7 +38,7 @@ URL:            https://github.com/nikships/muse-cli
 #   certifi-2026.11.20-py3-none-any.whl
 #     7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
 Source0:        muse_cli-0.3.39-py3-none-any.whl
-Source1:        curl_cffi-0.17.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
+Source1:        curl_cffi-0.18.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 Source2:        noiseprotocol-0.3.1-py3-none-any.whl
 Source3:        protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl
 Source4:        cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
@@ -105,6 +105,10 @@ install -p -m 0755 %{SOURCE8} %{buildroot}%{_bindir}/muse-cli
 %{_prefix}/lib/muse-cli/
 
 %changelog
+* Tue Dec 29 2026 Boo15mario <boo15mario@users.noreply.github.com> - 0.3.39-2
+- Update bundled curl-cffi from 0.17.1 to 0.18.0.
+- Refresh wheel SHA256; dependency requirements are unchanged.
+
 * Thu Dec 24 2026 Alek Don Balaberda <alek@boo15mario.com> - 0.3.39-1
 - Update muse-cli to 0.3.39 from the upstream PyPI wheel.
 - Refresh the wheel SHA256; dependency requirements are unchanged.
