@@ -1,0 +1,11 @@
+{
+  "at": "2026-12-29T22:37:35.688845+00:00",
+  "public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-0.1.0-13.1.noarch.rpm",
+  "resolved_url": "https://downloadcontentcdn.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-0.1.0-13.1.noarch.rpm",
+  "size": 1087993,
+  "branding": {
+    "public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-branding-access-os-0.1.0-13.1.noarch.rpm",
+    "resolved_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-branding-access-os-0.1.0-13.1.noarch.rpm",
+    "size": 13889
+  }
+}

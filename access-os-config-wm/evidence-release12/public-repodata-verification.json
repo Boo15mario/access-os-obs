@@ -1,0 +1,27 @@
+{
+  "obs_revision": 13,
+  "srcmd5": "997549e0f9fc0969258643ed445ea0c0",
+  "upstream_commit": "4ad364061e162020d4d5e12c94babbbcdeb5ccc5",
+  "parity_release": 12,
+  "rpm_version": "0.1.0",
+  "obs_generated_rpm_release": "13.1",
+  "public_repo": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/",
+  "primary_href": "repodata/b3b551350c81885befee4c93d1afcc4d497580d6d1e3417e6c6b85dc9ad6ec973a76e0cc497cf774f97439b6c9ae8196d4325e4f34c8f3bbf244a59a3f2d9b1a-primary.xml.gz",
+  "primary_compressed_and_open_checksum_verified": true,
+  "packages": [
+    {
+      "name": "access-os-config-wm",
+      "filename": "access-os-config-wm-0.1.0-13.1.noarch.rpm",
+      "public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-0.1.0-13.1.noarch.rpm",
+      "repodata_checksum_verified": true,
+      "sha256": "d20fbac3003124a8861d0bc82bd0dc703503158731cef6576ad57f56c7bfebd5"
+    },
+    {
+      "name": "access-os-config-wm-branding-access-os",
+      "filename": "access-os-config-wm-branding-access-os-0.1.0-13.1.noarch.rpm",
+      "public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-branding-access-os-0.1.0-13.1.noarch.rpm",
+      "repodata_checksum_verified": true,
+      "sha256": "421a1a51e384ec11be681f2775a89f7b4d9e7cbe9686fde4e376017a4a4485ae"
+    }
+  ]
+}

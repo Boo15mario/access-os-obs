@@ -1,0 +1,11 @@
+{
+  "headers": {
+    "name": "access-os-config-wm-branding-access-os",
+    "version": "0.1.0",
+    "release": "13.1",
+    "arch": "noarch",
+    "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/997549e0f9fc0969258643ed445ea0c0-access-os-config-wm"
+  },
+  "regular_files_unchanged": 4,
+  "file_modes_owners_flags_unchanged": true
+}

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<repomd xmlns="http://linux.duke.edu/metadata/repo" xmlns:rpm="http://linux.duke.edu/metadata/rpm">
+  <revision>1798583851</revision>
+  <tags>
+    <repo>obsrepository://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed</repo>
+    <repo>obsbuildid:1797861123</repo>
+  </tags>
+  <data type="primary">
+    <checksum type="sha512">b3b551350c81885befee4c93d1afcc4d497580d6d1e3417e6c6b85dc9ad6ec973a76e0cc497cf774f97439b6c9ae8196d4325e4f34c8f3bbf244a59a3f2d9b1a</checksum>
+    <open-checksum type="sha512">8b538b66038a6073e8e6f826c839cf76135375b5f22d8ac4f92f508301bf747d9ca1902d1d02fcb17cc16bb1e1e8a0d202b469db932787465c09feb0e4f5dd6b</open-checksum>
+    <location href="repodata/b3b551350c81885befee4c93d1afcc4d497580d6d1e3417e6c6b85dc9ad6ec973a76e0cc497cf774f97439b6c9ae8196d4325e4f34c8f3bbf244a59a3f2d9b1a-primary.xml.gz"/>
+    <timestamp>1798583851</timestamp>
+    <size>60838</size>
+    <open-size>460646</open-size>
+  </data>
+  <data type="filelists">
+    <checksum type="sha512">eeb157ed06996aae21401a684fc2e58cd70beb7500e0e2f93780ebca76e01f6ccb00d66f22dc623851c0c5344f9897799836f9fb24497af7c9eaa614f298993f</checksum>
+    <open-checksum type="sha512">4a2f49dac51a462ce25019843120b8f6e2c8936836a9bc6039e951def4ed1143a610b339ffa41b2b42d2eab042176087d321f97567275b257c53ab63108d6567</open-checksum>
+    <location href="repodata/eeb157ed06996aae21401a684fc2e58cd70beb7500e0e2f93780ebca76e01f6ccb00d66f22dc623851c0c5344f9897799836f9fb24497af7c9eaa614f298993f-filelists.xml.gz"/>
+    <timestamp>1798583851</timestamp>
+    <size>133265</size>
+    <open-size>1582212</open-size>
+  </data>
+  <data type="other">
+    <checksum type="sha512">c627d86bbd8e70a3cb1b22cd4d80a36b0c6fc6736a240e115e794d0f882d9522f6486f1ce586ad768403d36ce029858c2cf20da3b7979de39dc29bd9f3e76e32</checksum>
+    <open-checksum type="sha512">25580291e6aabbe3a7684d0151f1e859817176a4f5001f4a303630b5431dd8434fdb770a557c2666a9f550d4a370bf4938ddc9204d059fd10b4d1b80502b6f85</open-checksum>
+    <location href="repodata/c627d86bbd8e70a3cb1b22cd4d80a36b0c6fc6736a240e115e794d0f882d9522f6486f1ce586ad768403d36ce029858c2cf20da3b7979de39dc29bd9f3e76e32-other.xml.gz"/>
+    <timestamp>1798583851</timestamp>
+    <size>216332</size>
+    <open-size>935780</open-size>
+  </data>
+  <data type="filelists-ext">
+    <checksum type="sha512">ff114011bab3b7ef9e0593fbc94bab441b1af48cb68400c3f212a279edd9ee755540406ba91f5feefb6fbb5e3b7abdb04db690d167774f38f731f2479f8c0b4a</checksum>
+    <open-checksum type="sha512">39c5baecd2a98e215097a87cb453b60a1df1344f8a34bce22123d463bc5daa85a712ecdd525572cabc8ef5a4a051470047b09b303991e5e36bb7b7625944ed7a</open-checksum>
+    <location href="repodata/ff114011bab3b7ef9e0593fbc94bab441b1af48cb68400c3f212a279edd9ee755540406ba91f5feefb6fbb5e3b7abdb04db690d167774f38f731f2479f8c0b4a-filelists-ext.xml.gz"/>
+    <timestamp>1798583851</timestamp>
+    <size>328940</size>
+    <open-size>1922848</open-size>
+  </data>
+</repomd>

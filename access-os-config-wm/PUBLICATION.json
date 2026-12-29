@@ -1,22 +1,120 @@
 {
-  "status": "built; public publication pending",
   "obs_revision": 13,
-  "obs_srcmd5": "997549e0f9fc0969258643ed445ea0c0",
+  "srcmd5": "997549e0f9fc0969258643ed445ea0c0",
   "upstream_commit": "4ad364061e162020d4d5e12c94babbbcdeb5ccc5",
   "parity_release": 12,
+  "rpm_version": "0.1.0",
   "obs_generated_rpm_release": "13.1",
-  "build_succeeded": true,
-  "tests_passed": 33,
+  "public_repo": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/",
+  "primary_href": "repodata/b3b551350c81885befee4c93d1afcc4d497580d6d1e3417e6c6b85dc9ad6ec973a76e0cc497cf774f97439b6c9ae8196d4325e4f34c8f3bbf244a59a3f2d9b1a-primary.xml.gz",
+  "primary_compressed_and_open_checksum_verified": true,
+  "packages": [
+    {
+      "name": "access-os-config-wm",
+      "filename": "access-os-config-wm-0.1.0-13.1.noarch.rpm",
+      "public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-0.1.0-13.1.noarch.rpm",
+      "repodata_checksum_verified": true,
+      "sha256": "d20fbac3003124a8861d0bc82bd0dc703503158731cef6576ad57f56c7bfebd5"
+    },
+    {
+      "name": "access-os-config-wm-branding-access-os",
+      "filename": "access-os-config-wm-branding-access-os-0.1.0-13.1.noarch.rpm",
+      "public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-branding-access-os-0.1.0-13.1.noarch.rpm",
+      "repodata_checksum_verified": true,
+      "sha256": "421a1a51e384ec11be681f2775a89f7b4d9e7cbe9686fde4e376017a4a4485ae"
+    }
+  ],
+  "status": "published and public RPM verified",
+  "public_verification": true,
+  "download": {
+    "at": "2026-12-29T22:37:35.688845+00:00",
+    "public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-0.1.0-13.1.noarch.rpm",
+    "resolved_url": "https://downloadcontentcdn.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-0.1.0-13.1.noarch.rpm",
+    "size": 1087993,
+    "branding": {
+      "public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-branding-access-os-0.1.0-13.1.noarch.rpm",
+      "resolved_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-branding-access-os-0.1.0-13.1.noarch.rpm",
+      "size": 13889
+    }
+  },
+  "main_payload": {
+    "rpm": "access-os-config-wm-0.1.0-13.1.noarch.rpm",
+    "rpm_sha256": "d20fbac3003124a8861d0bc82bd0dc703503158731cef6576ad57f56c7bfebd5",
+    "version": "0.1.0",
+    "release": "13.1",
+    "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/997549e0f9fc0969258643ed445ea0c0-access-os-config-wm",
+    "checks": {
+      "usr/libexec/access-os-waytray-supervise": {
+        "sha256": "3d2642027304aec8d3155123d218348f5a8258aa101c3dd620c78cbe4e2c26e0",
+        "size": 2693,
+        "upstream": "wm-hyprland/usr/libexec/access-os-waytray-supervise",
+        "exact_bytes": true,
+        "mode": "0755"
+      },
+      "usr/share/access-os/wm/migrations/2026122901-ocean-gsettings-repair.sh": {
+        "sha256": "7cbe67c7977840c264320b7bd2fc7ee7ee94b82ec0edc88ca43d765d4a9b7631",
+        "size": 2607,
+        "upstream": "wm/usr/share/access-os/wm/migrations/2026122901-ocean-gsettings-repair.sh",
+        "exact_bytes": true,
+        "mode": "0755"
+      },
+      "usr/share/access-os/wm-hyprland/migrations/2026122901-ocean-gsettings-repair.sh": {
+        "sha256": "37c2ebb95bc526b8c12ee66b8efc444313936d350b700f96419565a9693c0022",
+        "size": 2606,
+        "upstream": "wm-hyprland/usr/share/access-os/wm-hyprland/migrations/2026122901-ocean-gsettings-repair.sh",
+        "exact_bytes": true,
+        "mode": "0755"
+      },
+      "usr/share/access-os/wm-hyprland/migrations/2026122902-fix-autostart-login-sound.sh": {
+        "sha256": "e318efcf6253ab56e625d0e352d91f544e5fd7ac0fd440904dac0f5adad5aece",
+        "size": 3832,
+        "upstream": "wm-hyprland/usr/share/access-os/wm-hyprland/migrations/2026122902-fix-autostart-login-sound.sh",
+        "exact_bytes": true,
+        "mode": "0755"
+      },
+      "usr/share/access-os/wm-hyprland/migrations/2026122903-fix-waytray-relaunch.sh": {
+        "sha256": "f605df0992a774aa7cf0c212e25a1bac31a251c1cf7529da6d6f2d00f241ecb2",
+        "size": 4080,
+        "upstream": "wm-hyprland/usr/share/access-os/wm-hyprland/migrations/2026122903-fix-waytray-relaunch.sh",
+        "exact_bytes": true,
+        "mode": "0755"
+      }
+    },
+    "changed_existing": [
+      "usr/etc/skel/.config/hypr/accessos/autostart.lua",
+      "usr/share/access-os/wm-hyprland/defaults/hypr/accessos/autostart.lua"
+    ],
+    "removed": [],
+    "added": [
+      "usr/libexec/access-os-waytray-supervise",
+      "usr/share/access-os/wm-hyprland/migrations/2026122901-ocean-gsettings-repair.sh",
+      "usr/share/access-os/wm-hyprland/migrations/2026122902-fix-autostart-login-sound.sh",
+      "usr/share/access-os/wm-hyprland/migrations/2026122903-fix-waytray-relaunch.sh",
+      "usr/share/access-os/wm/migrations/2026122901-ocean-gsettings-repair.sh"
+    ],
+    "old_file_modes_owners_flags_unchanged": true,
+    "scriptlets_unchanged": true,
+    "old_regular_files": 60,
+    "new_regular_files": 65
+  },
+  "branding_payload": {
+    "headers": {
+      "name": "access-os-config-wm-branding-access-os",
+      "version": "0.1.0",
+      "release": "13.1",
+      "arch": "noarch",
+      "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/997549e0f9fc0969258643ed445ea0c0-access-os-config-wm"
+    },
+    "regular_files_unchanged": 4,
+    "file_modes_owners_flags_unchanged": true
+  },
+  "build_tests_passed": 33,
   "rpmlint": {
+    "packages": 3,
     "errors": 0,
     "warnings": 0,
     "filtered": 20,
     "badness": 0
   },
-  "public_verification": false,
-  "previous_public_rpm": "access-os-config-wm-0.1.0-12.1.noarch.rpm",
-  "previous_public_parity": 10,
-  "expected_public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-0.1.0-13.1.noarch.rpm",
-  "built_rpm_verification": "evidence-release12/build-access-os-config-wm-0.1.0-13.1.noarch.rpm.verification.json",
-  "publication_blocker": "Repository building unrelated Factory-triggered rebuilds; new public URL HTTP 404 as of 2026-12-29 22:12 UTC; no unrelated flags changed."
+  "installed_session_runtime_tested": false
 }

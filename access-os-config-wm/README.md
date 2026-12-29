@@ -53,8 +53,14 @@ files, no removals, only two existing autostart files changed. Existing file
 modes, owners, flags and scriptlets match. This is not an installed-session,
 Orca, accessibility, audio, or real unlock acceptance test.
 
-Public verification is tracked separately in `PUBLICATION.json`; build success
-alone is not publication. See `evidence-release12/` for raw build/rpmlint logs,
+Both actual public noarch RPMs were downloaded on 2026-12-29 at 22:37 UTC.
+Public headers match 0.1.0-13.1 and the current-source DISTURL. All five new
+files were byte-compared again against the pin, and prior-payload preservation
+checks passed again on the public RPM. Repomd-to-compressed/open-primary and
+primary-to-binary RPM checksums passed; source entries were excluded.
+Publication was delayed by unrelated repository rebuilds; no project flags
+were altered. `PUBLICATION.json` records public URLs, hashes and payload proof.
+Build success alone was not treated as publication. See `evidence-release12/` for raw build/rpmlint logs,
 source records, archive proof, preflight logs and verifier scripts. Older
 evidence directories and records remain historical. Verifier paths refer to
 `/home/hermes/release12-work`; adapt when rerunning elsewhere.
