@@ -1,76 +1,67 @@
 # piper-tts — OBS packaging for Access OS
 
-Packaging record for the `piper-tts` RPM in the OBS project
-[home:Boo15mario:AccessOS](https://build.opensuse.org/package/show/home:Boo15mario:AccessOS/piper-tts),
-built for `openSUSE_Tumbleweed` (x86_64).
+Piper 1.9.3 for home:Boo15mario:AccessOS/openSUSE_Tumbleweed, x86_64.
+Authored as Boo15mario. OBS revision 7, source MD5
+90c0f20078ee9b01ef8a7404a2c24694.
 
-- Package: **piper-tts 1.4.2-1**, GPL-3.0-or-later
-- OBS build: **not yet submitted** — staged 2026-12-22, upload-ready.
-  No authenticated OBS route was available to the staging session
-  (osc has no credentials configured; the Dec 21 branding upload
-  went through Alek's signed-in web UI). Upload via the signed-in
-  browser or an authenticated `osc commit` of this directory.
-- What it is: the Piper TTS engine (OHF-Voice/piper1-gpl 1.4.2),
-  providing /usr/bin/piper. This is the package the Tumbleweed
-  image's `piper-tts` entry and the piper-voice-en-us package's
-  Requires both name. Ported from Fedora's python-piper-tts 1.4.2
-  (a Fedora project spec, not a Boo15mario one).
+## Adaptation
 
-## What was verified at staging time (2026-12-22)
+The upstream module/data now lives under src/piper_tts. Both /usr/bin/piper
+and /usr/bin/piper-tts are installed, together with the deprecated piper
+compatibility Python module. Python 3.14 and the existing mandatory runtime
+dependency set remain unchanged.
 
-- Every BuildRequires and Requires was checked against live
-  Tumbleweed oss metadata: cmake, ninja, gcc-c++, espeak-ng-devel,
-  python314-devel/-pip/-setuptools/-scikit-build/-wheel,
-  python314-onnxruntime (1.32.0) and python314-pathvalidate all
-  exist. The feared onnxruntime gap does not exist — Tumbleweed
-  ships it (the Dec 20 mapping predates its arrival).
-- Source0 is upstream's **GitHub** v1.4.2 archive: the PyPI sdist
-  omits src/piper/espeakbridge.c and the top-level CMakeLists.txt
-  and cannot build the bridge. The GitHub archive is byte-size
-  identical to the source home:gladiac/python-piper-tts builds
-  successfully on OBS (4,836,381 bytes).
-- The spec parses clean (`rpmspec -P`), and
-  `piper-tts-system-espeak-ng.patch` applies cleanly (`patch -p1`,
-  dry-run + real apply) to a pristine extract.
+The refreshed CMake patch uses pkg-config's imported system espeak-ng target
+instead of downloading/building a private static library. It locates either
+/usr/share/espeak-ng-data or openSUSE's versioned directory. The spec stages
+the same data before setup.py enumerates package_data.
 
-## The one untested piece: the espeak-ng patch
+Upstream's private espeak source-patching machinery is removed together with
+ExternalProject: its Kyrgyz/Uzbek/Assamese/Odia/Bengali dictionary changes
+are not applied to system espeak/data, and Windows-only private-library
+patches do not apply. This deliberately retains the previous distro-system
+espeak policy; it is not a claim of parity with upstream's private dictionary
+fixes. No system espeak package is changed.
 
-Upstream's CMakeLists clones espeak-ng from git and builds a
-private static copy at build time (ExternalProject) — impossible
-in OBS's no-network builders. `piper-tts-system-espeak-ng.patch`
-(authored for Access OS, in this folder) removes the
-ExternalProject, finds the system espeak-ng via pkg-config, links
-the bridge against it, and copies espeak-ng-data from the system
-package. It is authored against the real file and applies
-cleanly, but it has **not been build-tested** — no OBS upload was
-possible when this was staged, and the staging VM lacks the
-Tumbleweed toolchain. First-build watch items: the pkg-config
-module name (`espeak-ng`, from espeak-ng-devel), and whether
-scikit-build's wheel step picks up the cmake-copied
-espeak-ng-data directory as upstream's own CI flow does.
+The complete GitHub API archive has top-level directory
+OHF-Voice-piper1-gpl-1b1c60c, used literally in %setup.
+Source archive SHA256:
+ad463b08f44903a009fee3a1ab8e96cdc4beabbd99720a15a8ec9684c132b9f4
 
-Reference: home:gladiac/python-piper-tts on OBS builds this same
-upstream version successfully with a proven 21 KB
-piper1-fix-distro-install.patch. If the first build of this spec
-fails in the CMake step, branching or copying that package's
-patch is the fastest fallback.
+## Verified publication
 
-## Design choices in the spec
+OBS build succeeded; all committed source bytes were read back at revision 7.
+Public repository RPM downloaded and repository metadata/RPM checksums verified:
+https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/x86_64/piper-tts-1.9.3-1.1.x86_64.rpm
 
-- Package name `piper-tts` (not Fedora's python3-piper-tts): the
-  name the KIWI image uses.
-- Targets Tumbleweed's primary Python (3.14) directly instead of
-  the singlespec macros; a Python flavour bump is a one-line edit,
-  the same cadence as muse-cli's wheel retargets.
-- speech-dispatcher wiring lives in the image's config.sh (as on
-  Fedora), not in this package.
+RPM header is 1.9.3-1.1 and DISTURL identifies the revision 7 source MD5.
+Payload confirms both console commands, piper_tts/espeakbridge.so and
+piper_tts/espeak-ng-data/en_dict. ELF DT_NEEDED confirms libespeak-ng.so.1.
 
-## Sources
+The build is not lint-clean: rpmlint reports 49 errors, 14 warnings,
+13 filtered (98 badness), including bytecode/source mtime inconsistencies,
+training-module shebangs, shipped espeakbridge.c, duplicate entry points and
+macro/no-check warnings. OBS accepts the build. No checks suppressed or
+unrelated packaging cleanup included in this adaptation.
 
-Complete in this folder: spec, patch, and the upstream tarball.
+## Capture-level runtime proof
 
-| Source | sha256 |
-|---|---|
-| piper-tts.spec | 62117d92649ada0a514420be3ca34141597b952b2431eddd522c6f2b7de268f6 |
-| piper-tts-system-espeak-ng.patch | 405c6f376dc67546f36da7a039e4e3485ef1440a46171f4b9aac20cf713403ee |
-| piper1-gpl-1.4.2.tar.gz | 8a9c5a1d9e09b899ad87a8033de5909c174ff5faae93c9cf32c696d890e60d12 |
+Executed the published RPM's piper-tts script/modules/bridge/data in a
+disposable Python 3.14.9 venv inside bubblewrap on hermes-boo (read-only host
+root, isolated network/PID/IPC/UTS). Used venv ONNX Runtime 1.32.0 and Debian's
+system libespeak-ng.so.1; this is not a full installed Tumbleweed test.
+
+Voice came from the public Access OS
+piper-voice-en-us-joe-medium-1.0-1.1.noarch.rpm. Its config declares Piper
+1.5.0 and vowel clusters. Synthesis exited 0 and produced mono 22050-Hz
+PCM16 WAV: 10.4489795918 seconds, normalized RMS 0.0943858747
+(-20.50186 dBFS), peak 0.9999694824 (-0.000265 dBFS). Capture-level only,
+not ear-verified or transcribed. No permanent host installation.
+
+## Fedora ownership
+
+Piper engine is Fedora-base only, not Boo15mario COPR packaging. Both current
+access-copr branches, the COPR project package inventory and published
+Fedora 43/44/45 metadata were inspected. They contain voice packages but no
+standalone engine recipe/build. Fedora 45 supplies python3-piper-tts from
+python-piper-tts. No access-copr changes or COPR submission were needed.

@@ -1,18 +1,15 @@
 Name:           piper-tts
-Version:        1.4.2
-Release:        4
+Version:        1.9.3
+Release:        1
 Summary:        Fast and local neural text-to-speech engine (Piper)
 
 # piper1-gpl is GPL-3.0-or-later (upstream COPYING / setup.py).
 License:        GPL-3.0-or-later
 URL:            https://github.com/OHF-Voice/piper1-gpl
 
-# Upstream's GitHub source archive for v1.4.2. The PyPI sdist of
-# the same version omits src/piper/espeakbridge.c and the top-level
-# CMakeLists.txt, so it cannot build the espeak bridge; the GitHub
-# archive is the complete source. sha256:
-#   8a9c5a1d9e09b899ad87a8033de5909c174ff5faae93c9cf32c696d890e60d12
-Source0:        piper1-gpl-1.4.2.tar.gz
+# Complete upstream GitHub v1.9.3 archive (root OHF-Voice-piper1-gpl-1b1c60c).
+# sha256: ad463b08f44903a009fee3a1ab8e96cdc4beabbd99720a15a8ec9684c132b9f4
+Source0:        piper1-gpl-1.9.3.tar.gz
 # Use the system espeak-ng instead of upstream's CMake
 # ExternalProject, which clones espeak-ng from git at build time
 # (OBS builders have no network). Authored for Access OS; see the
@@ -68,35 +65,35 @@ piper1-gpl continuation of rhasspy/piper, by the Open Home
 Foundation). It phonemizes with espeak-ng and synthesizes with
 ONNX Runtime, entirely offline.
 
-This package builds upstream 1.4.2 for Python 3.14 and provides
-/usr/bin/piper. Voice models are separate: Access OS ships the
+This package builds upstream 1.9.3 for Python 3.14 and provides
+/usr/bin/piper and /usr/bin/piper-tts. Voice models are separate: Access OS ships the
 en_US Ryan (high) voice in the piper-voice-en-us package.
 
 This package is built for Access OS, based on openSUSE. It is not
 provided or supported by the openSUSE project.
 
 %prep
-%setup -q -n piper1-gpl-1.4.2
+%setup -q -n OHF-Voice-piper1-gpl-1b1c60c
 %patch -P 0 -p1
 
 %build
 # setup.py freezes its package_data file list when it is parsed
-# (it rglobs src/piper/espeak-ng-data), but that directory only
+# (it rglobs src/piper_tts/espeak-ng-data), but that directory only
 # comes into existence when CMake's copy_espeak_ng_data target
 # runs during the build -- too late for the list, so a wheel
 # built from the bare upstream tree silently contains no
 # espeak-ng data (and piper needs its bundled copy at runtime:
-# piper/phonemize_espeak.py points espeak-ng at it). Stage the
+# piper_tts/phonemize_espeak.py points espeak-ng at it). Stage the
 # system data into the source tree first, with the same lookup
 # the CMake patch uses (plain directory, else the versioned
 # one Tumbleweed ships); the CMake copy then just re-copies
 # identical content.
-if [ ! -d src/piper/espeak-ng-data ]; then
+if [ ! -d src/piper_tts/espeak-ng-data ]; then
     data_dir=/usr/share/espeak-ng-data
     if [ ! -d "$data_dir" ]; then
         data_dir=$(ls -d /usr/share/espeak-ng-data-* 2>/dev/null | head -n 1)
     fi
-    cp -r "$data_dir" src/piper/espeak-ng-data
+    cp -r "$data_dir" src/piper_tts/espeak-ng-data
 fi
 # scikit-build drives CMake, which compiles the espeakbridge
 # module (limited API, cp39-abi3) against the system espeak-ng.
@@ -106,15 +103,23 @@ python3.14 -m pip wheel --no-build-isolation --no-deps \
 %install
 python3.14 -m pip install --no-index --no-deps \
     --root %{buildroot} --prefix %{_prefix} \
-    dist/piper_tts-1.4.2-*.whl
+    dist/piper_tts-%{version}-*.whl
 
 %files
 %license COPYING
 %{_bindir}/piper
+%{_bindir}/piper-tts
 %{_libdir}/python3*/site-packages/piper/
+%{_libdir}/python3*/site-packages/piper_tts/
 %{_libdir}/python3*/site-packages/piper_tts-*.dist-info/
 
 %changelog
+* Mon Dec 28 2026 Boo15mario <bala.alek@gmail.com> - 1.9.3-1
+- Adapt the system-espeak-ng CMake patch to upstream 1.9.3;
+  retain shared system linkage and offline system data staging.
+- Stage data under piper_tts, install both console entry points,
+  and retain the deprecated piper compatibility module.
+
 * Tue Dec 22 2026 Alek Don Balaberda <alek@boo15mario.com> - 1.4.2-4
 - Drop the interpreter-queried platlib from %files: in the OBS
   build environment sysconfig.get_path('platlib') returns a
