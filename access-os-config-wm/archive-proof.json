@@ -1,6 +1,7 @@
 {
-  "fedora_commit": "8bad01794a40152a317c4e3443a064106f99d24c",
-  "all_archive_file_bytes_match_pinned_git_tree": true,
-  "file_count": 296,
-  "archive_sha256": "719953c436841f8cc5ccea87858a23bda72ce043fc97da84f03a54e1328dcddf"
+  "commit": "4ad364061e162020d4d5e12c94babbbcdeb5ccc5",
+  "archive": "access-os-config-release12-4ad3640.tar.gz",
+  "sha256": "de2f53fd7390575785686c907884075e491fe7713332f3743130d2ccbd339ffc",
+  "files_exact_bytes": 304,
+  "prefix": "release10/"
 }

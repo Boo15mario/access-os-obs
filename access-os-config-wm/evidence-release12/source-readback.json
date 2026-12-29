@@ -1,0 +1,58 @@
+{
+  "revision": 13,
+  "srcmd5": "997549e0f9fc0969258643ed445ea0c0",
+  "files": {
+    "access-os-config-release12-4ad3640.tar.gz": {
+      "sha256": "de2f53fd7390575785686c907884075e491fe7713332f3743130d2ccbd339ffc",
+      "size": 2906408
+    },
+    "access-os-config-wm-0.1.0.tar.gz": {
+      "sha256": "7af9cdee2f42c98d8a90cdc2b96167203610c52c9bc2c72958385091136b4fe2",
+      "size": 1052288
+    },
+    "access-os-config-wm-release10-suse.patch": {
+      "sha256": "8d413526b1dc3e6f5d7f22e8b29b1f83252a79c025384f032b6d829cc3a7dd76",
+      "size": 7013
+    },
+    "access-os-config-wm-runtime.patch": {
+      "sha256": "b2c410c75b20ed30d13e101392145bb45841e312e07f05b5e5e3158bae4a452f",
+      "size": 4318
+    },
+    "access-os-config-wm-session.patch": {
+      "sha256": "fd8d5dfb6eb64899a96e5ac24d833e158ec1d7dc633dca7cf01915645ee02e35",
+      "size": 11889
+    },
+    "access-os-config-wm-suse.patch": {
+      "sha256": "fa97439038374411ed61c15d7687b4b4363c59cc448a61144b987fb4ff243837",
+      "size": 823
+    },
+    "access-os-config-wm.changes": {
+      "sha256": "ed7c4a8041bfa05a4123647009a2d6d4c70ed135184e84a12365d34954afa5d0",
+      "size": 4462
+    },
+    "access-os-config-wm.spec": {
+      "sha256": "4a62e27cbaab90deea66189f3672774a5bd991dcc906951592169cdbe5d59b7a",
+      "size": 15024
+    },
+    "test-integration.py": {
+      "sha256": "f92f9f78efe8cf9c0068bfcf664b6a09ba5f8833b69fbb04fcc39a5025b0f21b",
+      "size": 5108
+    },
+    "test-release10.py": {
+      "sha256": "ceb326b9b8cb4b02bd3c5c332b51034f0e8fe4b104973612004a0b503937e841",
+      "size": 3873
+    },
+    "test-release12.py": {
+      "sha256": "27e93e8f45d23cdf74df67de4f7146f8078b8fd8c0c20736f83764ff60467d82",
+      "size": 11654
+    },
+    "test-release89.py": {
+      "sha256": "4efb9acd108c97a66811371bfb3b4ce35f7f25121011520c8012d4957034057f",
+      "size": 11147
+    },
+    "test-release9.py": {
+      "sha256": "c1f339a62664af789b9bdd9381666540565f44052a0a0cda26ec5090ed839677",
+      "size": 7485
+    }
+  }
+}

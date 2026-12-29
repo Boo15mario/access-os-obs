@@ -1,93 +1,87 @@
 {
   "obs_project": "home:Boo15mario:AccessOS",
   "obs_package": "access-os-config-wm",
-  "obs_revision": "12",
-  "obs_srcmd5": "36b86ecb107185c4d395c72c631dc737",
-  "fedora_commit": "732567e79b4cd4802ced030aa16f2c913bd763c1",
-  "fedora_release": "10 (including Releases 5 through 9)",
+  "obs_revision": "13",
+  "obs_srcmd5": "997549e0f9fc0969258643ed445ea0c0",
+  "fedora_commit": "4ad364061e162020d4d5e12c94babbbcdeb5ccc5",
+  "fedora_release": "12 (includes Release 11 carry-forward)",
   "source_files": [
     {
-      "name": "access-os-config-release10-732567e.tar.gz",
-      "size": 2897430,
-      "md5": "78251e69c8d4e2c800b2d850e6ff74cf",
-      "sha256": "c68c810ac037dcf85bb53939bfbebd84b32b93edbffa844f9fed0c65321cce1c",
+      "name": "access-os-config-release12-4ad3640.tar.gz",
+      "sha256": "de2f53fd7390575785686c907884075e491fe7713332f3743130d2ccbd339ffc",
+      "size": 2906408,
       "remote_bytes_equal": true
     },
     {
       "name": "access-os-config-wm-0.1.0.tar.gz",
-      "size": 1052288,
-      "md5": "ac2f8488d9569db11bff282af4343cba",
       "sha256": "7af9cdee2f42c98d8a90cdc2b96167203610c52c9bc2c72958385091136b4fe2",
+      "size": 1052288,
       "remote_bytes_equal": true
     },
     {
       "name": "access-os-config-wm-release10-suse.patch",
-      "size": 7013,
-      "md5": "c521b9960fed18386f86620ad2fb4932",
       "sha256": "8d413526b1dc3e6f5d7f22e8b29b1f83252a79c025384f032b6d829cc3a7dd76",
+      "size": 7013,
       "remote_bytes_equal": true
     },
     {
       "name": "access-os-config-wm-runtime.patch",
-      "size": 4318,
-      "md5": "3e925e1ae283a7e13699ce13d959a9c7",
       "sha256": "b2c410c75b20ed30d13e101392145bb45841e312e07f05b5e5e3158bae4a452f",
+      "size": 4318,
       "remote_bytes_equal": true
     },
     {
       "name": "access-os-config-wm-session.patch",
-      "size": 11889,
-      "md5": "bafa5e350578dbf73d9a117a7f2bb4e5",
       "sha256": "fd8d5dfb6eb64899a96e5ac24d833e158ec1d7dc633dca7cf01915645ee02e35",
+      "size": 11889,
       "remote_bytes_equal": true
     },
     {
       "name": "access-os-config-wm-suse.patch",
-      "size": 823,
-      "md5": "5b21390d86088dd3a18958303a8b9a40",
       "sha256": "fa97439038374411ed61c15d7687b4b4363c59cc448a61144b987fb4ff243837",
+      "size": 823,
       "remote_bytes_equal": true
     },
     {
       "name": "access-os-config-wm.changes",
-      "size": 3884,
-      "md5": "e585f14e66bada6dcbb805a4a6e898b6",
-      "sha256": "45c04d6f5f614f03d617431e7dd1dcc288ba2d22b2b8499767cdaf9c5ec9592a",
+      "sha256": "ed7c4a8041bfa05a4123647009a2d6d4c70ed135184e84a12365d34954afa5d0",
+      "size": 4462,
       "remote_bytes_equal": true
     },
     {
       "name": "access-os-config-wm.spec",
-      "size": 12827,
-      "md5": "91aa794b5afc2756b834f49a89bc5806",
-      "sha256": "7ef32c590b7f70d73fc50851f96f13dc1ce64e125f9fa3466d2a56580e4236a3",
+      "sha256": "4a62e27cbaab90deea66189f3672774a5bd991dcc906951592169cdbe5d59b7a",
+      "size": 15024,
       "remote_bytes_equal": true
     },
     {
       "name": "test-integration.py",
-      "size": 5108,
-      "md5": "2aa4480efbb0e45304554388fdc2cbf8",
       "sha256": "f92f9f78efe8cf9c0068bfcf664b6a09ba5f8833b69fbb04fcc39a5025b0f21b",
+      "size": 5108,
       "remote_bytes_equal": true
     },
     {
       "name": "test-release10.py",
-      "size": 3873,
-      "md5": "1f631456ec33ef7c668c68b5751ae9b9",
       "sha256": "ceb326b9b8cb4b02bd3c5c332b51034f0e8fe4b104973612004a0b503937e841",
+      "size": 3873,
+      "remote_bytes_equal": true
+    },
+    {
+      "name": "test-release12.py",
+      "sha256": "27e93e8f45d23cdf74df67de4f7146f8078b8fd8c0c20736f83764ff60467d82",
+      "size": 11654,
       "remote_bytes_equal": true
     },
     {
       "name": "test-release89.py",
-      "size": 10883,
-      "md5": "8d9159f7f3c7b318fc657f1f035dcf66",
-      "sha256": "9ec5ec1ad318b05c5cc5bb82870b03a47f10dafe7bbec6a89121f68fc4e8f0b0",
+      "sha256": "4efb9acd108c97a66811371bfb3b4ce35f7f25121011520c8012d4957034057f",
+      "size": 11147,
       "remote_bytes_equal": true
     },
     {
       "name": "test-release9.py",
-      "size": 7485,
-      "md5": "33fa4ba68882cd68db28c9eee0d7c3b0",
       "sha256": "c1f339a62664af789b9bdd9381666540565f44052a0a0cda26ec5090ed839677",
+      "size": 7485,
       "remote_bytes_equal": true
     }
   ]

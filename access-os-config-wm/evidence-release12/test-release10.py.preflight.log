@@ -1,0 +1,10 @@
+test_already_ocean (__main__.Ocean.test_already_ocean) ... ok
+test_existing_explicit_freedesktop_ini_preserved (__main__.Ocean.test_existing_explicit_freedesktop_ini_preserved) ... ok
+test_merge_existing (__main__.Ocean.test_merge_existing) ... ok
+test_missing (__main__.Ocean.test_missing) ... ok
+test_user_theme_preserved (__main__.Ocean.test_user_theme_preserved) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.289s
+
+OK

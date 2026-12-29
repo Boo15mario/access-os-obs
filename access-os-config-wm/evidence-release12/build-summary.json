@@ -1,0 +1,21 @@
+{
+  "source": "997549e0f9fc0969258643ed445ea0c0",
+  "rpm_release": "13.1",
+  "tests": 33,
+  "rpmlint": {
+    "packages": 3,
+    "errors": 0,
+    "warnings": 0,
+    "filtered": 20,
+    "badness": 0
+  },
+  "branding_regular_files_unchanged": 4,
+  "main_old_regular_files": 60,
+  "main_new_regular_files": 65,
+  "main_removed": 0,
+  "main_existing_changed": [
+    "usr/etc/skel/.config/hypr/accessos/autostart.lua",
+    "usr/share/access-os/wm-hyprland/defaults/hypr/accessos/autostart.lua"
+  ],
+  "real_session_runtime_not_tested": true
+}

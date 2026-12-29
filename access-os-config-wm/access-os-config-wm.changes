@@ -1,4 +1,14 @@
 -------------------------------------------------------------------
+Tue Dec 29 22:00:00 UTC 2026 - Boo15mario <alek@boo15mario.com>
+
+- Port Release 12 pinned to 4ad364061e162020d4d5e12c94babbbcdeb5ccc5.
+- Carry Release 11 GSettings repair in both trees and Hyprland login fix.
+- Install waytray supervisor and explicitly enumerate migrations 2026122901,
+  2026122902 and 2026122903 following their actual upstream locations.
+- Keep legacy MiracleWM runtime, branding and SUSE adaptations unchanged.
+- Extend isolated migration/supervisor checks; retain OBS-generated Release.
+
+-------------------------------------------------------------------
 Mon Dec 28 12:00:00 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
 
 - Port Release 10, pinned to 732567e79b4cd4802ced030aa16f2c913bd763c1.
