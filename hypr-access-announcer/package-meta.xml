@@ -1,0 +1,7 @@
+<package name="hypr-access-announcer" project="home:Boo15mario:AccessOS">
+  <title>Hyprland announcer plugin (hypr-access)</title>
+  <description>Access OS hypr-access-announcer 0.1.0: a Hyprland 0.57.2 plugin that speaks window-focus changes and workspace switches through speech-dispatcher. Built against this project's Hyprland 0.57.2 so the plugin loader's header hash matches the shipped compositor.</description>
+  <debuginfo>
+    <enable arch="x86_64" repository="openSUSE_Tumbleweed"/>
+  </debuginfo>
+</package>

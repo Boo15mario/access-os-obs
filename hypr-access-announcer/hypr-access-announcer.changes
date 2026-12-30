@@ -1,0 +1,34 @@
+-------------------------------------------------------------------
+Wed Dec 30 05:05:00 UTC 2026 - Boo15mario <boo15mario@users.noreply.github.com>
+
+- Own the plugin directory in the file list: the post-build
+  filelist check rejected the build because /usr/lib64/hypr-access
+  was owned by no package. The RPM itself built and installed
+  correctly.
+
+-------------------------------------------------------------------
+Wed Dec 30 04:52:00 UTC 2026 - Boo15mario <boo15mario@users.noreply.github.com>
+
+- Drop -Wl,--no-undefined from the shared linker flags: the
+  openSUSE cmake preset sets it, but a Hyprland plugin must leave
+  its compositor symbols undefined for the loader to resolve at
+  load time. First submission failed to link for exactly this
+  reason.
+
+-------------------------------------------------------------------
+Wed Dec 30 04:44:24 UTC 2026 - Boo15mario <boo15mario@users.noreply.github.com>
+
+- Initial package of hypr-access-announcer 0.1.0 for Access OS.
+  Source: Boo15mario/hypr-access v0.1.0 (e571c3f), the Hyprland
+  0.57.2 announcer plugin from the hypr-access project; it speaks
+  window-focus changes and workspace switches through
+  speech-dispatcher. (The v0.1.0 tag was moved from ba60ee0 to
+  e571c3f before anything published: e571c3f makes the install
+  destination follow CMAKE_INSTALL_LIBDIR, without which the
+  plugin landed in /usr/lib instead of /usr/lib64.)
+- Built against this project's hyprland-devel (Hyprland 0.57.2) so
+  the plugin loader's header hash matches the shipped compositor;
+  a plugin built against other headers is rejected at load time.
+- This packaged route replaces hyprpm on Access OS images: the WM
+  image ships hyprpm without git, a toolchain, or headers, so the
+  plugin is shipped prebuilt like the rest of the stack.
