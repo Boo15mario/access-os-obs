@@ -1,15 +1,15 @@
 {
   "obs_project": "home:Boo15mario:AccessOS",
   "obs_package": "access-os-config-wm",
-  "obs_revision": "13",
-  "obs_srcmd5": "997549e0f9fc0969258643ed445ea0c0",
-  "fedora_commit": "4ad364061e162020d4d5e12c94babbbcdeb5ccc5",
-  "fedora_release": "12 (includes Release 11 carry-forward)",
+  "obs_revision": "14",
+  "obs_srcmd5": "dedfa964e503cf11aa77f0181b176365",
+  "fedora_commit": "d95a758f7773ba35601779eef4a289cdf322500e",
+  "fedora_release": "13",
   "source_files": [
     {
-      "name": "access-os-config-release12-4ad3640.tar.gz",
-      "sha256": "de2f53fd7390575785686c907884075e491fe7713332f3743130d2ccbd339ffc",
-      "size": 2906408,
+      "name": "access-os-config-release13-d95a758.tar.gz",
+      "sha256": "5e2c37c9e4e4fd7c1dd38aeac0b7867c268807e0af689953c808695ef85f6b4a",
+      "size": 2914618,
       "remote_bytes_equal": true
     },
     {
@@ -44,14 +44,14 @@
     },
     {
       "name": "access-os-config-wm.changes",
-      "sha256": "ed7c4a8041bfa05a4123647009a2d6d4c70ed135184e84a12365d34954afa5d0",
-      "size": 4462,
+      "sha256": "19d159333741ebfad9c7a5f92fb6a1e8fc51aea3950e76310fc93f97fcaa4019",
+      "size": 4970,
       "remote_bytes_equal": true
     },
     {
       "name": "access-os-config-wm.spec",
-      "sha256": "4a62e27cbaab90deea66189f3672774a5bd991dcc906951592169cdbe5d59b7a",
-      "size": 15024,
+      "sha256": "03c6c09e61b45de50fb467376000ad02d94fc77c7c1332dfe128a4e6d35c1310",
+      "size": 15481,
       "remote_bytes_equal": true
     },
     {
@@ -73,9 +73,15 @@
       "remote_bytes_equal": true
     },
     {
+      "name": "test-release13.py",
+      "sha256": "012bbe235103d80114c0d466c06b56e4fdabd9e8ea76accbc77682f84398717a",
+      "size": 8259,
+      "remote_bytes_equal": true
+    },
+    {
       "name": "test-release89.py",
-      "sha256": "4efb9acd108c97a66811371bfb3b4ce35f7f25121011520c8012d4957034057f",
-      "size": 11147,
+      "sha256": "2457ea2afdb4ec9f75a5af69dc468a17aa61aec413331c14951b2e50fa2b759b",
+      "size": 11221,
       "remote_bytes_equal": true
     },
     {

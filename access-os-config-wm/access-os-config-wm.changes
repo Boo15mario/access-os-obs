@@ -1,4 +1,13 @@
 -------------------------------------------------------------------
+Wed Dec 30 16:20:00 UTC 2026 - Boo15mario <alek@boo15mario.com>
+
+- Add Release 13 parity pinned to d95a758f7773ba35601779eef4a289cdf322500e.
+- Default packaged announcer via serialized plugin IPC, idempotent load and
+  read-back; explicitly install/own loader and migration 2026123001.
+- Test duplicate/concurrent loads, IPC failures, exact backup preservation,
+  migration pending/done semantics. Preserve SUSE base and GNOME zero drift.
+
+-------------------------------------------------------------------
 Tue Dec 29 22:00:00 UTC 2026 - Boo15mario <alek@boo15mario.com>
 
 - Port Release 12 pinned to 4ad364061e162020d4d5e12c94babbbcdeb5ccc5.

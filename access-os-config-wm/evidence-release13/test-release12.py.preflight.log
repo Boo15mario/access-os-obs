@@ -1,0 +1,10 @@
+test_gsettings_repair_and_failures_both_trees (__main__.Release12.test_gsettings_repair_and_failures_both_trees) ... ok
+test_login_and_waytray_pristine_upgrade_chain (__main__.Release12.test_login_and_waytray_pristine_upgrade_chain) ... ok
+test_new_payload_exact_bytes_mode_and_syntax (__main__.Release12.test_new_payload_exact_bytes_mode_and_syntax) ... ok
+test_supervisor_duplicate_and_unlock_relaunch (__main__.Release12.test_supervisor_duplicate_and_unlock_relaunch) ... ok
+test_waytray_migration_modified_missing_and_idempotent (__main__.Release12.test_waytray_migration_modified_missing_and_idempotent) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.251s
+
+OK

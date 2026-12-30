@@ -180,9 +180,9 @@ class Release89(unittest.TestCase):
         self.assertEqual(self.binding.read_bytes(),modified.replace(b'waynotify-panel',b'waynotify-client').replace(b'wayclip-panel',b'wayclip'))
         self.assertEqual(self.backups()[0].read_bytes(),modified)
         done=self.home/'state/access-os/wm-hyprland/migrations.done'
-        self.assertEqual(done.read_text(),MIG+'\n2026122801-ocean-sound-theme.sh\n2026122901-ocean-gsettings-repair.sh\n2026122902-fix-autostart-login-sound.sh\n2026122903-fix-waytray-relaunch.sh\n')
+        self.assertEqual(done.read_text(),MIG+'\n2026122801-ocean-sound-theme.sh\n2026122901-ocean-gsettings-repair.sh\n2026122902-fix-autostart-login-sound.sh\n2026122903-fix-waytray-relaunch.sh\n2026123001-hypr-access-autostart.sh\n')
         self.run_script(self.lib/'access-os-hyprland-seed')
-        self.assertEqual(done.read_text(),MIG+'\n2026122801-ocean-sound-theme.sh\n2026122901-ocean-gsettings-repair.sh\n2026122902-fix-autostart-login-sound.sh\n2026122903-fix-waytray-relaunch.sh\n')
+        self.assertEqual(done.read_text(),MIG+'\n2026122801-ocean-sound-theme.sh\n2026122901-ocean-gsettings-repair.sh\n2026122902-fix-autostart-login-sound.sh\n2026122903-fix-waytray-relaunch.sh\n2026123001-hypr-access-autostart.sh\n')
         self.assertEqual(len(self.backups()),1)
         self.assertTrue((self.dest/'hyprland.lua').is_file())
         self.assertFalse((self.home/'state/access-os/wm').exists())

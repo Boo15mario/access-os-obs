@@ -1,0 +1,50 @@
+{
+  "rpm": "built.rpm",
+  "sha256": "7a54f34275a026f9c8c499e82df8646fe9801b36d6c06baae23887de2de7afe6",
+  "version": "0.1.0",
+  "release": "14.1",
+  "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/dedfa964e503cf11aa77f0181b176365-access-os-config-wm",
+  "checks": {
+    "usr/libexec/access-os-hypr-access-load": {
+      "sha256": "36a2643dfe9cfb047f3868f12fdb55c890d3910e8f962c8c086f348168dc53bd",
+      "size": 2152,
+      "upstream": "wm-hyprland/usr/libexec/access-os-hypr-access-load",
+      "exact_bytes": true,
+      "mode": "0o755"
+    },
+    "usr/share/access-os/wm-hyprland/migrations/2026123001-hypr-access-autostart.sh": {
+      "sha256": "37dda79279f007800f3adaf0f57a2417aca08e7aa2d7acce6c1c5fae453cdc4d",
+      "size": 2150,
+      "upstream": "wm-hyprland/usr/share/access-os/wm-hyprland/migrations/2026123001-hypr-access-autostart.sh",
+      "exact_bytes": true,
+      "mode": "0o755"
+    },
+    "usr/etc/skel/.config/hypr/accessos/autostart.lua": {
+      "sha256": "a609766f2196211209483bd1a5b0207e1e499eec4ecf1b16916f36372f2b453f",
+      "size": 3071,
+      "upstream": "wm-hyprland/etc/skel/.config/hypr/accessos/autostart.lua",
+      "exact_bytes": true,
+      "mode": "0o644"
+    },
+    "usr/share/access-os/wm-hyprland/defaults/hypr/accessos/autostart.lua": {
+      "sha256": "a609766f2196211209483bd1a5b0207e1e499eec4ecf1b16916f36372f2b453f",
+      "size": 3071,
+      "upstream": "wm-hyprland/usr/share/access-os/wm-hyprland/defaults/hypr/accessos/autostart.lua",
+      "exact_bytes": true,
+      "mode": "0o644"
+    }
+  },
+  "changed_existing": [
+    "usr/etc/skel/.config/hypr/accessos/autostart.lua",
+    "usr/share/access-os/wm-hyprland/defaults/hypr/accessos/autostart.lua"
+  ],
+  "added": [
+    "usr/libexec/access-os-hypr-access-load",
+    "usr/share/access-os/wm-hyprland/migrations/2026123001-hypr-access-autostart.sh"
+  ],
+  "removed": [],
+  "old_file_metadata_unchanged": true,
+  "scriptlets_unchanged": true,
+  "old_regular_files": 65,
+  "new_regular_files": 67
+}

@@ -1,0 +1,14 @@
+test_cli_hotkeys_tree_detection_precedence_and_gui_path (__main__.Release89.test_cli_hotkeys_tree_detection_precedence_and_gui_path) ... ok
+test_cli_migrate_explicit_tree_wins_and_invalid_rejected (__main__.Release89.test_cli_migrate_explicit_tree_wins_and_invalid_rejected) ... ok
+test_daemon_order_and_real_bindings_both_copies (__main__.Release89.test_daemon_order_and_real_bindings_both_copies) ... ok
+test_migration_missing_seeds_all_and_custom_without_dead_untouched (__main__.Release89.test_migration_missing_seeds_all_and_custom_without_dead_untouched) ... ok
+test_migration_modified_only_two_rewrites (__main__.Release89.test_migration_modified_only_two_rewrites) ... ok
+test_migration_pristine_backup_and_idempotence (__main__.Release89.test_migration_pristine_backup_and_idempotence) ... ok
+test_restore_backup_unchanged_files_and_reload_guidance (__main__.Release89.test_restore_backup_unchanged_files_and_reload_guidance) ... ok
+test_runner_tree_state_default_and_once_only (__main__.Release89.test_runner_tree_state_default_and_once_only) ... ok
+test_seed_preserves_custom_then_executes_pending_migration (__main__.Release89.test_seed_preserves_custom_then_executes_pending_migration) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.439s
+
+OK

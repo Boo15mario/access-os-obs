@@ -1,0 +1,8 @@
+{
+  "upstream_commit": "d95a758f7773ba35601779eef4a289cdf322500e",
+  "archive": "access-os-config-release13-d95a758.tar.gz",
+  "sha256": "5e2c37c9e4e4fd7c1dd38aeac0b7867c268807e0af689953c808695ef85f6b4a",
+  "regular_files_exact_git_blobs": 308,
+  "modes_match": true,
+  "prefix": "release10/"
+}

@@ -1,0 +1,12 @@
+test_binding_names_are_valid_xkb_keysyms (__main__.Integration.test_binding_names_are_valid_xkb_keysyms) ... ok
+test_first_login_does_not_reset_unloaded_units (__main__.Integration.test_first_login_does_not_reset_unloaded_units) ... ok
+test_identity_detects_current_process (__main__.Integration.test_identity_detects_current_process) ... ok
+test_lifecycle_stops_stale_target_then_imports_and_starts (__main__.Integration.test_lifecycle_stops_stale_target_then_imports_and_starts) ... ok
+test_only_loaded_failed_components_are_reset (__main__.Integration.test_only_loaded_failed_components_are_reset) ... ok
+test_refuses_non_compositor_parent (__main__.Integration.test_refuses_non_compositor_parent) ... ok
+test_target_and_units (__main__.Integration.test_target_and_units) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.028s
+
+OK

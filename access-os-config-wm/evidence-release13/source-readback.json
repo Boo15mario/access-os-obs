@@ -1,0 +1,66 @@
+{
+  "revision": {
+    "name": "access-os-config-wm",
+    "rev": "14",
+    "vrev": "14",
+    "srcmd5": "dedfa964e503cf11aa77f0181b176365"
+  },
+  "files": {
+    "access-os-config-release13-d95a758.tar.gz": {
+      "sha256": "5e2c37c9e4e4fd7c1dd38aeac0b7867c268807e0af689953c808695ef85f6b4a",
+      "exact_bytes": true
+    },
+    "access-os-config-wm-0.1.0.tar.gz": {
+      "sha256": "7af9cdee2f42c98d8a90cdc2b96167203610c52c9bc2c72958385091136b4fe2",
+      "exact_bytes": true
+    },
+    "access-os-config-wm-release10-suse.patch": {
+      "sha256": "8d413526b1dc3e6f5d7f22e8b29b1f83252a79c025384f032b6d829cc3a7dd76",
+      "exact_bytes": true
+    },
+    "access-os-config-wm-runtime.patch": {
+      "sha256": "b2c410c75b20ed30d13e101392145bb45841e312e07f05b5e5e3158bae4a452f",
+      "exact_bytes": true
+    },
+    "access-os-config-wm-session.patch": {
+      "sha256": "fd8d5dfb6eb64899a96e5ac24d833e158ec1d7dc633dca7cf01915645ee02e35",
+      "exact_bytes": true
+    },
+    "access-os-config-wm-suse.patch": {
+      "sha256": "fa97439038374411ed61c15d7687b4b4363c59cc448a61144b987fb4ff243837",
+      "exact_bytes": true
+    },
+    "access-os-config-wm.changes": {
+      "sha256": "19d159333741ebfad9c7a5f92fb6a1e8fc51aea3950e76310fc93f97fcaa4019",
+      "exact_bytes": true
+    },
+    "access-os-config-wm.spec": {
+      "sha256": "03c6c09e61b45de50fb467376000ad02d94fc77c7c1332dfe128a4e6d35c1310",
+      "exact_bytes": true
+    },
+    "test-integration.py": {
+      "sha256": "f92f9f78efe8cf9c0068bfcf664b6a09ba5f8833b69fbb04fcc39a5025b0f21b",
+      "exact_bytes": true
+    },
+    "test-release10.py": {
+      "sha256": "ceb326b9b8cb4b02bd3c5c332b51034f0e8fe4b104973612004a0b503937e841",
+      "exact_bytes": true
+    },
+    "test-release12.py": {
+      "sha256": "27e93e8f45d23cdf74df67de4f7146f8078b8fd8c0c20736f83764ff60467d82",
+      "exact_bytes": true
+    },
+    "test-release13.py": {
+      "sha256": "012bbe235103d80114c0d466c06b56e4fdabd9e8ea76accbc77682f84398717a",
+      "exact_bytes": true
+    },
+    "test-release89.py": {
+      "sha256": "2457ea2afdb4ec9f75a5af69dc468a17aa61aec413331c14951b2e50fa2b759b",
+      "exact_bytes": true
+    },
+    "test-release9.py": {
+      "sha256": "c1f339a62664af789b9bdd9381666540565f44052a0a0cda26ec5090ed839677",
+      "exact_bytes": true
+    }
+  }
+}

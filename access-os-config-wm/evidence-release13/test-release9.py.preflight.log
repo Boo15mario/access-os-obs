@@ -1,0 +1,11 @@
+test_payload_parity_and_modes (__main__.Release9.test_payload_parity_and_modes) ... ok
+test_syntax (__main__.Release9.test_syntax) ... ok
+test_session_and_release10_autostart (__main__.Release9.test_session_and_release10_autostart) ... ok
+test_seed_missing_only (__main__.Release9.test_seed_missing_only) ... ok
+test_migration_missing_modified_idempotent (__main__.Release9.test_migration_missing_modified_idempotent) ... ok
+test_restore_default_suse_integration (__main__.Release9.test_restore_default_suse_integration) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.083s
+
+OK

@@ -1,0 +1,22 @@
+{
+  "baseline": "4ad364061e162020d4d5e12c94babbbcdeb5ccc5",
+  "release13": "d95a758f7773ba35601779eef4a289cdf322500e",
+  "trees": {
+    "etc": {
+      "before": "c3a9b4b34242c8223f4010ac0f6885628a11bbf7",
+      "after": "c3a9b4b34242c8223f4010ac0f6885628a11bbf7",
+      "identical": true
+    },
+    "usr": {
+      "before": "a1c9421621c6ab46b36f2b4bf576248b67632344",
+      "after": "a1c9421621c6ab46b36f2b4bf576248b67632344",
+      "identical": true
+    },
+    "wm": {
+      "before": "cc1538ae6d9a4d4c16249f2816b42c7478ae9195",
+      "after": "cc1538ae6d9a4d4c16249f2816b42c7478ae9195",
+      "identical": true
+    }
+  },
+  "plain_wm_has_hyprland_files": false
+}

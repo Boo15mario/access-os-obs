@@ -1,9 +1,9 @@
 # Existing SUSE session base: 0b85b0e30103d67ba32b7eb08625e5c7f11e3f12.
-# Additive Fedora Release 5/6/7/8/9/10/11/12 parity: 4ad364061e162020d4d5e12c94babbbcdeb5ccc5.
+# Additive Fedora Release 5/6/7/8/9/10/11/12/13 parity: d95a758f7773ba35601779eef4a289cdf322500e.
 # Fedora R8/R9 port; preserve previous-edition MiracleWM runtime.
 Name:           access-os-config-wm
 Version:        0.1.0
-Release:        12
+Release:        13
 Summary:        Access OS WM session defaults and integration
 # MIT: code/config and login.wav (Boo15mario's own recording).
 # GPL-2.0-only: system-boot.oga and system-shutdown.oga, credited to
@@ -13,11 +13,12 @@ License:        MIT AND GPL-2.0-only
 URL:            https://github.com/Boo15mario/access-os-config
 Source0:        %{name}-%{version}.tar.gz
 Source1:        test-integration.py
-Source2:        access-os-config-release12-4ad3640.tar.gz
+Source2:        access-os-config-release13-d95a758.tar.gz
 Source3:        test-release9.py
 Source4:        test-release89.py
 Source5:        test-release10.py
 Source6:        test-release12.py
+Source7:        test-release13.py
 Patch0:         access-os-config-wm-suse.patch
 Patch1:         access-os-config-wm-session.patch
 Patch2:         access-os-config-wm-runtime.patch
@@ -37,6 +38,7 @@ Requires:       caja
 Requires:       caja-gschemas
 Requires:       mate-desktop-gschemas
 Requires:       glib2-tools
+Requires:       hypr-access-announcer
 Requires:       hyprland
 Requires:       procps
 Requires:       hypridle
@@ -91,7 +93,7 @@ in /etc/skel; existing home directories are never rewritten.
 Nine packaged user services are started from the compositor configuration
 through a session-lifetime helper, with display/IPC environment import.
 
-Includes Fedora Releases 5/6/7/8/9/10/11/12 CLI, restore/migration sources, Caja defaults
+Includes Fedora Releases 5/6/7/8/9/10/11/12/13 CLI, restore/migration sources, Caja defaults
 and Hyprland configuration, seed helper and named Wayland session. Hyprland
 vendor skeleton files use /usr/etc/skel on SUSE; /etc/skel stays local.
 The previous MiracleWM skeleton and runtime remain unchanged. The added
@@ -100,7 +102,7 @@ namespaced service supervision. Release 8 daemon-first autostart and Hyprland re
 client bindings, tree-aware CLI, migrations and seed integration are included.
 Release 10 adds Ocean GTK/GSettings sound-theme migrations for both WM trees.
 User-selected themes and existing session sound files are preserved.
-Release 11 repairs GSettings and login sound; Release 12 supervises the tray.
+Release 11 repairs GSettings and login sound; Release 12 supervises the tray. Release 13 loads the packaged announcer.
 
 %package branding-access-os
 Summary:        Access OS greetd integration for the WM session
@@ -136,7 +138,7 @@ install -Dm0644 wm/usr/lib/systemd/system/greetd.service.d/50-access-os-wm.conf 
 install -d %{buildroot}%{_datadir}/sounds/access-os
 install -m0644 wm/usr/share/sounds/access-os/*.oga wm/usr/share/sounds/access-os/login.wav wm/usr/share/sounds/access-os/README.md %{buildroot}%{_datadir}/sounds/access-os/
 
-# Additive, pinned Release 5/6/7/8/9/10/11/12 payload; do not replace MiracleWM runtime.
+# Additive, pinned Release 5/6/7/8/9/10/11/12/13 payload; do not replace MiracleWM runtime.
 install -Dm0755 release10/wm/usr/bin/access-os %{buildroot}%{_bindir}/access-os
 for helper in access-os-hotkeys access-os-wm-migrate; do
   install -Dm0755 release10/wm/usr/libexec/$helper %{buildroot}%{_libexecdir}/$helper
@@ -150,6 +152,7 @@ install -Dm0644 release10/wm/usr/lib/systemd/system-preset/99-access-os.preset %
 install -d %{buildroot}%{_prefix}%{_sysconfdir}/skel/.config
 cp -a release10/wm-hyprland/etc/skel/.config/hypr %{buildroot}%{_prefix}%{_sysconfdir}/skel/.config/
 install -Dm0755 release10/wm-hyprland/usr/bin/access-os-hyprland-session %{buildroot}%{_bindir}/access-os-hyprland-session
+install -Dm0755 release10/wm-hyprland/usr/libexec/access-os-hypr-access-load %{buildroot}%{_libexecdir}/access-os-hypr-access-load
 install -Dm0755 release10/wm-hyprland/usr/libexec/access-os-waytray-supervise %{buildroot}%{_libexecdir}/access-os-waytray-supervise
 install -Dm0755 release10/wm-hyprland/usr/libexec/access-os-hyprland-seed %{buildroot}%{_libexecdir}/access-os-hyprland-seed
 install -Dm0644 release10/wm-hyprland/usr/share/wayland-sessions/accessos-hyprland.desktop %{buildroot}%{_datadir}/wayland-sessions/accessos-hyprland.desktop
@@ -159,6 +162,7 @@ ACCESS_OS_WM_SOURCE="$PWD" ACCESS_OS_BUILDROOT="%{buildroot}" python3 %{SOURCE3}
 ACCESS_OS_WM_SOURCE="$PWD" ACCESS_OS_BUILDROOT="%{buildroot}" python3 %{SOURCE4}
 ACCESS_OS_WM_SOURCE="$PWD" ACCESS_OS_BUILDROOT="%{buildroot}" python3 %{SOURCE5}
 ACCESS_OS_WM_SOURCE="$PWD" ACCESS_OS_BUILDROOT="%{buildroot}" python3 %{SOURCE6}
+ACCESS_OS_WM_SOURCE="$PWD" ACCESS_OS_BUILDROOT="%{buildroot}" python3 %{SOURCE7}
 ACCESS_OS_WM_SOURCE="$PWD" python3 %{SOURCE1}
 for helper in access-os-sound-play access-os-greeter-session access-os-logoff; do sh -n "wm/usr/libexec/$helper"; done
 python3 -m py_compile wm/usr/libexec/access-os-wm-session
@@ -222,6 +226,7 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas || :
 %{_libexecdir}/access-os-wm-migrate
 %{_libexecdir}/access-os-hyprland-seed
 %{_libexecdir}/access-os-waytray-supervise
+%{_libexecdir}/access-os-hypr-access-load
 %dir %{_datadir}/access-os
 %dir %{_datadir}/access-os/wm
 %{_datadir}/access-os/wm/README.md
@@ -253,6 +258,7 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas || :
 %{_datadir}/access-os/wm-hyprland/migrations/2026122901-ocean-gsettings-repair.sh
 %{_datadir}/access-os/wm-hyprland/migrations/2026122902-fix-autostart-login-sound.sh
 %{_datadir}/access-os/wm-hyprland/migrations/2026122903-fix-waytray-relaunch.sh
+%{_datadir}/access-os/wm-hyprland/migrations/2026123001-hypr-access-autostart.sh
 %{_datadir}/access-os/wm-hyprland/migrations/README.md
 %dir %{_prefix}%{_sysconfdir}/skel/.config/hypr
 %{_prefix}%{_sysconfdir}/skel/.config/hypr/*
