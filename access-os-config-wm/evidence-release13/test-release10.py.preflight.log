@@ -5,6 +5,6 @@ test_missing (__main__.Ocean.test_missing) ... ok
 test_user_theme_preserved (__main__.Ocean.test_user_theme_preserved) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.295s
+Ran 5 tests in 0.290s
 
 OK

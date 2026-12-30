@@ -7,6 +7,6 @@ test_refuses_non_compositor_parent (__main__.Integration.test_refuses_non_compos
 test_target_and_units (__main__.Integration.test_target_and_units) ... ok
 
 ----------------------------------------------------------------------
-Ran 7 tests in 0.028s
+Ran 7 tests in 0.027s
 
 OK

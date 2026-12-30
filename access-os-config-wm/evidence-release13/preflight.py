@@ -7,7 +7,7 @@ if prep.exists(): shutil.rmtree(prep)
 prep.mkdir(exist_ok=True)
 with tarfile.open(pkg/'access-os-config-wm-0.1.0.tar.gz') as t: t.extractall(prep,filter='data')
 src=next(prep.glob('access-os-config-wm-*'))
-with tarfile.open(pkg/'access-os-config-release13-d95a758.tar.gz') as t: t.extractall(src,filter='data')
+with tarfile.open(pkg/'access-os-config-release13-9e36e27.tar.gz') as t: t.extractall(src,filter='data')
 for name in ['suse','session','runtime','release10-suse']:
     subprocess.run(['patch','-p1','--batch','-i',str(pkg/('access-os-config-wm-'+name+'.patch'))],cwd=src,check=True)
 root=src/'buildroot'

@@ -1,5 +1,5 @@
 # Existing SUSE session base: 0b85b0e30103d67ba32b7eb08625e5c7f11e3f12.
-# Additive Fedora Release 5/6/7/8/9/10/11/12/13 parity: d95a758f7773ba35601779eef4a289cdf322500e.
+# Additive Fedora Release 5/6/7/8/9/10/11/12/13 parity: 9e36e2719112f3400c470c497c0fee7b7729d758.
 # Fedora R8/R9 port; preserve previous-edition MiracleWM runtime.
 Name:           access-os-config-wm
 Version:        0.1.0
@@ -13,7 +13,7 @@ License:        MIT AND GPL-2.0-only
 URL:            https://github.com/Boo15mario/access-os-config
 Source0:        %{name}-%{version}.tar.gz
 Source1:        test-integration.py
-Source2:        access-os-config-release13-d95a758.tar.gz
+Source2:        access-os-config-release13-9e36e27.tar.gz
 Source3:        test-release9.py
 Source4:        test-release89.py
 Source5:        test-release10.py

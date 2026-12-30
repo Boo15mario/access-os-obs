@@ -7,12 +7,12 @@ source='/source/home:Boo15mario:AccessOS/access-os-config-wm'
 def api(path):
     return subprocess.run([osc,'api',path],stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=60,check=True).stdout
 raw=api(source)
-(base/'source-rev14.xml').write_bytes(raw)
+(base/'source-rev15.xml').write_bytes(raw)
 d=ET.fromstring(raw)
-assert d.attrib['rev']=='14',d.attrib
+assert d.attrib['rev']=='15',d.attrib
 checks={}
 for e in d.findall('entry'):
-    n=e.attrib['name']; data=api(source+'/'+n+'?rev=14')
+    n=e.attrib['name']; data=api(source+'/'+n+'?rev=15')
     assert data==(pkg/n).read_bytes(), n
     checks[n]={'sha256':hashlib.sha256(data).hexdigest(),'exact_bytes':True}
 (base/'source-readback.json').write_text(json.dumps({'revision':d.attrib,'files':checks},indent=2)+'\n')

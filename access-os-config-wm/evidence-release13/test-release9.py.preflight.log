@@ -6,6 +6,6 @@ test_migration_missing_modified_idempotent (__main__.Release9.test_migration_mis
 test_restore_default_suse_integration (__main__.Release9.test_restore_default_suse_integration) ... ok
 
 ----------------------------------------------------------------------
-Ran 6 tests in 0.083s
+Ran 6 tests in 0.088s
 
 OK

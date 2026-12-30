@@ -24,8 +24,8 @@ checks: 43, packages: 3
 
 Check time report (>1% & >0.1s):
     Check                            Duration (in s)   Fraction (in %)  Checked files
-    ExtractRpm                                   0.2              41.8               
-    BashismsCheck                                0.2              39.5               
+    ExtractRpm                                   0.2              41.1               
+    BashismsCheck                                0.2              39.3               
     TOTAL                                        0.5             100.0               
 
  3 packages and 0 specfiles checked; 0 errors, 0 warnings, 22 filtered, 0 badness; has taken 0.5 s 

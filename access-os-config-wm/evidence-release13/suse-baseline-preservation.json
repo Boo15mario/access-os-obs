@@ -1,0 +1,10 @@
+{
+  "unchanged_source0_and_four_patches": {
+    "access-os-config-wm-0.1.0.tar.gz": "7af9cdee2f42c98d8a90cdc2b96167203610c52c9bc2c72958385091136b4fe2",
+    "access-os-config-wm-release10-suse.patch": "8d413526b1dc3e6f5d7f22e8b29b1f83252a79c025384f032b6d829cc3a7dd76",
+    "access-os-config-wm-runtime.patch": "b2c410c75b20ed30d13e101392145bb45841e312e07f05b5e5e3158bae4a452f",
+    "access-os-config-wm-session.patch": "fd8d5dfb6eb64899a96e5ac24d833e158ec1d7dc633dca7cf01915645ee02e35",
+    "access-os-config-wm-suse.patch": "fa97439038374411ed61c15d7687b4b4363c59cc448a61144b987fb4ff243837"
+  },
+  "all_equal": true
+}

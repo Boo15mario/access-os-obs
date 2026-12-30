@@ -5,6 +5,6 @@ test_supervisor_duplicate_and_unlock_relaunch (__main__.Release12.test_superviso
 test_waytray_migration_modified_missing_and_idempotent (__main__.Release12.test_waytray_migration_modified_missing_and_idempotent) ... ok
 
 ----------------------------------------------------------------------
-Ran 5 tests in 0.251s
+Ran 5 tests in 0.249s
 
 OK

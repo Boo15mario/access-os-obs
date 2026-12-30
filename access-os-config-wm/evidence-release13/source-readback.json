@@ -1,13 +1,13 @@
 {
   "revision": {
     "name": "access-os-config-wm",
-    "rev": "14",
-    "vrev": "14",
-    "srcmd5": "dedfa964e503cf11aa77f0181b176365"
+    "rev": "15",
+    "vrev": "15",
+    "srcmd5": "91a2bcd53fbe0d56372af969c206a456"
   },
   "files": {
-    "access-os-config-release13-d95a758.tar.gz": {
-      "sha256": "5e2c37c9e4e4fd7c1dd38aeac0b7867c268807e0af689953c808695ef85f6b4a",
+    "access-os-config-release13-9e36e27.tar.gz": {
+      "sha256": "d0d6439e8c34fca598ca9da6e3d94293fd4c4f83cd20854ce929a40c35f994fe",
       "exact_bytes": true
     },
     "access-os-config-wm-0.1.0.tar.gz": {
@@ -31,11 +31,11 @@
       "exact_bytes": true
     },
     "access-os-config-wm.changes": {
-      "sha256": "19d159333741ebfad9c7a5f92fb6a1e8fc51aea3950e76310fc93f97fcaa4019",
+      "sha256": "995c4d2c3da0b850831c1e034c7dc66237974a9534956f503ee1ad2d9874763a",
       "exact_bytes": true
     },
     "access-os-config-wm.spec": {
-      "sha256": "03c6c09e61b45de50fb467376000ad02d94fc77c7c1332dfe128a4e6d35c1310",
+      "sha256": "8a189ea756f7ad7eed4db14be8fa2e6a9656c398adafcfef8a9871acc3555c73",
       "exact_bytes": true
     },
     "test-integration.py": {
@@ -51,7 +51,7 @@
       "exact_bytes": true
     },
     "test-release13.py": {
-      "sha256": "012bbe235103d80114c0d466c06b56e4fdabd9e8ea76accbc77682f84398717a",
+      "sha256": "bc7562a351add8d575cf9263238e413b06218ea0c6f121fb2c49d6ca14e67dbf",
       "exact_bytes": true
     },
     "test-release89.py": {

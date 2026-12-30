@@ -9,6 +9,6 @@ test_runner_tree_state_default_and_once_only (__main__.Release89.test_runner_tre
 test_seed_preserves_custom_then_executes_pending_migration (__main__.Release89.test_seed_preserves_custom_then_executes_pending_migration) ... ok
 
 ----------------------------------------------------------------------
-Ran 9 tests in 0.439s
+Ran 9 tests in 0.435s
 
 OK

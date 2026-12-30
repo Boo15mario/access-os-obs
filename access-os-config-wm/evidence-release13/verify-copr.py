@@ -34,6 +34,6 @@ for dest,source in [('etc/skel/.config/hypr/accessos/autostart.lua','wm-hyprland
     assert (root/'usr/share/access-os-config-wm'/dest).read_bytes()==(src/source).read_bytes()
 subprocess.run(['python3','tests/test-release13.py'],cwd=src,check=True)
 subprocess.run(['make','-n','-f','.copr/Makefile','srpm','outdir='+str(prep/'srpm')],cwd=pkg,check=True)
-out={'upstream_commit':'d95a758f7773ba35601779eef4a289cdf322500e','source_archive_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'archive_prefix':'access-os-config-wm-0.1.0/','installed_and_enumerated_files':len(actual),'all_installed_files_enumerated':True,'scriptlet_syntax':True,'scriptlets_executed':False,'new_payload':checks,'srpm_built':False,'copr_submitted':False}
+out={'upstream_commit':'9e36e2719112f3400c470c497c0fee7b7729d758','source_archive_sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'archive_prefix':'access-os-config-wm-0.1.0/','installed_and_enumerated_files':len(actual),'all_installed_files_enumerated':True,'scriptlet_syntax':True,'scriptlets_executed':False,'new_payload':checks,'srpm_built':False,'copr_submitted':False}
 (pkg/'STAGING-VERIFICATION.json').write_text(json.dumps(out,indent=2)+'\n')
 print(json.dumps(out,indent=2))

@@ -1,0 +1,65 @@
+[
+  {
+    "repository": "access-os-config",
+    "ref": "d95a758f7773ba35601779eef4a289cdf322500e",
+    "path": "access-os-config-wm.spec",
+    "sha256": "407b24db2ca7b4ce7645cd6937305d812e5c7d64618b7c19e385c16ed4f6370d",
+    "exact_remote_bytes": true
+  },
+  {
+    "repository": "access-os-config",
+    "ref": "d95a758f7773ba35601779eef4a289cdf322500e",
+    "path": "wm-hyprland/usr/libexec/access-os-hypr-access-load",
+    "sha256": "36a2643dfe9cfb047f3868f12fdb55c890d3910e8f962c8c086f348168dc53bd",
+    "exact_remote_bytes": true
+  },
+  {
+    "repository": "access-os-config",
+    "ref": "d95a758f7773ba35601779eef4a289cdf322500e",
+    "path": "wm-hyprland/usr/share/access-os/wm-hyprland/migrations/2026123001-hypr-access-autostart.sh",
+    "sha256": "37dda79279f007800f3adaf0f57a2417aca08e7aa2d7acce6c1c5fae453cdc4d",
+    "exact_remote_bytes": true
+  },
+  {
+    "repository": "access-copr",
+    "ref": "dbef4ea7930ded91c44a16a29ac4798fc92afcd6",
+    "path": "access-os-config-wm/access-os-config-wm.spec",
+    "sha256": "407b24db2ca7b4ce7645cd6937305d812e5c7d64618b7c19e385c16ed4f6370d",
+    "exact_remote_bytes": true
+  },
+  {
+    "repository": "access-copr",
+    "ref": "dbef4ea7930ded91c44a16a29ac4798fc92afcd6",
+    "path": "access-os-config-wm/README.md",
+    "sha256": "24c892209797a3498b6d4a8ebadc1d448b9e1ad6a563924a9a70d3df2ea95cc6",
+    "exact_remote_bytes": true
+  },
+  {
+    "repository": "access-copr",
+    "ref": "dbef4ea7930ded91c44a16a29ac4798fc92afcd6",
+    "path": "access-os-config-wm/STAGING-VERIFICATION.json",
+    "sha256": "e1030442407823d2b492c34321656b92aa7403ef8e9cbac7b0934c18de23e0ba",
+    "exact_remote_bytes": true
+  },
+  {
+    "repository": "access-os-obs",
+    "ref": "7c53e8bd3206ab37e549f61d48d58454f60d2ce4",
+    "path": "access-os-config-wm/access-os-config-wm.spec",
+    "sha256": "03c6c09e61b45de50fb467376000ad02d94fc77c7c1332dfe128a4e6d35c1310",
+    "exact_remote_bytes": true
+  },
+  {
+    "repository": "access-os-obs",
+    "ref": "7c53e8bd3206ab37e549f61d48d58454f60d2ce4",
+    "path": "access-os-config-wm/access-os-config-release13-d95a758.tar.gz",
+    "sha256": "5e2c37c9e4e4fd7c1dd38aeac0b7867c268807e0af689953c808695ef85f6b4a",
+    "exact_remote_bytes": true
+  },
+  {
+    "repository": "access-os-obs",
+    "ref": "7c53e8bd3206ab37e549f61d48d58454f60d2ce4",
+    "path": "access-os-config-wm/PUBLICATION.json",
+    "sha256": "2562dcfb5c92de538d17ab8e9e721dec413ffe8ace2b862791bec33742e3ba96",
+    "exact_remote_bytes": true
+  }
+]

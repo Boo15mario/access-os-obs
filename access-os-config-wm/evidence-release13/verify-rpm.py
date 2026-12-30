@@ -14,8 +14,8 @@ def load(p):
         return h,files,meta
 path=base/sys.argv[1]
 h,files,meta=load(path)
-assert h['version']==b'0.1.0' and h['release']==b'14.1' and h['arch']==b'noarch'
-assert b'dedfa964e503cf11aa77f0181b176365' in h['disturl']
+assert h['version']==b'0.1.0' and h['release']==b'15.1' and h['arch']==b'noarch'
+assert b'91a2bcd53fbe0d56372af969c206a456' in h['disturl']
 paths={'usr/libexec/access-os-hypr-access-load':'wm-hyprland/usr/libexec/access-os-hypr-access-load','usr/share/access-os/wm-hyprland/migrations/2026123001-hypr-access-autostart.sh':'wm-hyprland/usr/share/access-os/wm-hyprland/migrations/2026123001-hypr-access-autostart.sh','usr/etc/skel/.config/hypr/accessos/autostart.lua':'wm-hyprland/etc/skel/.config/hypr/accessos/autostart.lua','usr/share/access-os/wm-hyprland/defaults/hypr/accessos/autostart.lua':'wm-hyprland/usr/share/access-os/wm-hyprland/defaults/hypr/accessos/autostart.lua'}
 checks={}
 for dest,source in paths.items():

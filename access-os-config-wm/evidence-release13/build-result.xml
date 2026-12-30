@@ -1,5 +1,5 @@
-<resultlist state="17117d3a818c4f5b2148ba07a523fe83">
+<resultlist state="c37cdd329b62f03d2dd4324f43afea93">
   <result project="home:Boo15mario:AccessOS" repository="openSUSE_Tumbleweed" arch="x86_64" code="building" state="building">
-    <status package="access-os-config-wm" code="signing"/>
+    <status package="access-os-config-wm" code="succeeded"/>
   </result>
 </resultlist>

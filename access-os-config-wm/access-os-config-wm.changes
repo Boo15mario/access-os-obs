@@ -1,7 +1,8 @@
 -------------------------------------------------------------------
 Wed Dec 30 16:20:00 UTC 2026 - Boo15mario <alek@boo15mario.com>
 
-- Add Release 13 parity pinned to d95a758f7773ba35601779eef4a289cdf322500e.
+- Add Release 13 parity pinned to 9e36e2719112f3400c470c497c0fee7b7729d758.
+- Honor empty/unset XDG_CONFIG_HOME fallback; add dedicated regression test.
 - Default packaged announcer via serialized plugin IPC, idempotent load and
   read-back; explicitly install/own loader and migration 2026123001.
 - Test duplicate/concurrent loads, IPC failures, exact backup preservation,

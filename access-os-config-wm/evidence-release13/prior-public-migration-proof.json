@@ -1,0 +1,18 @@
+{
+  "baseline": "freshly downloaded public 0.1.0-13.1 RPM",
+  "migration_source": "built 0.1.0-15.1 RPM",
+  "actual_prior_public_autostart_upgraded": true,
+  "original_sha256": "2de54868f825e2648d8bb632e603fb17dfbf6a70fbc6aa2a93a419951a355368",
+  "new_sha256": "41cb238a385d9d9eae7aa67605d09e71933b67b2545235d3d140ae07878a29f0",
+  "exact_backup_bytes": true,
+  "only_single_loader_line_added": true,
+  "prior_done_ids": [
+    "2026122701-fix-panel-bindings.sh",
+    "2026122801-ocean-sound-theme.sh",
+    "2026122901-ocean-gsettings-repair.sh",
+    "2026122902-fix-autostart-login-sound.sh",
+    "2026122903-fix-waytray-relaunch.sh"
+  ],
+  "new_done_id": "2026123001-hypr-access-autostart.sh",
+  "runner_idempotent": true
+}

@@ -1,7 +1,7 @@
 {
-  "upstream_commit": "d95a758f7773ba35601779eef4a289cdf322500e",
-  "archive": "access-os-config-release13-d95a758.tar.gz",
-  "sha256": "5e2c37c9e4e4fd7c1dd38aeac0b7867c268807e0af689953c808695ef85f6b4a",
+  "upstream_commit": "9e36e2719112f3400c470c497c0fee7b7729d758",
+  "archive": "access-os-config-release13-9e36e27.tar.gz",
+  "sha256": "d0d6439e8c34fca598ca9da6e3d94293fd4c4f83cd20854ce929a40c35f994fe",
   "regular_files_exact_git_blobs": 308,
   "modes_match": true,
   "prefix": "release10/"

@@ -1,9 +1,9 @@
 {
   "rpm": "built.rpm",
-  "sha256": "7a54f34275a026f9c8c499e82df8646fe9801b36d6c06baae23887de2de7afe6",
+  "sha256": "baeea16d283430f7e95bdc3ebbf50c6452be062addd1ac429b41feb3df3827c7",
   "version": "0.1.0",
-  "release": "14.1",
-  "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/dedfa964e503cf11aa77f0181b176365-access-os-config-wm",
+  "release": "15.1",
+  "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/91a2bcd53fbe0d56372af969c206a456-access-os-config-wm",
   "checks": {
     "usr/libexec/access-os-hypr-access-load": {
       "sha256": "36a2643dfe9cfb047f3868f12fdb55c890d3910e8f962c8c086f348168dc53bd",
@@ -13,8 +13,8 @@
       "mode": "0o755"
     },
     "usr/share/access-os/wm-hyprland/migrations/2026123001-hypr-access-autostart.sh": {
-      "sha256": "37dda79279f007800f3adaf0f57a2417aca08e7aa2d7acce6c1c5fae453cdc4d",
-      "size": 2150,
+      "sha256": "45b7a5b1a53ee6d77ede969c474989bbce37a2d477e02d82751b0bf5a96f285a",
+      "size": 2152,
       "upstream": "wm-hyprland/usr/share/access-os/wm-hyprland/migrations/2026123001-hypr-access-autostart.sh",
       "exact_bytes": true,
       "mode": "0o755"
