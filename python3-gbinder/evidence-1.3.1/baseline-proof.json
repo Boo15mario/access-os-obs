@@ -1,0 +1,10 @@
+{
+  "url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/x86_64/python3-gbinder-1.1.1-3.6.x86_64.rpm",
+  "sha256": "90a78a1bad41f54c9c2c1fac06b69064f870e7d726244ba42838129eab583622",
+  "headers": {
+    "name": "b'python3-gbinder'",
+    "version": "b'1.1.1'",
+    "release": "b'3.6'",
+    "arch": "b'x86_64'"
+  }
+}

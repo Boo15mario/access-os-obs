@@ -1,0 +1,15 @@
+{
+  "callbacks": [
+    "cdef void remote_object_local_notify_func(cgbinder.GBinderRemoteObject* obj, void* user_data) noexcept with gil:",
+    "cdef void client_reply_func(cgbinder.GBinderClient* client, cgbinder.GBinderRemoteReply* c_reply, int status, void* user_data) noexcept with gil:",
+    "cdef void local_destroy_notif(void* user_data) noexcept with gil:",
+    "cdef cgbinder.GBinderLocalReply* local_transact_callback(cgbinder.GBinderLocalObject* obj, cgbinder.GBinderRemoteRequest* c_req, unsigned int code, unsigned int flags, int* status, void* user_data) noexcept with gil:",
+    "cdef void service_manager_get_service_func(cgbinder.GBinderServiceManager* sm, cgbinder.GBinderRemoteObject* c_object, int status, void* user_data) noexcept with gil:",
+    "cdef bint service_manager_list_func(cgbinder.GBinderServiceManager* sm, char** services, void* user_data) noexcept with gil:",
+    "cdef void service_manager_add_service_func(cgbinder.GBinderServiceManager* sm, int status, void* user_data) noexcept with gil:",
+    "cdef void service_manager_func(cgbinder.GBinderServiceManager* sm, void* user_data) noexcept with gil:",
+    "cdef void service_manager_registration_func(cgbinder.GBinderServiceManager* sm, const char* name, void* user_data) noexcept with gil:"
+  ],
+  "all_exact_declarations_upstream": true,
+  "reverse_dry_run": "all five hunks apply with offsets/fuzz"
+}

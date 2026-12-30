@@ -1,0 +1,14 @@
+{
+  "gbinder-python-1.3.1.tar.gz": {
+    "sha256": "9fb823fc7fd1af728cd4553c6a0c9fa91c347a7b6cdd42c6cf0a4f3bf04a107b",
+    "exact_remote_bytes_match": true
+  },
+  "python3-gbinder.changes": {
+    "sha256": "83103e2b8783b0c5d26628b206d2abd61994d790a322a16edc4fc94ed10ceae7",
+    "exact_remote_bytes_match": true
+  },
+  "python3-gbinder.spec": {
+    "sha256": "44f28bdecb00742ed39e29a6b5afa196212148b5f6b881ed129fe6bc294e7572",
+    "exact_remote_bytes_match": true
+  }
+}

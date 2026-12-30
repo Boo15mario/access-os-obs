@@ -1,0 +1,69 @@
+{
+  "headers": {
+    "name": "python3-gbinder",
+    "version": "1.3.1",
+    "release": "2.1",
+    "arch": "x86_64",
+    "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/6435c4aec82eaf583b65e66ecb314b5f-python3-gbinder"
+  },
+  "rpm_sha256": "7933408d0e66aa2f407ddef1ad321466f644b98b98bf407502ab5f20b564f997",
+  "payload": {
+    "usr/lib64/python3.14/site-packages/gbinder.cpython-314-x86_64-linux-gnu.so": {
+      "sha256": "49c5e893821b29a98fd4ddcda9b2f563a6a22e935e1261486d2505ca72ba1378",
+      "size": 532984,
+      "mode": 493
+    },
+    "usr/lib64/python3.14/site-packages/gbinder_python-1.3.1.dist-info/INSTALLER": {
+      "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508",
+      "size": 4,
+      "mode": 420
+    },
+    "usr/lib64/python3.14/site-packages/gbinder_python-1.3.1.dist-info/METADATA": {
+      "sha256": "dd4b52e1621c5d0287d638bdc0e4c1dd385933503ad4fb5e968a4ade51644762",
+      "size": 376,
+      "mode": 420
+    },
+    "usr/lib64/python3.14/site-packages/gbinder_python-1.3.1.dist-info/RECORD": {
+      "sha256": "b1810badf326074bd686eb8af2e567c5b04a313ea73080fac354713e2e5de46d",
+      "size": 828,
+      "mode": 420
+    },
+    "usr/lib64/python3.14/site-packages/gbinder_python-1.3.1.dist-info/REQUESTED": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0,
+      "mode": 420
+    },
+    "usr/lib64/python3.14/site-packages/gbinder_python-1.3.1.dist-info/WHEEL": {
+      "sha256": "6a989b62677fc90652616c1ba2e90ea51a9458c9a2a58eced039906ff0dd9f86",
+      "size": 104,
+      "mode": 420
+    },
+    "usr/lib64/python3.14/site-packages/gbinder_python-1.3.1.dist-info/direct_url.json": {
+      "sha256": "3a3ef510287212831ea2f5a1088a1ec926d1c0d1ddbfe6639004b776712cce2a",
+      "size": 375,
+      "mode": 420
+    },
+    "usr/lib64/python3.14/site-packages/gbinder_python-1.3.1.dist-info/licenses/LICENSE": {
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "mode": 420
+    },
+    "usr/lib64/python3.14/site-packages/gbinder_python-1.3.1.dist-info/top_level.txt": {
+      "sha256": "55eeb47fc9ea8b6e02f5e8e24b897de7909c5a5ddf647b816925417f97747aee",
+      "size": 8,
+      "mode": 420
+    },
+    "usr/share/licenses/python3-gbinder/LICENSE": {
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "size": 35149,
+      "mode": 420
+    }
+  },
+  "checks": [
+    "current DISTURL",
+    "1.3.1 metadata",
+    "CPython 3.14 ELF extension",
+    "exact upstream license",
+    "no stale 1.1.1 paths"
+  ]
+}

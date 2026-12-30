@@ -1,0 +1,782 @@
+[    0s] Using BUILD_ROOT=/var/cache/obs/worker/root_18/.mount
+[    0s] Using BUILD_ARCH=x86_64:i686:i586:i486:i386
+[    0s] Doing kvm build in /var/cache/obs/worker/root_18/root
+[    0s] 
+[    0s] 
+[    0s] h02-ch2c started "build python3-gbinder.spec" at Wed Dec 30 16:22:40 UTC 2026.
+[    0s] 
+[    0s] Building python3-gbinder for project 'home:Boo15mario:AccessOS' repository 'openSUSE_Tumbleweed' arch 'x86_64' srcmd5 '6435c4aec82eaf583b65e66ecb314b5f'
+[    0s] 
+[    0s] processing recipe /var/cache/obs/worker/root_18/.build-srcdir/python3-gbinder.spec ...
+[    0s] running changelog2spec --target rpm --file /var/cache/obs/worker/root_18/.build-srcdir/python3-gbinder.spec
+[    0s] init_buildsystem --configdir /var/run/obs/worker/18/build/configs --cachedir /var/cache/build --prepare --clean --rpmlist /var/cache/obs/worker/root_18/.build.rpmlist /var/cache/obs/worker/root_18/.build-srcdir/python3-gbinder.spec build ...
+[    1s] cycle: libncurses6 -> terminfo-base
+[    1s]   breaking dependency terminfo-base -> libncurses6
+[    1s] [1/27] preinstalling compat-usrmerge-tools...
+[    1s] [2/27] preinstalling system-user-root...
+[    1s] [3/27] preinstalling filesystem...
+[    1s] [4/27] preinstalling glibc...
+[    1s] [5/27] preinstalling fillup...
+[    1s] [6/27] preinstalling libacl1...
+[    1s] [7/27] preinstalling libattr1...
+[    1s] [8/27] preinstalling libbz2-1...
+[    1s] [9/27] preinstalling libcap2...
+[    1s] [10/27] preinstalling libgmp10...
+[    1s] [11/27] preinstalling libgpg-error0...
+[    1s] [12/27] preinstalling libjitterentropy3...
+[    1s] [13/27] preinstalling liblua5_5-5...
+[    1s] [14/27] preinstalling liblzma5...
+[    1s] [15/27] preinstalling libpcre2-8-0...
+[    1s] [16/27] preinstalling libpopt0...
+[    1s] [17/27] preinstalling libz1...
+[    1s] [18/27] preinstalling libzstd1...
+[    1s] [19/27] preinstalling libselinux1...
+[    1s] [20/27] preinstalling libgcrypt20...
+[    1s] [21/27] preinstalling terminfo-base...
+[    1s] [22/27] preinstalling libncurses6...
+[    1s] [23/27] preinstalling libreadline8...
+[    1s] [24/27] preinstalling bash...
+[    1s] [25/27] preinstalling bash-sh...
+[    1s] [26/27] preinstalling coreutils...
+[    1s] [27/27] preinstalling rpm...
+[    2s] 
+[    2s] [1/18] preinstalling grep...
+[    2s] [2/18] preinstalling kernel-obs-build...
+[    2s] [3/18] preinstalling libaudit1...
+[    2s] [4/18] preinstalling libcap-ng0...
+[    2s] [5/18] preinstalling libcrypt1...
+[    2s] [6/18] preinstalling libeconf0...
+[    2s] [7/18] preinstalling libgcc_s1...
+[    2s] [8/18] preinstalling libsmartcols1...
+[    2s] [9/18] preinstalling libuuid1...
+[    2s] [10/18] preinstalling libblkid1...
+[    2s] [11/18] preinstalling perl-base...
+[    2s] [12/18] preinstalling permctl...
+[    2s] [13/18] preinstalling libmount1...
+[    2s] [14/18] preinstalling permissions-config...
+[    2s] [15/18] preinstalling libfdisk1...
+[    2s] [16/18] preinstalling permissions...
+[    2s] [17/18] preinstalling pam...
+[    2s] [18/18] preinstalling util-linux...
+[    2s] copying packages...
+[    2s] reordering...cycle: libncurses6 -> terminfo-base
+[    2s]   breaking dependency terminfo-base -> libncurses6
+[    2s] cycle: lua55 -> lua-interpreter
+[    2s]   breaking dependency lua55 -> lua-interpreter
+[    2s] cycle: binutils -> libctf0
+[    2s]   breaking dependency binutils -> libctf0
+[    2s] cycle: gio-branding-upstream -> libgio-2_0-0
+[    2s]   breaking dependency libgio-2_0-0 -> gio-branding-upstream
+[    2s] cycle: libgio-2_0-0 -> glib2-tools
+[    2s]   breaking dependency libgio-2_0-0 -> glib2-tools
+[    2s] cycle: python313-base -> libpython3_13-1_0
+[    2s]   breaking dependency python313-base -> libpython3_13-1_0
+[    2s] cycle: python314-base -> libpython3_14-1_0
+[    2s]   breaking dependency python314-base -> libpython3_14-1_0
+[    2s] cycle: rpm-config-SUSE -> rpm
+[    2s]   breaking dependency rpm -> rpm-config-SUSE
+[    2s] done
+[    3s] Detected virtio-serial support
+[    3s] booting kvm...
+[    3s] ### VM INTERACTION START ###
+[    3s] Using virtio-serial support and enabling console input
+[    3s] /usr/bin/qemu-kvm -nodefaults -no-reboot -nographic -vga none -cpu host -M pc,accel=kvm,usb=off,dump-guest-core=off,vmport=off -sandbox on -bios /usr/share/qemu/qboot.rom -object rng-random,filename=/dev/random,id=rng0 -device virtio-rng-pci,rng=rng0 -object iothread,id=io0 -run-with user=qemu -net none -kernel /var/cache/obs/worker/root_18/.mount/boot/kernel -initrd /var/cache/obs/worker/root_18/.mount/boot/initrd -append root=/dev/disk/by-id/virtio-0 rootfstype=ext4 rootflags=noatime elevator=noop nmi_watchdog=0 rw ia32_emulation=1 oops=panic panic=1 quiet console=hvc0 init=/.build/build -m 16384 -drive file=/var/cache/obs/worker/root_18/root,format=raw,if=none,id=disk,cache=unsafe,aio=io_uring -device virtio-blk-pci,iothread=io0,drive=disk,serial=0 -drive file=/var/cache/obs/worker/root_18/swap,format=raw,if=none,id=swap,cache=unsafe,aio=io_uring -device virtio-blk-pci,iothread=io0,drive=swap,serial=1 -device virtio-serial,max_ports=2 -device virtconsole,chardev=virtiocon0 -chardev stdio,mux=on,id=virtiocon0 -mon chardev=virtiocon0 -chardev socket,id=monitor,server=on,wait=off,path=/var/cache/obs/worker/root_18/root.qemu/monitor -mon chardev=monitor,mode=readline -smp 4
+[    7s] P+q6E616D65\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J]3008;start=1fa6f62303de4f7fa47c269633219e9b;user=root;hostname=localhost;machineid=0b9c7ba9dfbe49db88e25e6807846d1d;bootid=37b987159aff43499c91d658d05ab2eb;pid=1;pidfdid=1;comm=systemd;type=boot\[18t7[32766;32766H[6n8[!p]104\[0m[?7h[1G[0J### VM INTERACTION END ###
+[    7s] 2nd stage started in virtual machine
+[    7s] ^[[24;80R^[[24;80Rmachine type: x86_64
+[    7s] Linux version: 7.4.0-1-default #1 SMP PREEMPT_DYNAMIC Mon Dec 28 06:48:06 UTC 2026 (1afd16c)
+[    7s] Time: Wed Dec 30 16:22:46 UTC 2026
+[    7s] Increasing log level from now on...
+[    7s] [    3.621918][  T516] sysrq: Changing Loglevel
+[    7s] [    3.621974][  T516] sysrq: Loglevel set to 4
+[    7s] Enable sysrq operations
+[    7s] Setting up swapspace version 1, size = 4 GiB (4294963200 bytes)
+[    7s] no label, UUID=8645b5af-8d7d-43a1-83a2-818290da4bba
+[    7s] logging output to //.build.log...
+[    7s] processing recipe //.build-srcdir/python3-gbinder.spec ...
+[    7s] init_buildsystem --configdir /.build/configs --cachedir /var/cache/build //.build-srcdir/python3-gbinder.spec build ...
+[    7s] initializing rpm db...
+[    7s] querying package ids...
+[    8s] [1/193] cumulate compat-usrmerge-tools-84.87-6.2
+[    8s] [2/193] cumulate crypto-policies-20250714.cd6043a-10.1
+[    8s] [3/193] cumulate file-magic-5.48-3.1
+[    8s] [4/193] cumulate kernel-obs-build-7.4.0-1.1
+[    8s] [5/193] cumulate libsemanage-conf-3.12.1-1.1
+[    8s] [6/193] cumulate pkgconf-m4-2.5.1-2.1
+[    8s] [7/193] cumulate python-rpm-macros-20260912.881b918-1.2
+[    8s] [8/193] cumulate suse-reproducible-builds-1.0-1.3
+[    8s] [9/193] cumulate system-user-root-20190513-2.21
+[    8s] [10/193] cumulate typelib-1_0-GIRepository-3_0-2.90.3-1.1
+[    8s] [11/193] cumulate filesystem-84.87-21.3
+[    8s] [12/193] cumulate glibc-2.44-7.1
+[    8s] [13/193] cumulate diffutils-3.12-2.1
+[    8s] [14/193] cumulate envsubst-mini-1.0-5.2
+[    8s] [15/193] cumulate fillup-1.42-281.8
+[    8s] [16/193] cumulate glibc-gconv-modules-extra-2.44-7.1
+[    8s] [17/193] cumulate glibc-locale-base-2.44-7.1
+[    8s] [18/193] cumulate libacl1-2.4.0-1.3
+[    8s] [19/193] cumulate libalternatives1-2.0+0.4f22c01-2.1
+[    8s] [20/193] cumulate libatomic1-16.2.1+git9901-1.2
+[    8s] [21/193] cumulate libattr1-2.6.0-1.3
+[    8s] [22/193] cumulate libaudit1-4.0.2-4.1
+[    8s] [23/193] cumulate libbz2-1-1.0.8-7.2
+[    8s] [24/193] cumulate libcap-ng0-0.8.5-1.8
+[    8s] [25/193] cumulate libcap2-2.78-1.5
+[    8s] [26/193] cumulate libcrypt1-4.5.2-2.5
+[    8s] [27/193] cumulate libeconf0-0.8.8-1.1
+[    8s] [28/193] cumulate libexpat1-2.11.0-2.1
+[    8s] [29/193] cumulate libffi8-3.5.2-2.6
+[    8s] [30/193] cumulate libgcc_s1-16.2.1+git9901-1.2
+[    8s] [31/193] cumulate libgdbm6-1.26-1.6
+[    8s] [32/193] cumulate libgmp10-6.3.0-5.7
+[    8s] [33/193] cumulate libgomp1-16.2.1+git9901-1.2
+[    8s] [34/193] cumulate libgpg-error0-1.62-1.1
+[    8s] [35/193] cumulate libitm1-16.2.1+git9901-1.2
+[    8s] [36/193] cumulate libjitterentropy3-3.6.3-2.2
+[    8s] [37/193] cumulate liblua5_5-5-5.5.0-2.1
+[    8s] [38/193] cumulate liblz1-1.16-2.2
+[    8s] [39/193] cumulate liblz4-1-1.11.1-3.1
+[    8s] [40/193] cumulate liblzma5-5.8.4-1.2
+[    8s] [41/193] cumulate libmpdec4-4.0.1-2.6
+[    8s] [42/193] cumulate libpcre2-16-0-10.50-2.1
+[    8s] [43/193] cumulate libpcre2-32-0-10.50-2.1
+[    8s] [44/193] cumulate libpcre2-8-0-10.50-2.1
+[    8s] [45/193] cumulate libpkgconf7-2.5.1-2.1
+[    8s] [46/193] cumulate libpopt0-1.19-3.1
+[    8s] [47/193] cumulate libseccomp2-2.6.2-2.1
+[    8s] [48/193] cumulate libsepol2-3.12.1-1.1
+[    8s] [49/193] cumulate libsframe3-2.47-4.1
+[    8s] [50/193] cumulate libsmartcols1-2.42.4-2.2
+[    8s] [51/193] cumulate libsystemd0-mini-262.2-2.2
+[    8s] [52/193] cumulate libuuid1-2.42.4-2.2
+[    8s] [53/193] cumulate libxml2-16-2.15.4-1.2
+[    8s] [54/193] cumulate libz1-1.3.1-3.4
+[    8s] [55/193] cumulate libzstd1-1.6.0-2.1
+[    8s] [56/193] cumulate patch-2.8.1-2.1
+[    8s] [57/193] cumulate which-2.25-1.4
+[    8s] [58/193] cumulate alts-2.0+0.4f22c01-2.1
+[    8s] [59/193] cumulate libblkid1-2.42.4-2.2
+[    8s] [60/193] cumulate libctf-nobfd0-2.47-4.1
+[    8s] [61/193] cumulate libgdbm_compat4-1.26-1.6
+[    8s] [62/193] cumulate libglib-2_0-0-2.90.3-1.1
+[    8s] [63/193] cumulate libisl23-0.27-1.7
+[    8s] [64/193] cumulate libmpfr6-4.2.2-1.6
+[    8s] [65/193] cumulate libpcre2-posix3-10.50-2.1
+[    8s] [66/193] cumulate libselinux1-3.12.1-1.1
+[    8s] [67/193] cumulate libstdc++6-16.2.1+git9901-1.2
+[    8s] [68/193] cumulate perl-base-5.44.0-1.3
+[    8s] [69/193] cumulate pkgconf-2.5.1-2.1
+[    8s] [70/193] cumulate libelf1-0.196-2.2
+[    8s] [71/193] cumulate libgcrypt20-1.12.5-1.1
+[    8s] [72/193] cumulate permctl-1699_20260917-2.1
+[    8s] [73/193] cumulate libmagic1-5.48-3.1
+[    8s] [74/193] cumulate build-mkbaselibs-20261221-1.1
+[    8s] [75/193] cumulate dwz-0.17-1.2
+[    8s] [76/193] cumulate findutils-4.11.0-2.1
+[    8s] [77/193] cumulate libgmodule-2_0-0-2.90.3-1.1
+[    8s] [78/193] cumulate libgthread-2_0-0-2.90.3-1.1
+[    8s] [79/193] cumulate file-5.48-3.1
+[    8s] [80/193] cumulate libasan8-16.2.1+git9901-1.2
+[    8s] [81/193] cumulate libfdisk1-2.42.4-2.2
+[    8s] [82/193] cumulate libgobject-2_0-0-2.90.3-1.1
+[    8s] [83/193] cumulate libhwasan0-16.2.1+git9901-1.2
+[    8s] [84/193] cumulate liblsan0-16.2.1+git9901-1.2
+[    8s] [85/193] cumulate libmount1-2.42.4-2.2
+[    8s] [86/193] cumulate libmpc3-1.4.1-1.5
+[    8s] [87/193] cumulate libsubid7-4.21.1-1.1
+[    8s] [88/193] cumulate libtsan2-16.2.1+git9901-1.2
+[    8s] [89/193] cumulate libubsan1-16.2.1+git9901-1.2
+[    8s] [90/193] cumulate sed-4.10-1.5
+[    8s] [91/193] cumulate tar-1.35-10.2
+[    8s] [92/193] cumulate libdw1-0.196-2.2
+[    8s] [93/193] cumulate libsemanage2-3.12.1-1.1
+[    8s] [94/193] cumulate perl-5.44.0-1.3
+[    8s] [95/193] cumulate brp-check-suse-84.87+git20260317.a0eb4ba-1.4
+[    8s] [96/193] cumulate perl-rpm-packaging-1.3-1.4
+[    8s] [97/193] cumulate typelib-1_0-GLib-2_0-2.90.3-1.1
+[    8s] [98/193] cumulate libasm1-0.196-2.2
+[    8s] [99/193] cumulate libglibutil1-1.0.83-1.1
+[    8s] [100/193] cumulate libgirepository-2_0-0-2.90.3-1.1
+[    8s] [101/193] cumulate cpp16-16.2.1+git9901-1.2
+[    8s] [102/193] cumulate typelib-1_0-GModule-2_0-2.90.3-1.1
+[    8s] [103/193] cumulate typelib-1_0-GObject-2_0-2.90.3-1.1
+[    8s] [104/193] cumulate typelib-1_0-GLibUnix-2_0-2.90.3-1.1
+[    8s] [105/193] cumulate libgbinder1-1.1.57-1.2
+[    8s] [106/193] cumulate terminfo-base-6.6.20261212-121.1
+[    8s] [107/193] cumulate libncurses6-6.6.20261212-121.1
+[    8s] [108/193] cumulate libreadline8-8.3.6-3.2
+[    8s] [109/193] cumulate ncurses-utils-6.6.20261212-121.1
+[    8s] [110/193] cumulate bash-5.3.20-11.1
+[    8s] [111/193] cumulate lua55-5.5.0-2.1
+[    8s] [112/193] cumulate bash-sh-5.3.20-11.1
+[    8s] [113/193] cumulate compat-usrmerge-build-84.87-6.2
+[    8s] [114/193] cumulate lua-interpreter-5-4.1
+[    8s] [115/193] cumulate login_defs-4.21.1-1.1
+[    8s] [116/193] cumulate sysuser-shadow-3.3-12.4
+[    8s] [117/193] cumulate cpio-2.15-11.1
+[    8s] [118/193] cumulate cpp-16-1.2
+[    8s] [119/193] cumulate gzip-1.15-1.2
+[    8s] [120/193] cumulate make-4.4.1-3.8
+[    8s] [121/193] cumulate bzip2-1.0.8-7.2
+[    8s] [122/193] cumulate grep-3.12-1.6
+[    8s] [123/193] cumulate pkgconf-pkg-config-2.5.1-2.1
+[    8s] [124/193] cumulate xz-5.8.4-1.2
+[    8s] [125/193] cumulate gettext-runtime-mini-1.0-5.2
+[    8s] [126/193] cumulate gawk-5.4.2-1.1
+[    8s] [127/193] cumulate shared-mime-info-2.5.1-1.2
+[    8s] [128/193] cumulate coreutils-9.12-1.2
+[    8s] [129/193] cumulate elfutils-0.196-2.2
+[    8s] [130/193] cumulate linux-glibc-devel-7.4-1.1
+[    8s] [131/193] cumulate systemd-rpm-macros-26-1.4
+[    8s] [132/193] cumulate dbus-1-common-1.14.10-5.7
+[    8s] [133/193] cumulate libeconf-devel-0.8.8-1.1
+[    8s] [134/193] cumulate libffi-devel-3.5.2-2.6
+[    8s] [135/193] cumulate libxcrypt-devel-4.5.2-2.5
+[    8s] [136/193] cumulate permissions-config-1699_20260917-2.1
+[    8s] [137/193] cumulate polkit-default-privs-1550+20261222.d12494e-1.1
+[    8s] [138/193] cumulate libopenssl3-3.5.3-11.2
+[    8s] [139/193] cumulate aaa_base-84.87+git20261216.dc344c1-1.1
+[    8s] [140/193] cumulate binutils-2.47-4.1
+[    8s] [141/193] cumulate libgio-2_0-0-2.90.3-1.1
+[    8s] [142/193] cumulate rpm-4.20.1-12.2
+[    8s] [143/193] cumulate aaa_base-malloccheck-84.87+git20261216.dc344c1-1.1
+[    8s] [144/193] cumulate gio-branding-upstream-2.90.3-1.1
+[    8s] [145/193] cumulate permissions-1699_20260917-2.1
+[    8s] [146/193] cumulate rpm-config-SUSE-20250904-1.4
+[    8s] [147/193] cumulate glibc-devel-2.44-7.1
+[    8s] [148/193] cumulate libblkid-devel-2.42.4-2.2
+[    8s] [149/193] cumulate libctf0-2.47-4.1
+[    8s] [150/193] cumulate libdbus-1-3-1.14.10-5.7
+[    8s] [151/193] cumulate typelib-1_0-Gio-2_0-2.90.3-1.1
+[    8s] [152/193] cumulate rpmlint-mini-2.10.0+git20261222.28905a97-21.81
+[    8s] [153/193] cumulate glib2-tools-2.90.3-1.1
+[    8s] [154/193] cumulate build-compare-20261001T080039.deb96f7-1.2
+[    8s] [155/193] cumulate libarchive13-3.8.10-1.2
+[    8s] [156/193] cumulate librpmbuild10-4.20.1-12.2
+[    8s] [157/193] cumulate python313-base-3.13.18-5.1
+[    8s] [158/193] cumulate python314-base-3.14.11-1.1
+[    8s] [159/193] cumulate debugedit-5.1-1.8
+[    8s] [160/193] cumulate python313-packaging-26.3-1.1
+[    8s] [161/193] cumulate python314-packaging-26.3-1.1
+[    8s] [162/193] cumulate python314-setuptools-84.0.0-1.1
+[    8s] [163/193] cumulate libpython3_13-1_0-3.13.18-5.1
+[    8s] [164/193] cumulate libpython3_14-1_0-3.14.11-1.1
+[    8s] [165/193] cumulate libsepol-devel-3.12.1-1.1
+[    8s] [166/193] cumulate zlib-devel-1.3.1-3.4
+[    8s] [167/193] cumulate libstdc++6-devel-gcc16-16.2.1+git9901-1.2
+[    8s] [168/193] cumulate python314-pip-26.2.2-1.1
+[    8s] [169/193] cumulate pam-1.7.4+git1-1.1
+[    8s] [170/193] cumulate post-build-checks-84.87+git20260421.8ed5e73-1.2
+[    8s] [171/193] cumulate gettext-tools-mini-1.0-5.2
+[    8s] [172/193] cumulate dbus-1-daemon-1.14.10-5.7
+[    8s] [173/193] cumulate gcc16-16.2.1+git9901-1.2
+[    8s] [174/193] cumulate gcc16-PIE-16.2.1+git9901-1.2
+[    8s] [175/193] cumulate libstdc++-devel-16-1.2
+[    8s] [176/193] cumulate gcc-16-1.2
+[    8s] [177/193] cumulate python314-wheel-0.48.0-1.2
+[    8s] [178/193] cumulate python-rpm-packaging-20210526+a18ca48-2.1
+[    8s] [179/193] cumulate gcc16-c++-16.2.1+git9901-1.2
+[    8s] [180/193] cumulate shadow-4.21.1-1.1
+[    8s] [181/193] cumulate util-linux-2.42.4-2.2
+[    8s] [182/193] cumulate gcc-PIE-16-1.2
+[    8s] [183/193] cumulate gcc-c++-16-1.2
+[    8s] [184/193] cumulate pcre2-devel-10.50-2.1
+[    8s] [185/193] cumulate shadow-pw-mgmt-4.21.1-1.1
+[    8s] [186/193] cumulate rpm-build-4.20.1-12.2
+[    8s] [187/193] cumulate libselinux-devel-3.12.1-1.1
+[    8s] [188/193] cumulate python314-devel-3.14.11-1.1
+[    8s] [189/193] cumulate libmount-devel-2.42.4-2.2
+[    8s] [190/193] cumulate python314-Cython-3.3.1-1.2
+[    8s] [191/193] cumulate glib2-devel-2.90.3-1.1
+[    8s] [192/193] cumulate libglibutil-devel-1.0.83-1.1
+[    8s] [193/193] cumulate libgbinder-devel-1.1.57-1.2
+[    8s] now installing cumulated packages
+[    8s] Preparing...                          ########################################
+[    8s] Updating / installing...
+[    8s] system-user-root-20190513-2.21        ########################################
+[    8s] typelib-1_0-GIRepository-3_0-2.90.3-1.########################################
+[    8s] python-rpm-macros-20260912.881b918-1.2########################################
+[    8s] pkgconf-m4-2.5.1-2.1                  ########################################
+[    8s] libsemanage-conf-3.12.1-1.1           ########################################
+[    8s] file-magic-5.48-3.1                   ########################################
+[    8s] crypto-policies-20250714.cd6043a-10.1 ########################################
+[    8s] compat-usrmerge-tools-84.87-6.2       ########################################
+[    8s] filesystem-84.87-21.3                 ########################################
+[    8s] glibc-2.44-7.1                        ########################################
+[    8s] libz1-1.3.1-3.4                       ########################################
+[    8s] libgcc_s1-16.2.1+git9901-1.2          ########################################
+[    8s] libstdc++6-16.2.1+git9901-1.2         ########################################
+[    8s] libzstd1-1.6.0-2.1                    ########################################
+[    8s] libbz2-1-1.0.8-7.2                    ########################################
+[    8s] libelf1-0.196-2.2                     ########################################
+[    8s] libgmp10-6.3.0-5.7                    ########################################
+[    8s] libacl1-2.4.0-1.3                     ########################################
+[    8s] libaudit1-4.0.2-4.1                   ########################################
+[    8s] libcrypt1-4.5.2-2.5                   ########################################
+[    8s] liblzma5-5.8.4-1.2                    ########################################
+[    8s] perl-base-5.44.0-1.3                  ########################################
+[    8s] libeconf0-0.8.8-1.1                   ########################################
+[    8s] libffi8-3.5.2-2.6                     ########################################
+[    8s] libmpfr6-4.2.2-1.6                    ########################################
+[    8s] libpcre2-8-0-10.50-2.1                ########################################
+[    8s] libselinux1-3.12.1-1.1                ########################################
+[    8s] libglib-2_0-0-2.90.3-1.1              ########################################
+[    8s] libgobject-2_0-0-2.90.3-1.1           ########################################
+[    8s] typelib-1_0-GLib-2_0-2.90.3-1.1       ########################################
+[    8s] libgmodule-2_0-0-2.90.3-1.1           ########################################
+[    8s] sed-4.10-1.5                          ########################################
+[    8s] libblkid1-2.42.4-2.2                  ########################################
+[    8s] libdw1-0.196-2.2                      ########################################
+[    8s] fillup-1.42-281.8                     ########################################
+[    8s] libcap2-2.78-1.5                      ########################################
+[    8s] libuuid1-2.42.4-2.2                   ########################################
+[    8s] libmount1-2.42.4-2.2                  ########################################
+[    8s] findutils-4.11.0-2.1                  ########################################
+[    8s] libmpc3-1.4.1-1.5                     ########################################
+[    8s] libisl23-0.27-1.7                     ########################################
+[    8s] diffutils-3.12-2.1                    ########################################
+[    8s] libexpat1-2.11.0-2.1                  ########################################
+[    8s] libgomp1-16.2.1+git9901-1.2           ########################################
+[    8s] liblua5_5-5-5.5.0-2.1                 ########################################
+[    8s] libpopt0-1.19-3.1                     ########################################
+[    9s] cpp16-16.2.1+git9901-1.2              ########################################
+[    9s] permctl-1699_20260917-2.1             ########################################
+[    9s] typelib-1_0-GModule-2_0-2.90.3-1.1    ########################################
+[    9s] typelib-1_0-GObject-2_0-2.90.3-1.1    ########################################
+[    9s] libglibutil1-1.0.83-1.1               ########################################
+[    9s] dwz-0.17-1.2                          ########################################
+[    9s] libcap-ng0-0.8.5-1.8                  ########################################
+[    9s] libgdbm6-1.26-1.6                     ########################################
+[    9s] libjitterentropy3-3.6.3-2.2           ########################################
+[    9s] libmpdec4-4.0.1-2.6                   ########################################
+[    9s] libsepol2-3.12.1-1.1                  ########################################
+[    9s] libsystemd0-mini-262.2-2.2            ########################################
+[    9s] libxml2-16-2.15.4-1.2                 ########################################
+[    9s] libsemanage2-3.12.1-1.1               ########################################
+[    9s] libgdbm_compat4-1.26-1.6              ########################################
+[    9s] perl-5.44.0-1.3                       ########################################
+[    9s] perl-rpm-packaging-1.3-1.4            ########################################
+[    9s] libgbinder1-1.1.57-1.2                ########################################
+[    9s] libfdisk1-2.42.4-2.2                  ########################################
+[    9s] libasm1-0.196-2.2                     ########################################
+[    9s] libgirepository-2_0-0-2.90.3-1.1      ########################################
+[    9s] typelib-1_0-GLibUnix-2_0-2.90.3-1.1   ########################################
+[    9s] libgthread-2_0-0-2.90.3-1.1           ########################################
+[    9s] libsubid7-4.21.1-1.1                  ########################################
+[    9s] tar-1.35-10.2                         ########################################
+[    9s] libpcre2-posix3-10.50-2.1             ########################################
+[    9s] libasan8-16.2.1+git9901-1.2           ########################################
+[    9s] libhwasan0-16.2.1+git9901-1.2         ########################################
+[    9s] liblsan0-16.2.1+git9901-1.2           ########################################
+[    9s] libtsan2-16.2.1+git9901-1.2           ########################################
+[    9s] libubsan1-16.2.1+git9901-1.2          ########################################
+[    9s] libctf-nobfd0-2.47-4.1                ########################################
+[    9s] envsubst-mini-1.0-5.2                 ########################################
+[    9s] glibc-gconv-modules-extra-2.44-7.1    ########################################
+[    9s] glibc-locale-base-2.44-7.1            ########################################
+[    9s] libalternatives1-2.0+0.4f22c01-2.1    ########################################
+[    9s] alts-2.0+0.4f22c01-2.1                ########################################
+[    9s] libatomic1-16.2.1+git9901-1.2         ########################################
+[    9s] libattr1-2.6.0-1.3                    ########################################
+[    9s] libgpg-error0-1.62-1.1                ########################################
+[    9s] libgcrypt20-1.12.5-1.1                ########################################
+[    9s] libitm1-16.2.1+git9901-1.2            ########################################
+[    9s] liblz1-1.16-2.2                       ########################################
+[    9s] libmagic1-5.48-3.1                    ########################################
+[    9s] liblz4-1-1.11.1-3.1                   ########################################
+[    9s] libpcre2-16-0-10.50-2.1               ########################################
+[    9s] libpcre2-32-0-10.50-2.1               ########################################
+[    9s] libpkgconf7-2.5.1-2.1                 ########################################
+[    9s] pkgconf-2.5.1-2.1                     ########################################
+[    9s] libseccomp2-2.6.2-2.1                 ########################################
+[    9s] file-5.48-3.1                         ########################################
+[    9s] libsframe3-2.47-4.1                   ########################################
+[    9s] libsmartcols1-2.42.4-2.2              ########################################
+[    9s] patch-2.8.1-2.1                       ########################################
+[    9s] which-2.25-1.4                        ########################################
+[    9s] terminfo-base-6.6.20261212-121.1      ########################################
+[    9s] libncurses6-6.6.20261212-121.1        ########################################
+[    9s] libreadline8-8.3.6-3.2                ########################################
+[    9s] bash-5.3.20-11.1                      ########################################
+[    9s] bash-sh-5.3.20-11.1                   ########################################
+[    9s] pkgconf-pkg-config-2.5.1-2.1          ########################################
+[    9s] coreutils-9.12-1.2                    ########################################
+[   10s] binutils-2.47-4.1                     ########################################
+[   10s] libctf0-2.47-4.1                      ########################################
+[   10s] rpm-config-SUSE-20250904-1.4          ########################################
+[   10s] rpm-4.20.1-12.2                       ########################################
+[   10s] Updating /etc/sysconfig/services ...
+[   10s] grep-3.12-1.6                         ########################################
+[   10s] xz-5.8.4-1.2                          ########################################
+[   10s] gawk-5.4.2-1.1                        ########################################
+[   10s] libopenssl3-3.5.3-11.2                ########################################
+[   10s] python314-base-3.14.11-1.1            ########################################
+[   10s] libpython3_14-1_0-3.14.11-1.1         ########################################
+[   11s] python313-base-3.13.18-5.1            ########################################
+[   11s] libpython3_13-1_0-3.13.18-5.1         ########################################
+[   11s] cpio-2.15-11.1                        ########################################
+[   11s] libeconf-devel-0.8.8-1.1              ########################################
+[   11s] lua-interpreter-5-4.1                 ########################################
+[   11s] lua55-5.5.0-2.1                       ########################################
+[   11s] libblkid-devel-2.42.4-2.2             ########################################
+[   11s] python313-packaging-26.3-1.1          ########################################
+[   11s] python-rpm-packaging-20210526+a18ca48-########################################
+[   11s] python314-packaging-26.3-1.1          ########################################
+[   11s] libarchive13-3.8.10-1.2               ########################################
+[   11s] librpmbuild10-4.20.1-12.2             ########################################
+[   11s] linux-glibc-devel-7.4-1.1             ########################################
+[   11s] systemd-rpm-macros-26-1.4             ########################################
+[   11s] permissions-config-1699_20260917-2.1  ########################################
+[   11s] Updating /etc/sysconfig/security ...
+[   11s] Checking permissions and ownerships - using the permissions files
+[   11s] 	/usr/share/permissions/permissions
+[   11s] 	/usr/share/permissions/permissions.easy
+[   11s] 	/etc/permissions.local
+[   11s] permissions-1699_20260917-2.1         ########################################
+[   11s] pam-1.7.4+git1-1.1                    ########################################
+[   11s] util-linux-2.42.4-2.2                 ########################################
+[   11s] polkit-default-privs-1550+20261222.d12########################################
+[   11s] Updating /etc/sysconfig/security ...
+[   11s] can't open /etc/polkit-1/rules.d/90-default-privs.rules.new: No such file or directory
+[   11s] warning: %post(polkit-default-privs-1550+20261222.d12494e-1.1.noarch) scriptlet failed, exit status 2
+[   11s] libffi-devel-3.5.2-2.6                ########################################
+[   11s] libxcrypt-devel-4.5.2-2.5             ########################################
+[   11s] glibc-devel-2.44-7.1                  ########################################
+[   11s] gcc16-16.2.1+git9901-1.2              ########################################
+[   12s] libstdc++6-devel-gcc16-16.2.1+git9901-########################################
+[   12s] libstdc++-devel-16-1.2                ########################################
+[   12s] pcre2-devel-10.50-2.1                 ########################################
+[   12s] gcc16-c++-16.2.1+git9901-1.2          ########################################
+[   12s] gcc16-PIE-16.2.1+git9901-1.2          ########################################
+[   12s] libsepol-devel-3.12.1-1.1             ########################################
+[   12s] libselinux-devel-3.12.1-1.1           ########################################
+[   12s] libmount-devel-2.42.4-2.2             ########################################
+[   12s] zlib-devel-1.3.1-3.4                  ########################################
+[   12s] login_defs-4.21.1-1.1                 ########################################
+[   12s] shadow-4.21.1-1.1                     ########################################
+[   12s] shadow-pw-mgmt-4.21.1-1.1             ########################################
+[   12s] /usr/bin/newgidmap: setting to root:root 0755 "cap_setgid=ep". (missing capabilities)
+[   12s] /usr/bin/newuidmap: setting to root:root 0755 "cap_setuid=ep". (missing capabilities)
+[   12s] sysuser-shadow-3.3-12.4               ########################################
+[   12s] /usr/sbin/useradd -r -c User for D-Bus -d /run/dbus -U messagebus -s /usr/sbin/nologin
+[   12s] dbus-1-common-1.14.10-5.7             ########################################
+[   12s] libdbus-1-3-1.14.10-5.7               ########################################
+[   12s] dbus-1-daemon-1.14.10-5.7             ########################################
+[   12s] cpp-16-1.2                            ########################################
+[   12s] gcc-16-1.2                            ########################################
+[   12s] gcc-c++-16-1.2                        ########################################
+[   12s] python314-devel-3.14.11-1.1           ########################################
+[   12s] gzip-1.15-1.2                         ########################################
+[   12s] make-4.4.1-3.8                        ########################################
+[   12s] bzip2-1.0.8-7.2                       ########################################
+[   12s] gettext-runtime-mini-1.0-5.2          ########################################
+[   12s] gettext-tools-mini-1.0-5.2            ########################################
+[   12s] shared-mime-info-2.5.1-1.2            ########################################
+[   13s] gio-branding-upstream-2.90.3-1.1      ########################################
+[   13s] libgio-2_0-0-2.90.3-1.1               ########################################
+[   13s] glib2-tools-2.90.3-1.1                ########################################
+[   13s] No schema files found: doing nothing.
+[   13s] typelib-1_0-Gio-2_0-2.90.3-1.1        ########################################
+[   13s] glib2-devel-2.90.3-1.1                ########################################
+[   13s] No schema files found: doing nothing.
+[   13s] libglibutil-devel-1.0.83-1.1          ########################################
+[   13s] elfutils-0.196-2.2                    ########################################
+[   13s] debugedit-5.1-1.8                     ########################################
+[   13s] ncurses-utils-6.6.20261212-121.1      ########################################
+[   13s] aaa_base-84.87+git20261216.dc344c1-1.1########################################
+[   13s] Updating /etc/sysconfig/proxy ...
+[   13s] aaa_base-malloccheck-84.87+git20261216########################################
+[   13s] post-build-checks-84.87+git20260421.8e########################################
+[   13s] rpm-build-4.20.1-12.2                 ########################################
+[   13s] libgbinder-devel-1.1.57-1.2           ########################################
+[   13s] python314-Cython-3.3.1-1.2            ########################################
+[   13s] gcc-PIE-16-1.2                        ########################################
+[   13s] rpmlint-mini-2.10.0+git20261222.28905a########################################
+[   13s] python314-wheel-0.48.0-1.2            ########################################
+[   13s] compat-usrmerge-build-84.87-6.2       ########################################
+[   13s] build-compare-20261001T080039.deb96f7-########################################
+[   13s] python314-setuptools-84.0.0-1.1       ########################################
+[   13s] python314-pip-26.2.2-1.1              ########################################
+[   13s] brp-check-suse-84.87+git20260317.a0eb4########################################
+[   13s] build-mkbaselibs-20261221-1.1         ########################################
+[   13s] suse-reproducible-builds-1.0-1.3      ########################################
+[   13s] kernel-obs-build-7.4.0-1.1            ########################################
+[   14s] now finalizing build dir...
+[   14s] ... running 01-add_abuild_user_to_trusted_group
+[   14s] ... running 02-set_timezone_to_utc
+[   14s] ... running 03-set-permissions-secure
+[   14s] ... running 11-hack_uname_version_to_kernel_version
+[   14s] setting SOURCE_DATE_EPOCH_MTIME to 1798647301
+[   15s] -----------------------------------------------------------------
+[   15s] I have the following modifications for python3-gbinder.spec:
+[   15s] 3c3
+[   15s] < Release:        0
+[   15s] ---
+[   15s] > Release:        2.1
+[   15s] -----------------------------------------------------------------
+[   15s] ----- building python3-gbinder.spec (user abuild)
+[   15s] -----------------------------------------------------------------
+[   15s] -----------------------------------------------------------------
+[   16s] setting SOURCE_DATE_EPOCH_MTIME to 1798647301
+[   16s] + exec rpmbuild -ba --define '_srcdefattr (-,root,root)' --nosignature --undefine _enable_debug_packages --define 'disturl obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/6435c4aec82eaf583b65e66ecb314b5f-python3-gbinder' /home/abuild/rpmbuild/SOURCES/python3-gbinder.spec
+[   16s] using SOURCE_DATE_EPOCH with value 1798647300 as build time
+[   16s] Executing(%mkbuilddir): /usr/bin/bash -e /var/tmp/rpm-tmp.KxsJKM
+[   16s] Executing(%prep): /usr/bin/bash -e /var/tmp/rpm-tmp.YMj4U1
+[   16s] + umask 022
+[   16s] + cd /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   16s] + cd /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   16s] + rm -rf gbinder-python-86b8feba4cacd0952b010d1c3af6a29a0c146ced
+[   16s] + /usr/lib/rpm/rpmuncompress -x /home/abuild/rpmbuild/SOURCES/gbinder-python-1.3.1.tar.gz
+[   16s] + STATUS=0
+[   16s] + '[' 0 -ne 0 ']'
+[   16s] + cd gbinder-python-86b8feba4cacd0952b010d1c3af6a29a0c146ced
+[   16s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w .
+[   16s] + RPM_EC=0
+[   16s] ++ jobs -p
+[   16s] + exit 0
+[   16s] Executing(%build): /usr/bin/bash -e /var/tmp/rpm-tmp.NVsi1D
+[   16s] + umask 022
+[   16s] + cd /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   16s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/BUILDROOT
+[   16s] ++ dirname /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/BUILDROOT
+[   16s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   16s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/BUILDROOT
+[   16s] + cd gbinder-python-86b8feba4cacd0952b010d1c3af6a29a0c146ced
+[   16s] + python3.14 setup.py bdist_wheel
+[   18s] Compiling gbinder.pyx because it changed.
+[   18s] [1/1] Cythonizing gbinder.pyx
+[   18s] running bdist_wheel
+[   18s] running build
+[   18s] running build_ext
+[   18s] building 'gbinder' extension
+[   18s] gcc -fno-strict-overflow -Wsign-compare -DNDEBUG -fcf-protection -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -g -DOPENSSL_LOAD_CONF -fwrapv -fno-semantic-interposition -fcf-protection -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -g -IVendor/ -fcf-protection -O2 -Wall -U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=3 -fstack-protector-strong -funwind-tables -fasynchronous-unwind-tables -fstack-clash-protection -Werror=return-type -g -IVendor/ -fPIC -I/usr/include/gbinder -I/usr/include/gutil -I/usr/include/glib-2.0 -I/usr/lib64/glib-2.0/include -I/usr/include/python3.14 -c gbinder.c -o build/temp.linux-x86_64-cpython-314/gbinder.o
+[   30s] gcc -shared build/temp.linux-x86_64-cpython-314/gbinder.o -L/usr/lib64 -lgbinder -o build/lib.linux-x86_64-cpython-314/gbinder.cpython-314-x86_64-linux-gnu.so
+[   30s] /usr/lib/python3.14/site-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+[   30s] !!
+[   30s] 
+[   30s]         ********************************************************************************
+[   30s]         Please avoid running ``setup.py`` directly.
+[   30s]         Instead, use pypa/build, pypa/installer or other
+[   30s]         standards-based tools.
+[   30s] 
+[   30s]         This deprecation is overdue, please update your project and remove deprecated
+[   30s]         calls to avoid build errors in the future.
+[   30s] 
+[   30s]         See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
+[   30s]         ********************************************************************************
+[   30s] 
+[   30s] !!
+[   30s]   self.initialize_options()
+[   30s] installing to build/bdist.linux-x86_64/wheel
+[   30s] running install
+[   30s] running install_lib
+[   30s] creating build/bdist.linux-x86_64/wheel
+[   30s] copying build/lib.linux-x86_64-cpython-314/gbinder.cpython-314-x86_64-linux-gnu.so -> build/bdist.linux-x86_64/wheel/.
+[   30s] running install_egg_info
+[   30s] running egg_info
+[   30s] creating gbinder_python.egg-info
+[   30s] writing gbinder_python.egg-info/PKG-INFO
+[   30s] writing dependency_links to gbinder_python.egg-info/dependency_links.txt
+[   30s] writing top-level names to gbinder_python.egg-info/top_level.txt
+[   30s] writing manifest file 'gbinder_python.egg-info/SOURCES.txt'
+[   30s] reading manifest file 'gbinder_python.egg-info/SOURCES.txt'
+[   30s] reading manifest template 'MANIFEST.in'
+[   30s] adding license file 'LICENSE'
+[   30s] writing manifest file 'gbinder_python.egg-info/SOURCES.txt'
+[   30s] Copying gbinder_python.egg-info to build/bdist.linux-x86_64/wheel/./gbinder_python-1.3.1-py3.14.egg-info
+[   30s] running install_scripts
+[   30s] creating build/bdist.linux-x86_64/wheel/gbinder_python-1.3.1.dist-info/WHEEL
+[   30s] creating 'dist/gbinder_python-1.3.1-cp314-cp314-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+[   30s] adding 'gbinder.cpython-314-x86_64-linux-gnu.so'
+[   30s] adding 'gbinder_python-1.3.1.dist-info/licenses/LICENSE'
+[   30s] adding 'gbinder_python-1.3.1.dist-info/METADATA'
+[   30s] adding 'gbinder_python-1.3.1.dist-info/WHEEL'
+[   30s] adding 'gbinder_python-1.3.1.dist-info/top_level.txt'
+[   30s] adding 'gbinder_python-1.3.1.dist-info/RECORD'
+[   30s] removing build/bdist.linux-x86_64/wheel
+[   30s] + RPM_EC=0
+[   30s] ++ jobs -p
+[   30s] + exit 0
+[   30s] Executing(%install): /usr/bin/bash -e /var/tmp/rpm-tmp.h5UL8l
+[   30s] + umask 022
+[   30s] + cd /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   30s] + /usr/bin/rm -rf /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/BUILDROOT
+[   30s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   30s] + /usr/bin/mkdir /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/BUILDROOT
+[   30s] + cd gbinder-python-86b8feba4cacd0952b010d1c3af6a29a0c146ced
+[   30s] + python3.14 -m pip install --root /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/BUILDROOT --prefix /usr --no-deps --no-index --no-build-isolation dist/gbinder_python-1.3.1-cp314-cp314-linux_x86_64.whl
+[   31s] WARNING: Disabling truststore because of missing certificates
+[   31s] Processing ./dist/gbinder_python-1.3.1-cp314-cp314-linux_x86_64.whl
+[   31s] Installing collected packages: gbinder-python
+[   31s] Successfully installed gbinder-python-1.3.1
+[   31s] + /usr/lib/rpm/brp-compress
+[   31s] + /usr/lib/rpm/brp-suse
+[   31s] calling /usr/lib/rpm/brp-suse.d/brp-05-permissions
+[   31s] calling /usr/lib/rpm/brp-suse.d/brp-15-strip-debug
+[   31s] calling /usr/lib/rpm/brp-suse.d/brp-25-symlink
+[   31s] calling /usr/lib/rpm/brp-suse.d/brp-50-generate-fips-hmac
+[   31s] calling /usr/lib/rpm/brp-suse.d/brp-75-ar
+[   31s] Executing(%check): /usr/bin/bash -e /var/tmp/rpm-tmp.3RhWOs
+[   31s] + umask 022
+[   31s] + cd /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   31s] + cd gbinder-python-86b8feba4cacd0952b010d1c3af6a29a0c146ced
+[   31s] + PYTHONPATH=/home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/BUILDROOT/usr/lib64/python3.14/site-packages
+[   31s] + python3.14 -c 'import gbinder; assert hasattr(gbinder, "ServiceManager")'
+[   31s] + RPM_EC=0
+[   31s] ++ jobs -p
+[   31s] + exit 0
+[   31s] Processing files: python3-gbinder-1.3.1-2.1.x86_64
+[   31s] Executing(%license): /usr/bin/bash -e /var/tmp/rpm-tmp.pfWvZ9
+[   31s] + umask 022
+[   31s] + cd /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   31s] + cd gbinder-python-86b8feba4cacd0952b010d1c3af6a29a0c146ced
+[   31s] + LICENSEDIR=/home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/BUILDROOT/usr/share/licenses/python3-gbinder
+[   31s] + export LC_ALL=C.UTF-8
+[   31s] + LC_ALL=C.UTF-8
+[   31s] + export LICENSEDIR
+[   31s] + /usr/bin/mkdir -p /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/BUILDROOT/usr/share/licenses/python3-gbinder
+[   31s] + cp -pr /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/gbinder-python-86b8feba4cacd0952b010d1c3af6a29a0c146ced/LICENSE /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/BUILDROOT/usr/share/licenses/python3-gbinder
+[   31s] + RPM_EC=0
+[   31s] ++ jobs -p
+[   31s] + exit 0
+[   31s] /usr/lib/rpm/pythondistdeps.py:129: DeprecationWarning: Version._version is private and will be removed soon
+[   31s]   if isinstance(version._version, str):
+[   31s] /usr/lib/rpm/pythondistdeps.py:132: DeprecationWarning: Version._version is private and will be removed soon
+[   31s]   self.epoch = version._version.epoch
+[   31s] /usr/lib/rpm/pythondistdeps.py:133: DeprecationWarning: Version._version is private and will be removed soon
+[   31s]   self.version = list(version._version.release)
+[   31s] /usr/lib/rpm/pythondistdeps.py:134: DeprecationWarning: Version._version is private and will be removed soon
+[   31s]   self.pre = version._version.pre
+[   31s] /usr/lib/rpm/pythondistdeps.py:135: DeprecationWarning: Version._version is private and will be removed soon
+[   31s]   self.dev = version._version.dev
+[   31s] /usr/lib/rpm/pythondistdeps.py:136: DeprecationWarning: Version._version is private and will be removed soon
+[   31s]   self.post = version._version.post
+[   31s] Provides: python3-gbinder = 1.3.1-2.1 python3-gbinder(x86-64) = 1.3.1-2.1 python3.14dist(gbinder-python) = 1.3.1 python3dist(gbinder-python) = 1.3.1
+[   31s] Requires(rpmlib): rpmlib(CompressedFileNames) <= 3.0.4-1 rpmlib(FileDigests) <= 4.6.0-1 rpmlib(PayloadFilesHavePrefix) <= 4.0-1
+[   31s] Requires: libc.so.6()(64bit) libc.so.6(GLIBC_2.14)(64bit) libc.so.6(GLIBC_2.2.5)(64bit) libc.so.6(GLIBC_2.3.4)(64bit) libc.so.6(GLIBC_2.4)(64bit) libgbinder.so.1()(64bit) python(abi) = 3.14
+[   31s] Checking for unpackaged file(s): /usr/lib/rpm/check-files /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build/BUILDROOT
+[   31s] Wrote: /home/abuild/rpmbuild/SRPMS/python3-gbinder-1.3.1-2.1.src.rpm
+[   31s] Wrote: /home/abuild/rpmbuild/RPMS/x86_64/python3-gbinder-1.3.1-2.1.x86_64.rpm
+[   31s] Executing(rmbuild): /usr/bin/bash -e /var/tmp/rpm-tmp.YcrqMD
+[   31s] + umask 022
+[   31s] + cd /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   31s] + test -d /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   31s] + /usr/bin/chmod -Rf a+rX,u+w,g-w,o-w /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   31s] + rm -rf /home/abuild/rpmbuild/BUILD/python3-gbinder-1.3.1-build
+[   31s] + RPM_EC=0
+[   31s] ++ jobs -p
+[   31s] + exit 0
+[   32s] ... checking for files with abuild user/group
+[   32s] ... running 00-check-install-rpms
+[   32s] ... installing all built rpms
+[   32s] Verifying packages...
+[   32s] Preparing packages...
+[   32s] python3-gbinder-1.3.1-2.1.x86_64
+[   32s] ... running 50-check-binary-kernel-log
+[   32s] ... running 50-check-core-files
+[   32s] ... checking for core files
+[   32s] ... running 50-check-debuginfo
+[   32s] ... testing for empty debuginfo packages
+[   32s] ... running 50-check-filelist
+[   32s] ... checking filelist
+[   32s] ... running 50-check-gconf-scriptlets
+[   32s] ... testing GConf scriptlet presence
+[   32s] ... running 50-check-installtest
+[   32s] ... testing for pre/postinstall scripts that are not idempotent
+[   32s] ... running 50-check-invalid-provides
+[   32s] ... running 50-check-invalid-requires
+[   32s] ... running 50-check-kernel-build-id
+[   32s] ... running 50-check-lanana
+[   32s] ... running 50-check-libtool-deps
+[   32s] ... testing devel dependencies required by libtool .la files
+[   32s]     (can be skipped by "skip-check-libtool-deps" anywhere in spec)
+[   32s] ... running 50-check-packaged-twice
+[   32s] ... running 50-check-permissions
+[   32s] ... testing for modified permissions
+[   32s] ... running 98-revert-uname-hack
+[   32s] ... running 99-check-remove-rpms
+[   32s] ... removing all built rpms
+[   32s]     (order: reverse python3-gbinder)
+[   32s] 
+[   32s] RPMLINT report:
+[   32s] ===============
+[   32s] ============================ rpmlint session starts ============================
+[   32s] rpmlint: 2.10.0
+[   32s] configuration:
+[   32s]     /opt/testing/lib64/python3.13/rpmlint/configdefaults.toml
+[   32s]     /opt/testing/share/rpmlint/cron-whitelist.toml
+[   32s]     /opt/testing/share/rpmlint/dbus-services.toml
+[   32s]     /opt/testing/share/rpmlint/device-files-whitelist.toml
+[   32s]     /opt/testing/share/rpmlint/licenses.toml
+[   32s]     /opt/testing/share/rpmlint/opensuse.toml
+[   32s]     /opt/testing/share/rpmlint/pam-modules.toml
+[   32s]     /opt/testing/share/rpmlint/permissions-whitelist.toml
+[   32s]     /opt/testing/share/rpmlint/pie-executables.toml
+[   32s]     /opt/testing/share/rpmlint/polkit-rules-whitelist.toml
+[   32s]     /opt/testing/share/rpmlint/scoring.toml
+[   32s]     /opt/testing/share/rpmlint/security.toml
+[   32s]     /opt/testing/share/rpmlint/sudoers-whitelist.toml
+[   32s]     /opt/testing/share/rpmlint/sysctl-whitelist.toml
+[   32s]     /opt/testing/share/rpmlint/systemd-tmpfiles.toml
+[   32s]     /opt/testing/share/rpmlint/users-groups.toml
+[   32s]     /opt/testing/share/rpmlint/varlink-whitelist.toml
+[   32s]     /opt/testing/share/rpmlint/world-writable-whitelist.toml
+[   32s]     /opt/testing/share/rpmlint/zypper-plugins.toml
+[   32s] checks: 43, packages: 2
+[   32s] 
+[   32s] python3-gbinder.x86_64: W: unstripped-binary-or-object /usr/lib64/python3.14/site-packages/gbinder.cpython-314-x86_64-linux-gnu.so
+[   32s] This executable should be stripped of debugging symbols, in order to take less
+[   32s] space and be loaded faster. This is usually done automatically at buildtime by
+[   32s] rpm.
+[   32s] 
+[   32s] Check time report (>1% & >0.1s):
+[   32s]     Check                            Duration (in s)   Fraction (in %)  Checked files
+[   32s]     TOTAL                                        0.1             100.0               
+[   32s] 
+[   32s]  2 packages and 0 specfiles checked; 0 errors, 1 warnings, 8 filtered, 0 badness; has taken 0.1 s 
+[   32s] 
+[   32s] ... creating baselibs
+[   32s] setting SOURCE_DATE_EPOCH_MTIME to 1798647301
+[   32s] ... running 01-delete-x86_64-subarches
+[   32s] ... comparing built packages with the former built
+[   32s] /usr/lib/build/pkg-diff.sh
+[   32s] compare /.build.oldpackages/python3-gbinder-1.3.1-1.1.src.rpm /home/abuild/rpmbuild/SRPMS/python3-gbinder-1.3.1-2.1.src.rpm
+[   33s] comparing the rpm tags of python3-gbinder
+[   33s] --- old-rpm-tags
+[   33s] +++ new-rpm-tags
+[   33s] @@ -12 +12 @@
+[   33s] -obs://build.opensuse.org/home:Boo15mario home:Boo15mario:AccessOS / openSUSE_Tumbleweed obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/1612fa8572e87dc8c2d95ecf7d1d5557-python3-gbinder
+[   33s] +obs://build.opensuse.org/home:Boo15mario home:Boo15mario:AccessOS / openSUSE_Tumbleweed obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/6435c4aec82eaf583b65e66ecb314b5f-python3-gbinder
+[   33s] @@ -95 +95 @@
+[   33s] -python3-gbinder.spec d1115813b3be27054af4971e9faaa4e6c2bf6a09b5967269aaa60eacf54447bf 32
+[   33s] +python3-gbinder.spec c14f69f328eb2183305015dde2446bb21bf88c181e12b2804c407a0b8cbce046 32
+[   33s] comparing rpmtags
+[   33s] --- old-rpmtags
+[   33s] +++ new-rpmtags
+[   33s] @@ -3,7 +3,7 @@
+[   33s]  Cython extension module allowing Python code to call libgbinder,
+[   33s]  the Android binder client library. Required by Waydroid to talk
+[   33s]  to the Android container's binder devices.
+[   33s] -obs://build.opensuse.org/home:Boo15mario home:Boo15mario:AccessOS / openSUSE_Tumbleweed obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/1612fa8572e87dc8c2d95ecf7d1d5557-python3-gbinder
+[   33s] +obs://build.opensuse.org/home:Boo15mario home:Boo15mario:AccessOS / openSUSE_Tumbleweed obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/6435c4aec82eaf583b65e66ecb314b5f-python3-gbinder
+[   33s]  GPL-3.0-or-later
+[   33s]  Unspecified https://github.com/waydroid/gbinder-python (none) (none) (none)
+[   33s]  (none) 4.20.1 (none)
+[   33s] RPM meta information is different
+[   33s] ... saving statistics
+[   33s] ... saving built packages
+[   33s] RPMS/x86_64/python3-gbinder-1.3.1-2.1.x86_64.rpm
+[   33s] SRPMS/python3-gbinder-1.3.1-2.1.src.rpm
+[   33s] OTHER/_statistics
+[   33s] OTHER/rpmlint.log
+[   33s] 
+[   33s] h02-ch2c finished "build python3-gbinder.spec" at Wed Dec 30 16:23:12 UTC 2026.
+[   33s] 
+[   33s] ### VM INTERACTION START ###
+[   33s] [   28.917320][    T1] sysrq: Power Off
+[   33s] ### VM INTERACTION END ###
+[   33s] build: extracting built packages...
+[   33s] RPMS/x86_64/python3-gbinder-1.3.1-2.1.x86_64.rpm
+[   33s] SRPMS/python3-gbinder-1.3.1-2.1.src.rpm
+[   33s] OTHER/_statistics
+[   33s] OTHER/rpmlint.log

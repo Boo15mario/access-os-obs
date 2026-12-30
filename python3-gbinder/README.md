@@ -1,48 +1,21 @@
 # python3-gbinder — OBS packaging for Access OS
 
-Packaging record for the `python3-gbinder` RPM in the OBS project
-[home:Boo15mario:AccessOS](https://build.opensuse.org/package/show/home:Boo15mario:AccessOS/python3-gbinder),
-built for `openSUSE_Tumbleweed` (x86_64).
+Recipe for [home:Boo15mario:AccessOS/python3-gbinder](https://build.opensuse.org/package/show/home:Boo15mario:AccessOS/python3-gbinder), openSUSE_Tumbleweed x86_64.
 
-- Package: **python3-gbinder 1.1.1-1**, GPL-3.0-or-later.
-- OBS build: **not yet submitted** — staged 2026-12-22, upload-ready.
-- What it is: the Cython extension module that lets Python call
-  libgbinder — the top of the Waydroid binder chain
-  (libglibutil -> libgbinder -> python3-gbinder -> waydroid).
-  Not in Tumbleweed (verified 2026-12-22 against
-  openSUSE:Factory and the oss metadata).
+## 1.3.1 update
 
-## Adaptation notes
+- Upstream tag `1.3.1` resolves to `86b8feba4cacd0952b010d1c3af6a29a0c146ced`.
+- Pinned GitHub archive is renamed `gbinder-python-1.3.1.tar.gz`; SHA256 `9fb823fc7fd1af728cd4553c6a0c9fa91c347a7b6cdd42c6cf0a4f3bf04a107b`.
+- Dropped `cython3-noexcept.patch`: all nine added callback declarations are present exactly upstream. All five reverse-patch hunks succeed with offsets/fuzz because surrounding source evolved. No patch hunk remains needed.
+- Updated `%setup` for the full-commit archive root. Upstream now calls `cythonize()` unconditionally; its former `--cython` option is removed from the build command.
+- Keeps the original Python 3.14 target and dependency chain: libglibutil -> libgbinder -> python3-gbinder -> Waydroid.
+- Added a real installed-buildroot import/ServiceManager assertion in `%check`.
+- Preserved the old packaging history in a valid SUSE `.changes` file.
 
-- Upstream moved from erfanoabdi/gbinder-python to the waydroid
-  org (waydroid/gbinder-python); its tags are named
-  `upstream/<version>`, so the GitHub archive's top directory is
-  gbinder-python-upstream-1.1.1 — the spec's %setup -n accounts
-  for it, and the staged tarball is the archive renamed to
-  gbinder-python-1.1.1.tar.gz.
-- The archive ships only gbinder.pyx (no pregenerated C), so the
-  extension is cythonised at build time: the spec runs
-  `setup.py --cython bdist_wheel` (the --cython switch is
-  upstream's own) and pip-installs the wheel, the same shape as
-  piper-tts. BuildRequires python314-Cython accordingly.
-- Like piper-tts and muse-cli, the spec targets Tumbleweed's
-  primary Python flavour (3.14) directly; the package keeps
-  upstream's Debian name python3-gbinder, which is also the name
-  waydroid's dependency list uses.
-- Build order on OBS: libglibutil, then libgbinder, then this.
+OBS source revision 5, srcmd5 `6435c4aec82eaf583b65e66ecb314b5f`, builds `1.3.1-2.1`. Revision 4 was the initial update; revision 5 removes a macro-in-comment warning only. Import, install/remove and filelist checks passed. Final rpmlint: 0 errors, 1 inherited unstripped-binary warning, 8 filtered, 0 badness. No warning filter added or unrelated package changed.
 
-## Local validation note
+Publication evidence is recorded separately in `PUBLICATION.json` and `evidence-1.3.1/`. **Public publication remains blocked** by the unrelated linda-python/lnvda chain awaiting Factory webkitgtk:gtk3. The previous 1.1.1-3.6 remains public; the new 1.3.1-2.1 URL is not yet available. Build success alone is not publication. No real Android binder/container runtime test is claimed.
 
-The spec parses clean (`rpmspec -P`). A full local build was
-**not** possible on the staging VM: it has Python 3.12 only (the
-spec targets 3.14) and no libgbinder-devel. First-build watch
-item on OBS: whether gbinder.pyx (written for older Cython)
-cythonises cleanly under Tumbleweed's Cython 3.x — if it does
-not, the fix is a small patch to the .pyx, not a redesign.
+## COPR scope
 
-## Sources
-
-| Source | sha256 |
-|---|---|
-| python3-gbinder.spec | 734ee698cb88affaaf35a37fbd38ebb4ccf186ae676cbbc390ac75aa2a405ffb |
-| gbinder-python-1.1.1.tar.gz | 133399faae9245da33a2136a12ff5fa2820e56412a735b7506f15981f00ab56b |
+No python3-gbinder recipe or gbinder reference exists in any discovered access-copr remote branch (main, config-wm-release12-stage, miracle-wm-0.13-stage), nor package history. Conditional COPR recipe staging is not applicable. No COPR submission or credential discovery was attempted.

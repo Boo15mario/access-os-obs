@@ -1,0 +1,32 @@
+{
+  "package": "python3-gbinder",
+  "project": "home:Boo15mario:AccessOS",
+  "repository": "openSUSE_Tumbleweed",
+  "arch": "x86_64",
+  "upstream_version": "1.3.1",
+  "upstream_commit": "86b8feba4cacd0952b010d1c3af6a29a0c146ced",
+  "obs_revision": "5",
+  "obs_srcmd5": "6435c4aec82eaf583b65e66ecb314b5f",
+  "build": {
+    "status": "SUCCEEDED",
+    "rpm": "python3-gbinder-1.3.1-2.1.x86_64.rpm",
+    "rpm_sha256": "7933408d0e66aa2f407ddef1ad321466f644b98b98bf407502ab5f20b564f997",
+    "finished_utc": "2026-12-30T16:23:12Z",
+    "check": "Installed-buildroot Python 3.14 import gbinder and ServiceManager assertion passed",
+    "rpmlint": "0 errors, 1 inherited unstripped-binary warning, 8 filtered, 0 badness"
+  },
+  "publication": {
+    "status": "PENDING-BLOCKED",
+    "reason": "Repository blocked by unrelated linda-python/lnvda dependency chain awaiting Factory webkitgtk:gtk3 rebuild; no unrelated flags or recipes changed",
+    "last_verified_public_rpm": "python3-gbinder-1.1.1-3.6.x86_64.rpm",
+    "last_verified_public_sha256": "90a78a1bad41f54c9c2c1fac06b69064f870e7d726244ba42838129eab583622",
+    "expected_new_public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/x86_64/python3-gbinder-1.3.1-2.1.x86_64.rpm",
+    "public_payload_verified": false
+  },
+  "copr": {
+    "status": "NOT-APPLICABLE",
+    "reason": "No python3-gbinder recipe in any discovered access-copr branch or package history",
+    "submitted": false
+  },
+  "runtime_acceptance_claimed": false
+}
