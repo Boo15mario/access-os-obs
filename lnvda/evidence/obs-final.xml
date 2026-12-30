@@ -1,0 +1,11 @@
+<resultlist state="7506a5725d060d5240a4c9f06b8953d0">
+  <result project="home:Boo15mario:AccessOS" repository="openSUSE_Tumbleweed" arch="x86_64" code="building" state="building">
+    <status package="linda-python" code="building">
+      <details>building on i01-ch2b:3</details>
+    </status>
+    <status package="lnvda" code="blocked">
+      <details>linda-python</details>
+    </status>
+    <status package="mathcat-for-c" code="succeeded"/>
+  </result>
+</resultlist>

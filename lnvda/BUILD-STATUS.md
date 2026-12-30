@@ -34,6 +34,16 @@ Public repository was re-downloaded: old main/keyd snapshot
 against metadata SHA512 and queried for actual version/payload.
 No new snapshot publication is claimed.
 
+Final status checkpoint, 2026-12-30 20:26 UTC: the Factory WebKit stall
+cleared naturally. AccessOS state is now building; linda-python rev2 is
+building on i01-ch2b:3, lnvda rev4 is blocked ONLY on linda-python, and
+mathcat-for-c rev3 succeeded. The snapshot itself did not change WebKit
+requirements. Native build/install proof passed, but the OBS scheduler
+build and public release remain pending. The buildinfo targets new version
+2026.3.1+git20261229062010.ca81ee54b4-1.1. Final public metadata still serves
+the Dec23 main/keyd; both old RPMs were re-downloaded and SHA512 verified.
+See evidence/obs-final.xml and public-final-verification.json.
+
 Check scheduler:
 
     osc api '/build/home:Boo15mario:AccessOS/_result?package=lnvda&package=linda-python&package=mathcat-for-c&view=status'
