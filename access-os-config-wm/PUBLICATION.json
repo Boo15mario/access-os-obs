@@ -4,7 +4,7 @@
   "upstream_commit": "9e36e2719112f3400c470c497c0fee7b7729d758",
   "parity_release": 13,
   "obs_generated_rpm_release": "15.1",
-  "status": "build succeeded; public download pending repository publication",
+  "status": "publication blocked: repository blocked on unrelated Factory WebKit dependencies; config-wm build succeeded",
   "public_verification": false,
   "build_tests_passed": 43,
   "rpmlint": {
@@ -62,5 +62,54 @@
     "scriptlets_unchanged": true,
     "old_regular_files": 65,
     "new_regular_files": 67
+  },
+  "publication_blocker": {
+    "at_utc": "2026-12-30T16:57:06Z",
+    "obs_source_revision": 15,
+    "srcmd5": "91a2bcd53fbe0d56372af969c206a456",
+    "config_wm_build_status": "succeeded",
+    "repository_state": "blocked",
+    "blockers": [
+      "linda-python: Factory WebKit dependencies",
+      "lnvda: linda-python and Factory WebKit dependencies"
+    ],
+    "requested_public_url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-0.1.0-15.1.noarch.rpm",
+    "requested_public_http_status": 404,
+    "previous_release_serving": [
+      {
+        "name": "access-os-config-wm",
+        "version": {
+          "epoch": "0",
+          "ver": "0.1.0",
+          "rel": "13.1"
+        },
+        "url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-0.1.0-13.1.noarch.rpm",
+        "sha256": "d20fbac3003124a8861d0bc82bd0dc703503158731cef6576ad57f56c7bfebd5",
+        "public_download_checksum_verified": true
+      },
+      {
+        "name": "access-os-config-wm-branding-access-os",
+        "version": {
+          "epoch": "0",
+          "ver": "0.1.0",
+          "rel": "13.1"
+        },
+        "url": "https://download.opensuse.org/repositories/home:/Boo15mario:/AccessOS/openSUSE_Tumbleweed/noarch/access-os-config-wm-branding-access-os-0.1.0-13.1.noarch.rpm",
+        "sha256": "421a1a51e384ec11be681f2775a89f7b4d9e7cbe9686fde4e376017a4a4485ae",
+        "public_download_checksum_verified": true
+      }
+    ],
+    "public_repodata_checksums_verified": true,
+    "public_verification_release13": false,
+    "no_unrelated_flags_changed": true
+  },
+  "branding_built_payload": {
+    "rpm": "built-branding.rpm",
+    "sha256": "91db5cb140bc352626f68f96608dbe3f9b29aded9007d79d84bef38dc25dfed5",
+    "version": "0.1.0",
+    "release": "15.1",
+    "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/91a2bcd53fbe0d56372af969c206a456-access-os-config-wm",
+    "regular_files_unchanged": 4,
+    "file_modes_owners_flags_unchanged": true
   }
 }

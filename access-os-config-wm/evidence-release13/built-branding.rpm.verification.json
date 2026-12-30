@@ -1,0 +1,9 @@
+{
+  "rpm": "built-branding.rpm",
+  "sha256": "91db5cb140bc352626f68f96608dbe3f9b29aded9007d79d84bef38dc25dfed5",
+  "version": "0.1.0",
+  "release": "15.1",
+  "disturl": "obs://build.opensuse.org/home:Boo15mario:AccessOS/openSUSE_Tumbleweed/91a2bcd53fbe0d56372af969c206a456-access-os-config-wm",
+  "regular_files_unchanged": 4,
+  "file_modes_owners_flags_unchanged": true
+}

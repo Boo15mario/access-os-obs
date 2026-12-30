@@ -1,65 +1,72 @@
 [
   {
     "repository": "access-os-config",
-    "ref": "d95a758f7773ba35601779eef4a289cdf322500e",
+    "ref": "9e36e2719112f3400c470c497c0fee7b7729d758",
     "path": "access-os-config-wm.spec",
     "sha256": "407b24db2ca7b4ce7645cd6937305d812e5c7d64618b7c19e385c16ed4f6370d",
     "exact_remote_bytes": true
   },
   {
     "repository": "access-os-config",
-    "ref": "d95a758f7773ba35601779eef4a289cdf322500e",
+    "ref": "9e36e2719112f3400c470c497c0fee7b7729d758",
+    "path": "tests/test-release13.py",
+    "sha256": "bc7562a351add8d575cf9263238e413b06218ea0c6f121fb2c49d6ca14e67dbf",
+    "exact_remote_bytes": true
+  },
+  {
+    "repository": "access-os-config",
+    "ref": "9e36e2719112f3400c470c497c0fee7b7729d758",
     "path": "wm-hyprland/usr/libexec/access-os-hypr-access-load",
     "sha256": "36a2643dfe9cfb047f3868f12fdb55c890d3910e8f962c8c086f348168dc53bd",
     "exact_remote_bytes": true
   },
   {
     "repository": "access-os-config",
-    "ref": "d95a758f7773ba35601779eef4a289cdf322500e",
+    "ref": "9e36e2719112f3400c470c497c0fee7b7729d758",
     "path": "wm-hyprland/usr/share/access-os/wm-hyprland/migrations/2026123001-hypr-access-autostart.sh",
-    "sha256": "37dda79279f007800f3adaf0f57a2417aca08e7aa2d7acce6c1c5fae453cdc4d",
+    "sha256": "45b7a5b1a53ee6d77ede969c474989bbce37a2d477e02d82751b0bf5a96f285a",
     "exact_remote_bytes": true
   },
   {
     "repository": "access-copr",
-    "ref": "dbef4ea7930ded91c44a16a29ac4798fc92afcd6",
+    "ref": "b067a3fcf69afa5250345ccabb5d34c48c28f21c",
     "path": "access-os-config-wm/access-os-config-wm.spec",
     "sha256": "407b24db2ca7b4ce7645cd6937305d812e5c7d64618b7c19e385c16ed4f6370d",
     "exact_remote_bytes": true
   },
   {
     "repository": "access-copr",
-    "ref": "dbef4ea7930ded91c44a16a29ac4798fc92afcd6",
+    "ref": "b067a3fcf69afa5250345ccabb5d34c48c28f21c",
     "path": "access-os-config-wm/README.md",
-    "sha256": "24c892209797a3498b6d4a8ebadc1d448b9e1ad6a563924a9a70d3df2ea95cc6",
+    "sha256": "d5ad4b1b4cfd2c80c95d2101729561f52ec3d5a7a386ef2536ba4c20450c4094",
     "exact_remote_bytes": true
   },
   {
     "repository": "access-copr",
-    "ref": "dbef4ea7930ded91c44a16a29ac4798fc92afcd6",
+    "ref": "b067a3fcf69afa5250345ccabb5d34c48c28f21c",
     "path": "access-os-config-wm/STAGING-VERIFICATION.json",
-    "sha256": "e1030442407823d2b492c34321656b92aa7403ef8e9cbac7b0934c18de23e0ba",
+    "sha256": "453519416906e1dcfea7c0e2ff3d2d05251e5864dd6c6de3f11a969e73be556c",
     "exact_remote_bytes": true
   },
   {
     "repository": "access-os-obs",
-    "ref": "7c53e8bd3206ab37e549f61d48d58454f60d2ce4",
+    "ref": "e5208fa74c559126fb86e55af8a92c5e2182cda8",
     "path": "access-os-config-wm/access-os-config-wm.spec",
-    "sha256": "03c6c09e61b45de50fb467376000ad02d94fc77c7c1332dfe128a4e6d35c1310",
+    "sha256": "8a189ea756f7ad7eed4db14be8fa2e6a9656c398adafcfef8a9871acc3555c73",
     "exact_remote_bytes": true
   },
   {
     "repository": "access-os-obs",
-    "ref": "7c53e8bd3206ab37e549f61d48d58454f60d2ce4",
-    "path": "access-os-config-wm/access-os-config-release13-d95a758.tar.gz",
-    "sha256": "5e2c37c9e4e4fd7c1dd38aeac0b7867c268807e0af689953c808695ef85f6b4a",
+    "ref": "e5208fa74c559126fb86e55af8a92c5e2182cda8",
+    "path": "access-os-config-wm/access-os-config-release13-9e36e27.tar.gz",
+    "sha256": "d0d6439e8c34fca598ca9da6e3d94293fd4c4f83cd20854ce929a40c35f994fe",
     "exact_remote_bytes": true
   },
   {
     "repository": "access-os-obs",
-    "ref": "7c53e8bd3206ab37e549f61d48d58454f60d2ce4",
+    "ref": "e5208fa74c559126fb86e55af8a92c5e2182cda8",
     "path": "access-os-config-wm/PUBLICATION.json",
-    "sha256": "2562dcfb5c92de538d17ab8e9e721dec413ffe8ace2b862791bec33742e3ba96",
+    "sha256": "12ea7b103feb5e34d0d78c3ff3d693f35d71d2b91c4a3f48eef0361ef655c596",
     "exact_remote_bytes": true
   }
 ]

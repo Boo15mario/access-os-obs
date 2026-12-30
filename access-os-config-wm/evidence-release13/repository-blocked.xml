@@ -1,0 +1,75 @@
+<resultlist state="42bb0b241d720ebb4f8cf00e67b73025">
+  <result project="home:Boo15mario:AccessOS" repository="openSUSE_Tumbleweed" arch="x86_64" code="blocked" state="blocked">
+    <status package="access-os-arcade-config" code="succeeded"/>
+    <status package="access-os-branding" code="succeeded"/>
+    <status package="access-os-config-wm" code="succeeded"/>
+    <status package="access-os-plymouth-theme" code="succeeded"/>
+    <status package="access-os-waylock" code="succeeded"/>
+    <status package="aquamarine" code="succeeded"/>
+    <status package="audiocpp-tts-model-kokoro-mul" code="succeeded"/>
+    <status package="blindpilot" code="succeeded"/>
+    <status package="codex-cli" code="succeeded"/>
+    <status package="firmware-manager" code="succeeded"/>
+    <status package="hypr-access-announcer" code="succeeded"/>
+    <status package="hyprcursor" code="succeeded"/>
+    <status package="hyprgraphics" code="succeeded"/>
+    <status package="hypridle" code="succeeded"/>
+    <status package="hyprland" code="succeeded"/>
+    <status package="hyprland-protocols" code="succeeded"/>
+    <status package="hyprlang" code="succeeded"/>
+    <status package="hyprutils" code="succeeded"/>
+    <status package="hyprwayland-scanner" code="succeeded"/>
+    <status package="hyprwire" code="succeeded"/>
+    <status package="libgbinder" code="succeeded"/>
+    <status package="libglibutil" code="succeeded"/>
+    <status package="linda-python" code="blocked">
+      <details>webkitgtk3-devel, typelib-1_0-JavaScriptCore-4_1, typelib-1_0-WebKit2-4_1, typelib-1_0-WebKit2WebExtension-4_1, libjavascriptcoregtk-4_1-0, libwebkit2gtk-4_1-0, webkit2gtk-4_1-injected-bundles</details>
+    </status>
+    <status package="linux-tts" code="succeeded"/>
+    <status package="lnvda" code="blocked">
+      <details>linda-python, libjavascriptcoregtk-4_1-0, libwebkit2gtk-4_1-0, webkit2gtk-4_1-injected-bundles</details>
+    </status>
+    <status package="mathcat-for-c" code="succeeded"/>
+    <status package="minder-kmp" code="failed"/>
+    <status package="miracle-wm" code="succeeded"/>
+    <status package="muse-cli" code="succeeded"/>
+    <status package="piper-tts" code="succeeded"/>
+    <status package="piper-voice-en-gb-alba-medium" code="succeeded"/>
+    <status package="piper-voice-en-gb-aru-medium" code="succeeded"/>
+    <status package="piper-voice-en-gb-cori-high" code="succeeded"/>
+    <status package="piper-voice-en-gb-cori-medium" code="succeeded"/>
+    <status package="piper-voice-en-gb-jenny-dioco-medium" code="succeeded"/>
+    <status package="piper-voice-en-gb-vctk-medium" code="succeeded"/>
+    <status package="piper-voice-en-us" code="succeeded"/>
+    <status package="piper-voice-en-us-bryce-medium" code="succeeded"/>
+    <status package="piper-voice-en-us-hifi-tts-92-medium" code="succeeded"/>
+    <status package="piper-voice-en-us-joe-medium" code="succeeded"/>
+    <status package="piper-voice-en-us-john-medium" code="succeeded"/>
+    <status package="piper-voice-en-us-kathleen-medium" code="succeeded"/>
+    <status package="piper-voice-en-us-kristin-medium" code="succeeded"/>
+    <status package="piper-voice-en-us-libritts-high" code="succeeded"/>
+    <status package="piper-voice-en-us-ljspeech-high" code="succeeded"/>
+    <status package="piper-voice-en-us-ljspeech-medium" code="succeeded"/>
+    <status package="piper-voice-en-us-mike-medium" code="succeeded"/>
+    <status package="piper-voice-en-us-norman-medium" code="succeeded"/>
+    <status package="piper-voice-en-us-reza-ibrahim-medium" code="succeeded"/>
+    <status package="piper-voice-en-us-sam-medium" code="succeeded"/>
+    <status package="procwatch" code="succeeded"/>
+    <status package="python3-gbinder" code="succeeded"/>
+    <status package="system76-acpi-dkms" code="succeeded"/>
+    <status package="system76-driver" code="succeeded"/>
+    <status package="system76-firmware" code="succeeded"/>
+    <status package="system76-io-dkms" code="succeeded"/>
+    <status package="system76-power" code="succeeded"/>
+    <status package="wayclip" code="succeeded"/>
+    <status package="waydroid" code="succeeded"/>
+    <status package="waygreet" code="succeeded"/>
+    <status package="waynotify" code="succeeded"/>
+    <status package="wayosd" code="succeeded"/>
+    <status package="wayshell" code="succeeded"/>
+    <status package="waysounds" code="succeeded"/>
+    <status package="waytray" code="succeeded"/>
+    <status package="wayvol" code="succeeded"/>
+    <status package="xdg-chooser" code="succeeded"/>
+  </result>
+</resultlist>
