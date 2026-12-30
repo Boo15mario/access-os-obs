@@ -51,9 +51,9 @@ before committing the package to OBS.
 
 | Source | sha256 |
 |---|---|
-| muse-cli.spec | b81d349cc738bca77dc76c9478631e13eb40f61f87012474fc2d0c93f980eaa1 |
+| muse-cli.spec | 4de7d31cc7127143120737eace06e3447f2686a8d151f1f544fc3fe1239c7be6 |
 | muse-cli.sh | 63413e5462fc4d68ff5a27e52607ff5be9752c9ca75c11a7c4bd2f92bc005ee8 |
-| muse_cli-0.3.33-py3-none-any.whl | 15496dfad190a4f799f221f0a0a42f674c8f83de34d40e9576e58290f83cc50f |
+| muse_cli-0.3.41-py3-none-any.whl | 36807d42e60494b6f59432c9753e36523358591dc777e311f188119ed292e1f4 |
 | curl_cffi-0.18.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl | bda5a6b4c6f78a877ae9642556f506f8d88cbf073c58eb8b471891a35406f236 |
 | noiseprotocol-0.3.1-py3-none-any.whl | 2e1a603a38439636cf0ffd8b3e8b12cee27d368a28b41be7dbe568b2abb23111 |
 | protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl | b711b8fea9ed92527a2239b1fc22b6f70a05ef1d58ff602d4698e35f10b271c7 |
