@@ -1,0 +1,23 @@
+-------------------------------------------------------------------
+Wed Dec 30 20:10:00 UTC 2026 - Boo15mario <alek@boo15mario.com>
+
+- Pull upstream getlinda/linda snapshot ca81ee54b4737e2980b9e3a72fbac009a71bd1a2
+  (2026.3.1+git20261229062010.ca81ee54b4).
+- Build the rewritten C++ engine/keyd against system dependencies;
+  remove obsolete Rust, clang and main Cargo vendor source.
+- Package Plasma Login Manager units/drop-in and LightDM templates.
+- Regenerate all translated documentation; keep linda-python 4.3.2,
+  MathCATForC 0.7.2 and WebKit features unchanged.
+
+-------------------------------------------------------------------
+Thu Dec 24 04:13:30 UTC 2026 - Boo15mario <alek@boo15mario.com>
+
+- Initial native openSUSE package of the LNVDA fork at
+  b2a1749ce8051fd8b693a64e120066d5632908ca.
+- Build C++ and Rust libraries and optional linda-keyd service offline.
+- Use Python 3.13 with private accessible wxPython, pinned ConfigObj
+  and detect-secrets, separate MathCATForC, and system AT-SPI,
+  PipeWire, ICU, eSpeak NG and liblouis. Omit Wine and openevv.
+- Ship separately generated user documentation; no Nix closure.
+- Do not gate the build on the upstream desktop/Nix test rig.- Own modules-load and SELinux policy parent directories, as required
+  by the actual OBS file-list check.

@@ -1,0 +1,11 @@
+<resultlist state="18670c04f5591c88bfe7451271c61ac3">
+  <result project="home:Boo15mario:AccessOS" repository="openSUSE_Tumbleweed" arch="x86_64" code="blocked" state="blocked" dirty="true">
+    <status package="linda-python" code="blocked">
+      <details>webkitgtk3-devel, typelib-1_0-JavaScriptCore-4_1, typelib-1_0-WebKit2-4_1, typelib-1_0-WebKit2WebExtension-4_1, libjavascriptcoregtk-4_1-0, libwebkit2gtk-4_1-0, webkit2gtk-4_1-injected-bundles</details>
+    </status>
+    <status package="lnvda" code="blocked">
+      <details>linda-python, libjavascriptcoregtk-4_1-0, libwebkit2gtk-4_1-0, webkit2gtk-4_1-injected-bundles</details>
+    </status>
+    <status package="mathcat-for-c" code="succeeded"/>
+  </result>
+</resultlist>

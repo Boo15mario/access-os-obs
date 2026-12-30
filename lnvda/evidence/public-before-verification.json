@@ -1,0 +1,85 @@
+[
+  {
+    "name": "linda-keyd",
+    "version": {
+      "epoch": "0",
+      "ver": "2026.3.1+git20261223022650.b2a1749ce8",
+      "rel": "3.1"
+    },
+    "location": "x86_64/linda-keyd-2026.3.1+git20261223022650.b2a1749ce8-3.1.x86_64.rpm",
+    "checksum": "a00bd9fffa18d9cbad2074c7fac4b347f5e19a14aea62418112e16eb4d1950f53607adab26f0ed6b9d86aa31beb9cb9c850a29da69120d7fc21de23167cc50c3",
+    "checksum_type": "sha512",
+    "downloaded": "/home/hermes/lnvda-upstream-pull-work/evidence/public-linda-keyd-2026.3.1+git20261223022650.b2a1749ce8-3.1.x86_64.rpm",
+    "verified": true
+  },
+  {
+    "name": "linda-python",
+    "version": {
+      "epoch": "0",
+      "ver": "4.3.2",
+      "rel": "2.2"
+    },
+    "location": "src/linda-python-4.3.2-2.2.src.rpm",
+    "checksum": "e8d9833d56c4c65c30ffb21bc4af4749fced580e7239957928fa69f4ad3b199d9b565188ba3288ea08e9d04d312ceae0e33162c3238467aae7a82f1503dedb82",
+    "checksum_type": "sha512"
+  },
+  {
+    "name": "linda-python",
+    "version": {
+      "epoch": "0",
+      "ver": "4.3.2",
+      "rel": "2.2"
+    },
+    "location": "x86_64/linda-python-4.3.2-2.2.x86_64.rpm",
+    "checksum": "7d3f939e0e7101e3615d24254814a10af2c3cf863904611b2df71cbe4392ccc68e546abd240a476e61ac8e0776c17426611a27630445d4d047aaa4987c5e8fcd",
+    "checksum_type": "sha512"
+  },
+  {
+    "name": "lnvda",
+    "version": {
+      "epoch": "0",
+      "ver": "2026.3.1+git20261223022650.b2a1749ce8",
+      "rel": "3.1"
+    },
+    "location": "src/lnvda-2026.3.1+git20261223022650.b2a1749ce8-3.1.src.rpm",
+    "checksum": "9907c37fb0b16840298f4bbc269d02183ed239af538af78dae538ad94c28c854497019518dd65badf1a0e2133eccf7d25efafa58bed16b7714a07fa52d4e02af",
+    "checksum_type": "sha512",
+    "downloaded": "/home/hermes/lnvda-upstream-pull-work/evidence/public-lnvda-2026.3.1+git20261223022650.b2a1749ce8-3.1.src.rpm",
+    "verified": true
+  },
+  {
+    "name": "lnvda",
+    "version": {
+      "epoch": "0",
+      "ver": "2026.3.1+git20261223022650.b2a1749ce8",
+      "rel": "3.1"
+    },
+    "location": "x86_64/lnvda-2026.3.1+git20261223022650.b2a1749ce8-3.1.x86_64.rpm",
+    "checksum": "ea169fba03c59e9135bc15816dae10db09f6f1f616d1048e2672a137025c46af0bb41212d3f1fcba12fa45b7ee2bcb03d27629292fb9cfef285046c5e1bd6872",
+    "checksum_type": "sha512",
+    "downloaded": "/home/hermes/lnvda-upstream-pull-work/evidence/public-lnvda-2026.3.1+git20261223022650.b2a1749ce8-3.1.x86_64.rpm",
+    "verified": true
+  },
+  {
+    "name": "mathcat-for-c",
+    "version": {
+      "epoch": "0",
+      "ver": "0.7.2",
+      "rel": "3.1"
+    },
+    "location": "src/mathcat-for-c-0.7.2-3.1.src.rpm",
+    "checksum": "273c0ca41084b52dec7dda7cabf4c97d3598a960d5290c59acb6caad4e23b7919dacd8628ae6189a95da4dfa7f67d2edbbf10dc000c877b4490e1b53964f6e12",
+    "checksum_type": "sha512"
+  },
+  {
+    "name": "mathcat-for-c",
+    "version": {
+      "epoch": "0",
+      "ver": "0.7.2",
+      "rel": "3.1"
+    },
+    "location": "x86_64/mathcat-for-c-0.7.2-3.1.x86_64.rpm",
+    "checksum": "b635b1f964968df257e779ebfaad77e20d0cc96e953c828e027e689ae80041f1420ca1d469f7d63f6f139417c51b675717db7353fe76cd394aeab54f9e6c57bb",
+    "checksum_type": "sha512"
+  }
+]

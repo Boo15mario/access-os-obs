@@ -1,0 +1,6 @@
+<directory name="lnvda" rev="4" vrev="1" srcmd5="515512fbb1c9339cb360b87f70de804c">
+  <entry name="lnvda-ca81ee54b4.tar.gz" md5="5ce82d15959aa61ec82c4d538ff02587" size="56501254" mtime="1798662250"/>
+  <entry name="lnvda.changes" md5="f94d0d7b41ce2b79d88a109e41343b54" size="1303" mtime="1798662251"/>
+  <entry name="lnvda.spec" md5="216ada60fdea0e3a7a9a369aa67ce518" size="6469" mtime="1798662251"/>
+  <entry name="user-docs.tar.zst" md5="44f56e27fca6b18ea7f7296f52d1d16c" size="13618631" mtime="1798085636"/>
+</directory>
