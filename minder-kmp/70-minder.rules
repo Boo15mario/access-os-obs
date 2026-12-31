@@ -1,0 +1,9 @@
+# Minder static misc nodes: grant the active local desktop user access.
+# Run before 73-seat-late.rules so its uaccess builtin applies the ACL.
+# Keep Waydroid's legacy Binder paths; never grant access to arbitrary names.
+SUBSYSTEM=="misc", KERNEL=="minder", OWNER="root", GROUP="root", MODE="0660", TAG+="uaccess", SYMLINK+="binder"
+SUBSYSTEM=="misc", KERNEL=="hwminder", OWNER="root", GROUP="root", MODE="0660", TAG+="uaccess", SYMLINK+="hwbinder"
+SUBSYSTEM=="misc", KERNEL=="vndminder", OWNER="root", GROUP="root", MODE="0660", TAG+="uaccess", SYMLINK+="vndbinder"
+
+# Explicitly supported legacy names from the devices= module parameter.
+SUBSYSTEM=="misc", KERNEL=="binder|hwbinder|vndbinder", OWNER="root", GROUP="root", MODE="0660", TAG+="uaccess"

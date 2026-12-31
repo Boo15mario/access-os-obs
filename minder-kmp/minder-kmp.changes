@@ -1,4 +1,51 @@
 -------------------------------------------------------------------
+Thu Dec 31 01:09:30 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
+
+- Fix build against kernel 7.4.0-1: the binderfs rename callback's
+  mnt_idmap argument became const in 7.4. Add
+  minder-kmp-kernel-7.4-rename-const-idmap.patch, which adds a
+  >= KERNEL_VERSION(7,4,0) branch to the minder_idmap_t typedef in
+  pal/linux/compat.h (typedef const struct mnt_idmap); the 6.3-7.3
+  and < 6.3 branches are unchanged.
+- Build-verified locally against the genuine 7.4.0-1 and 7.3.10-1
+  kernel header trees before commit. Bump source Release 1 to 2.
+
+-------------------------------------------------------------------
+Fri Dec 25 06:03:33 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
+
+- Rework %check because Factory udevadm fails at startup with an
+  undefined sym_kmod_unref (SD_SHARED) symbol. Check the installed
+  regular rules file, mode 0644, source equality, exact canonical
+  contents (a fixed syntax/policy whitelist), and absence of 99 rules.
+- This does not run the systemd udev parser or test device-event,
+  active-seat ACL or runtime behavior. Tightening, symlinks, source
+  Release and the revision-8 source-link pin remain unchanged.
+
+-------------------------------------------------------------------
+Fri Dec 25 04:28:12 UTC 2026 - Boo15mario <Boo15mario@users.noreply.github.com>
+
+- Replace upstream's world-writable 99-minder.rules with packaged
+  70-minder.rules: root-owned 0660 static misc nodes and uaccess for
+  the active local desktop session, before 73-seat-late.rules.
+- Match the source's minder, hwminder and vndminder names exactly,
+  preserve the Binder compatibility symlinks and legacy device names.
+- Add the udev dependency, systemd RPM macros and the conventional
+  udev rules update scriptlets; bump source Release from 0 to 1.
+- Verify rule syntax with udevadm in the package check section.
+- Keep the Emulators:Waydroid revision-8 source-link pin unchanged.
+
+-------------------------------------------------------------------
+Wed Dec 23 21:30:00 UTC 2026 - Alek Balaberda <bala.alek@gmail.com>
+
+- Branch into home:Boo15mario:AccessOS as a source link to
+  Emulators:Waydroid minder-kmp rev 8 (Access OS Waydroid route (d))
+- Ship the home:Boo15mario OBS project Secure Boot certificate as
+  /etc/uefi/certs/home-Boo15mario-AccessOS.crt in the base package:
+  modules built in this project are signed with that key (verified
+  against the published minder-kmp-default build), and Secure Boot
+  users enroll the certificate once with mokutil
+
+-------------------------------------------------------------------
 Mon Dec 14 04:10:00 UTC 2026 - James "Jim" Ed Randson <jimedrand@disroot.org>
 
 - Switch primary device and filesystem naming to /dev/minder* and minder with

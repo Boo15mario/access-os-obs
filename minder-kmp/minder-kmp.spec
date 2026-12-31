@@ -14,7 +14,7 @@
 
 Name:           minder-kmp
 Version:        0
-Release:        0
+Release:        2
 Summary:        Minder portable C++17 IPC kernel module (openSUSE KMP)
 License:        GPL-2.0-only
 Group:          System/Kernel
@@ -22,11 +22,17 @@ URL:            https://github.com/jimedranddotorg/minder
 Source0:        minder-%{version}.tar.gz
 Source1:        minder-kmp-preamble
 Source2:        minder-kmp.rpmlintrc
+Source3:        home-Boo15mario-AccessOS.crt
+Source4:        70-minder.rules
+Patch0:         minder-kmp-kernel-7.4-rename-const-idmap.patch
 ExclusiveArch:  x86_64 aarch64
 BuildRequires:  %{kernel_module_package_buildreqs}
 BuildRequires:  gcc-c++
 BuildRequires:  kmod
 BuildRequires:  pesign-obs-integration
+BuildRequires:  systemd-rpm-macros
+BuildRequires:  udev
+Requires:       udev
 %if 0%{?kmp_longterm}
 BuildRequires:  kernel-syms-longterm
 %endif
@@ -42,7 +48,14 @@ compatibility with Waydroid and Android tools.
 
 This package builds openSUSE Kernel Module Packages (KMP) for installed kernel
 flavours (such as kernel-default and kernel-longterm) with boot autoload and
-udev symlink rules.
+udev rules granting the active local desktop user access. Inactive and
+remote-only users do not receive device access. The rules retain the legacy
+Binder symlinks used by Waydroid.
+
+The base package also ships the home:Boo15mario OBS project Secure Boot
+certificate (/etc/uefi/certs/home-Boo15mario-AccessOS.crt): the kernel
+modules are signed with that project's key, and Secure Boot users enroll
+the certificate once with mokutil so the modules are allowed to load.
 
 %prep
 %autosetup -n minder-%{version}
@@ -72,13 +85,48 @@ done
 export BRP_PESIGN_FILES='*.ko'
 
 install -D -m 0644 source/config/minder.conf "%{buildroot}%{_modulesloaddir}/minder.conf"
-install -D -m 0644 source/config/99-minder.rules "%{buildroot}%{_udevrulesdir}/99-minder.rules"
+install -D -m 0644 %{SOURCE4} "%{buildroot}%{_udevrulesdir}/70-minder.rules"
+install -D -m 0644 %{SOURCE3} "%{buildroot}/etc/uefi/certs/home-Boo15mario-AccessOS.crt"
+
+%check
+# Factory udevadm currently fails at startup (sym_kmod_unref / SD_SHARED).
+# Check this fixed ruleset and its installation without executing udevadm.
+# This is not a general udev parser or a device-event/uaccess runtime test.
+rules="%{buildroot}%{_udevrulesdir}/70-minder.rules"
+test -f "$rules"
+test ! -L "$rules"
+test "$(stat -c '%%a' "$rules")" = 644
+test ! -e "%{buildroot}%{_udevrulesdir}/99-minder.rules"
+test ! -L "%{buildroot}%{_udevrulesdir}/99-minder.rules"
+cmp %{SOURCE4} "$rules"
+# Exact whitelist: only the approved misc-node matches and assignments pass.
+# A malformed/extra rule, changed operator, mode, tag or alias fails this diff.
+diff -u - "$rules" <<'MINDER_RULES_EOF'
+# Minder static misc nodes: grant the active local desktop user access.
+# Run before 73-seat-late.rules so its uaccess builtin applies the ACL.
+# Keep Waydroid's legacy Binder paths; never grant access to arbitrary names.
+SUBSYSTEM=="misc", KERNEL=="minder", OWNER="root", GROUP="root", MODE="0660", TAG+="uaccess", SYMLINK+="binder"
+SUBSYSTEM=="misc", KERNEL=="hwminder", OWNER="root", GROUP="root", MODE="0660", TAG+="uaccess", SYMLINK+="hwbinder"
+SUBSYSTEM=="misc", KERNEL=="vndminder", OWNER="root", GROUP="root", MODE="0660", TAG+="uaccess", SYMLINK+="vndbinder"
+
+# Explicitly supported legacy names from the devices= module parameter.
+SUBSYSTEM=="misc", KERNEL=="binder|hwbinder|vndbinder", OWNER="root", GROUP="root", MODE="0660", TAG+="uaccess"
+MINDER_RULES_EOF
+
+%post
+%udev_rules_update
+
+%postun
+%udev_rules_update
 
 %files
 %license source/LICENSE
 %doc source/README.md source/docs/AIDL.md
 %dir %{_modulesloaddir}
 %{_modulesloaddir}/minder.conf
-%{_udevrulesdir}/99-minder.rules
+%{_udevrulesdir}/70-minder.rules
+%dir /etc/uefi
+%dir /etc/uefi/certs
+/etc/uefi/certs/home-Boo15mario-AccessOS.crt
 
 %changelog
