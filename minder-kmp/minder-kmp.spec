@@ -58,7 +58,7 @@ modules are signed with that project's key, and Secure Boot users enroll
 the certificate once with mokutil so the modules are allowed to load.
 
 %prep
-%autosetup -n minder-%{version}
+%autosetup -p1 -n minder-%{version}
 set -- *
 mkdir -p source
 mv "$@" source/ || true
