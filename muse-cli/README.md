@@ -51,7 +51,7 @@ before committing the package to OBS.
 
 | Source | sha256 |
 |---|---|
-| muse-cli.spec | 5f4bf24178b992b1fb683e75be586502a00a42af0a6f9458e39075bb541c462a |
+| muse-cli.spec | 14930db87cf11fc397d20c40fca95ce1315e306606d9f9ff00863fe1901a8701 |
 | muse-cli.sh | 63413e5462fc4d68ff5a27e52607ff5be9752c9ca75c11a7c4bd2f92bc005ee8 |
 | muse_cli-0.3.43-py3-none-any.whl | 8ee5475d54959d8f62849c27440a7c12f84124646b90e08671b3ad428edb4d69 |
 | curl_cffi-0.18.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl | bda5a6b4c6f78a877ae9642556f506f8d88cbf073c58eb8b471891a35406f236 |
