@@ -1,17 +1,17 @@
 Name:           muse-cli
-Version:        0.3.43
+Version:        0.3.44
 Release:        1
 Summary:        Command-line client for your personal muse.ai AI agent
 
 # muse-cli itself is MIT (upstream LICENSE). This package bundles its
 # full Python dependency closure as upstream wheels under a private
 # directory, so the bundled projects' licences apply too:
-#   muse-cli 0.3.43        MIT
+#   muse-cli 0.3.44        MIT
 #   curl_cffi 0.18.0       MIT
 #   noiseprotocol 0.3.1    MIT
 #   cffi 2.1.1             MIT-0
 #   protobuf 7.37.0        BSD-3-Clause
-#   pycparser 3.12         BSD-3-Clause
+#   pycparser 3.13         BSD-3-Clause
 #   cryptography 51.0.1    Apache-2.0 OR BSD-3-Clause
 #   certifi 2026.11.20     MPL-2.0
 License:        MIT AND MIT-0 AND BSD-3-Clause AND MPL-2.0 AND (Apache-2.0 OR BSD-3-Clause)
@@ -21,8 +21,8 @@ URL:            https://github.com/nikships/muse-cli
 # so the full dependency closure is shipped as SRPM sources and
 # installed offline in %%install. sha256 of each wheel, as published
 # by PyPI and verified locally:
-#   muse_cli-0.3.43-py3-none-any.whl
-#     8ee5475d54959d8f62849c27440a7c12f84124646b90e08671b3ad428edb4d69
+#   muse_cli-0.3.44-py3-none-any.whl
+#     6ed9152a3968cb7f503d947a5db10cbae83484b62455de4402a6979195a0482f
 #   curl_cffi-0.18.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 #     bda5a6b4c6f78a877ae9642556f506f8d88cbf073c58eb8b471891a35406f236
 #   noiseprotocol-0.3.1-py3-none-any.whl
@@ -33,17 +33,17 @@ URL:            https://github.com/nikships/muse-cli
 #     aed7bd2c5880af4e8dca50e56433c2f796a024fd6320f6eec904e228fccecae9
 #   cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 #     b0431303acaea1089ad4b3e9ce4e6518193def1118d4073ca848635ee4ea2e96
-#   pycparser-3.12-py3-none-any.whl
-#     a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e
+#   pycparser-3.13-py3-none-any.whl
+#     45f3f62c019d9db141bffdf06f487b8c9407ba655e03e2718ef4e7f9b53b71d0
 #   certifi-2026.11.20-py3-none-any.whl
 #     7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
-Source0:        muse_cli-0.3.43-py3-none-any.whl
+Source0:        muse_cli-0.3.44-py3-none-any.whl
 Source1:        curl_cffi-0.18.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 Source2:        noiseprotocol-0.3.1-py3-none-any.whl
 Source3:        protobuf-7.37.0-cp310-abi3-manylinux2014_x86_64.whl
 Source4:        cryptography-51.0.1-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
 Source5:        cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl
-Source6:        pycparser-3.12-py3-none-any.whl
+Source6:        pycparser-3.13-py3-none-any.whl
 Source7:        certifi-2026.11.20-py3-none-any.whl
 Source8:        muse-cli.sh
 
@@ -65,7 +65,7 @@ and manage side chats, feed, goals, ideas, and sessions without
 opening a browser. It is an unofficial client (by Nik, on GitHub as
 nikships/muse-cli) and is not a Meta product.
 
-This package bundles muse-cli 0.3.43 and its Python dependency
+This package bundles muse-cli 0.3.44 and its Python dependency
 closure (curl-cffi, noiseprotocol, protobuf, cryptography, cffi,
 pycparser, certifi) from the upstream PyPI wheels into the private
 directory /usr/lib/muse-cli, with /usr/bin/muse-cli as the launcher.
@@ -105,6 +105,11 @@ install -p -m 0755 %{SOURCE8} %{buildroot}%{_bindir}/muse-cli
 %{_prefix}/lib/muse-cli/
 
 %changelog
+* Fri Jan 01 2027 Boo15mario <boo15mario@users.noreply.github.com> - 0.3.44-1
+- Update muse-cli from 0.3.43 to 0.3.44.
+- Update bundled pycparser from 3.12 to 3.13; refresh wheel SHA256.
+- Dependency requirements and build mechanics unchanged.
+
 * Fri Jan 01 2027 Boo15mario <boo15mario@users.noreply.github.com> - 0.3.43-1
 - Update muse-cli from 0.3.41 to 0.3.43.
 - Refresh upstream wheel SHA256; dependency requirements unchanged.
